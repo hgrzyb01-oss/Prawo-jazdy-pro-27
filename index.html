@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Interaktywny trener teorii prawa jazdy kategorii B – nauka, egzamin, znaki i statystyki.">
+<title>JazdaPRO – Trener kat. B</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="JazdaPRO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231a9a75'/%3E%3Cpath d='M18 48L27 12H37L46 48M32 17V25M32 31V39M32 45V48' stroke='white' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#f4f6fa;--surface:#fff;--surface2:#eef2f6;--ink:#17243a;--muted:#65748b;--line:#dfe6ee;--accent:#087f62;--accent2:#10a980;--accent-soft:#e2f5ee;--good:#087f62;--good-bg:#e4f7ed;--bad:#ba3544;--bad-bg:#fff0f1;--warning:#a76a0e;--warning-bg:#fff3dc;--shadow:0 6px 24px #17243a09;--nav:#ffffff;--radius:20px;--dark-hero:#122a39}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0d1523;--surface:#172231;--surface2:#1d2c3d;--ink:#e6edf7;--muted:#a6b3c5;--line:#2c3b4e;--accent:#51dfb1;--accent2:#26b991;--accent-soft:#193a35;--good:#68e0b6;--good-bg:#193b35;--bad:#ff9da7;--bad-bg:#452a33;--warning:#ffcd76;--warning-bg:#403625;--shadow:none;--nav:#142030;--dark-hero:#132a3c}
+*{box-sizing:border-box}html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);line-height:1.55}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h1{font-size:clamp(1.65rem,5vw,2.4rem)}h2{font-size:1.32rem}h3{font-size:1.05rem}small,.small{font-size:.84rem;color:var(--muted)}.muted{color:var(--muted)}.icon{width:24px;height:24px;flex-shrink:0;vertical-align:middle}.no-margin{margin:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.topbar{position:sticky;top:0;z-index:20;background:var(--nav);border-bottom:1px solid var(--line);padding:10px 16px}.top-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;border:none;background:none;padding:0;color:var(--ink);text-align:left}.brand-mark{width:42px;height:42px;border-radius:13px;background:#128d6e;display:grid;place-items:center;color:white;box-shadow:0 4px 12px #087f6230}.brand-text{font-weight:850;font-size:1.1rem;letter-spacing:-.06em;line-height:1.05}.brand-text span{color:var(--accent)}.brand-sub{display:block;color:var(--muted);font-size:.68rem;letter-spacing:.04em;font-weight:650;margin-top:3px}.header-actions{display:flex;gap:7px}.icon-btn{width:44px;height:44px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:13px;display:grid;place-items:center;flex-shrink:0}.icon-btn:hover{color:var(--accent);border-color:var(--accent)}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:var(--nav);border-top:1px solid var(--line);display:flex;justify-content:space-around;gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom))}.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;min-height:54px;flex:1;background:none;color:var(--muted);border:0;border-radius:13px;font-size:.7rem;font-weight:700;white-space:nowrap}.nav button .icon{width:22px;height:22px}.nav button.active{background:var(--accent-soft);color:var(--accent)}.nav button:not(.active):hover{background:var(--surface2)}
+main{max-width:1180px;margin:auto;padding:20px 15px 110px;min-height:80vh}.page{display:grid;gap:20px;animation:appear .24s ease-out}.heading{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}.heading p{margin-top:5px;color:var(--muted);font-size:.95rem}.kicker{color:var(--accent);font-weight:800;font-size:.8rem;margin-bottom:7px;letter-spacing:.08em;text-transform:uppercase}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:19px;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.card-head p{margin-top:5px;color:var(--muted);font-size:.85rem}.row{display:flex;gap:10px;align-items:center}.spread{justify-content:space-between}.column{display:flex;flex-direction:column;gap:12px}.grid{display:grid;gap:13px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-fluent{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.btn{border-radius:13px;min-height:50px;min-width:44px;padding:12px 17px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:750;line-height:1.25;color:var(--ink);background:var(--surface2);transition:transform .15s,background .15s;text-align:center}.btn:active:not(:disabled){transform:scale(.97)}.btn-primary{background:#087f62;color:white;border-color:#087f62}.btn-primary:hover:not(:disabled){background:#076c54}.btn-outline{background:var(--surface);border-color:var(--line)}.btn-outline:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.btn-ghost{background:transparent;color:var(--accent);border-color:transparent}.btn-danger{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}.btn-wide{width:100%}.btn-small{min-height:44px;padding:9px 13px;font-size:.88rem}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:5px 10px;font-size:.78rem;font-weight:750;background:var(--surface2);color:var(--muted);line-height:1.35}.pill.accent{background:var(--accent-soft);color:var(--accent)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.good{background:var(--good-bg);color:var(--good)}.pill.warn{background:var(--warning-bg);color:var(--warning)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(137deg,#102b3b,#13463f);color:#fff;border-radius:26px;padding:24px;display:grid;gap:23px;isolation:isolate;box-shadow:0 10px 30px #132f3421}.hero:before{content:"";position:absolute;z-index:-1;right:-100px;top:-150px;width:340px;height:340px;border-radius:50%;border:1px solid #ffffff22;box-shadow:0 0 0 28px #ffffff08,0 0 0 57px #ffffff06}.hero .kicker{color:#86e5c7}.hero h1{max-width:18ch;font-size:clamp(1.65rem,5.6vw,2.65rem);letter-spacing:-.05em}.hero p{color:#c5dedc;font-size:.91rem;max-width:45ch;margin:12px 0 20px}.hero .btn-primary{background:#61e5b7;border-color:#61e5b7;color:#123629}.hero .btn-primary:hover{background:#92efcd}.readiness{display:flex;align-items:center;gap:18px;border-top:1px solid #fff2;padding-top:20px}.ring{width:112px;height:112px;position:relative;flex-shrink:0;display:grid;place-items:center}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.ring strong{font-size:2rem;font-weight:850;letter-spacing:-.08em;line-height:1}.ring small{display:block;color:#a8cec4;text-align:center;font-size:.66rem;margin-top:2px}.ring-copy h3{color:#fff;font-size:1.03rem}.ring-copy p{margin:6px 0 0;font-size:.82rem}.stats-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{padding:15px;display:grid;gap:9px}.metric .metric-icon,.tile-icon{background:var(--accent-soft);color:var(--accent);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}.metric .metric-icon .icon,.tile-icon .icon{width:22px;height:22px}.metric strong{font-size:1.55rem;letter-spacing:-.06em;line-height:1.1;font-variant-numeric:tabular-nums}.metric .metric-label{color:var(--muted);font-size:.76rem;line-height:1.3}.progress-track{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}.progress-fill{background:var(--accent2);height:100%;border-radius:99px;transition:width .25s}.action-card{color:var(--ink);text-align:left;display:flex;align-items:center;gap:13px;min-height:92px;width:100%}.action-card:hover{border-color:var(--accent2)}.action-card .tile-info{flex:1}.action-card p{color:var(--muted);font-size:.82rem;margin-top:4px}.action-card>.icon{color:var(--muted);width:18px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.section-title h2{font-size:1.25rem}.category{display:grid;gap:11px;text-align:left;width:100%;color:var(--ink);border:1px solid var(--line);transition:border-color .15s}.category:hover{border-color:var(--accent)}.category .row>div:nth-child(2){flex:1}.category h3{font-size:.98rem}.category small{font-size:.77rem}.category .progress-track{height:6px}.category span.count{font-size:.78rem;font-weight:700;color:var(--muted)}.review-banner{display:flex;align-items:center;gap:13px;background:var(--warning-bg);border-radius:16px;padding:15px;color:var(--warning)}.review-banner .review-info{flex:1}.review-banner p{font-size:.83rem;margin-top:4px;color:var(--ink)}.review-banner .btn{white-space:nowrap}.choice{width:100%;border:1.5px solid var(--line);color:var(--ink);background:var(--surface);border-radius:15px;display:flex;align-items:center;text-align:left;gap:12px;padding:14px;min-height:64px;font-weight:650;font-size:.98rem}.choice:hover:not(:disabled){border-color:var(--accent)}.choice:disabled{opacity:1}.choice .letter{height:34px;width:34px;flex-shrink:0;display:grid;place-items:center;border-radius:9px;background:var(--surface2);color:var(--muted);font-size:.84rem;font-weight:850}.choice.selected{border-color:var(--accent);background:var(--accent-soft)}.choice.selected .letter,.choice.correct .letter{background:var(--good);color:var(--surface)}.choice.correct{border-color:var(--good);background:var(--good-bg);color:var(--good)}.choice.incorrect{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}.choice.incorrect .letter{background:var(--bad);color:var(--surface)}.choice>.text{flex:1}.feedback{border-radius:16px;background:var(--surface2);padding:16px;display:grid;gap:8px;border-left:4px solid var(--muted)}.feedback.good{background:var(--good-bg);border-color:var(--good)}.feedback.bad{background:var(--bad-bg);border-color:var(--bad)}.feedback strong{font-size:1.02rem}.feedback p{font-size:.92rem}.feedback .source{font-size:.75rem;color:var(--muted);font-weight:650}.quiz-card{max-width:850px;margin:0 auto;width:100%;display:grid;gap:16px}.quiz-card h2{font-size:clamp(1.12rem,3.8vw,1.58rem);line-height:1.4}.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.question-visual{display:grid;place-items:center;background:#e8eef2;border-radius:15px;min-height:142px;overflow:hidden;padding:13px}.question-visual>svg{max-width:100%;max-height:210px;width:100%;height:auto}.question-visual>svg.sign-svg{max-height:136px;max-width:175px}.q-info{display:flex;gap:7px;flex-wrap:wrap}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap}.quiz-actions .btn{flex:1}.exam-overview{display:grid;gap:14px}.exam-rules{display:grid;gap:11px}.exam-rules .rule{display:flex;align-items:center;gap:11px}.rule strong{display:block}.rule p{font-size:.83rem;color:var(--muted);margin-top:2px}.timer{display:flex;align-items:center;gap:8px;font-weight:850;font-size:1.45rem;font-variant-numeric:tabular-nums;color:var(--accent)}.timer.urgent{color:var(--bad)}.timer-track{height:6px;background:var(--surface2);border-radius:8px;overflow:hidden}.timer-track div{height:100%;background:var(--accent2);transition:width .15s}.timer-track.urgent div{background:var(--bad)}.result-hero{display:grid;place-items:center;text-align:center;padding:26px;gap:12px}.result-icon{width:68px;height:68px;border-radius:50%;display:grid;place-items:center}.result-icon .icon{width:38px;height:38px}.result-hero.pass .result-icon{background:var(--good-bg);color:var(--good)}.result-hero.fail .result-icon{background:var(--bad-bg);color:var(--bad)}.result-score{font-size:3.4rem;line-height:1;letter-spacing:-.08em;font-weight:850}.result-score small{font-size:1.35rem;letter-spacing:0;font-weight:600}.error-item{padding:15px;border:1px solid var(--line);border-radius:13px;display:grid;gap:7px}.error-item h3{line-height:1.4;font-size:.98rem}.error-item p{font-size:.87rem}.error-item .answer-wrong{color:var(--bad)}.error-item .answer-good{color:var(--good)}.empty{text-align:center;padding:32px 18px;display:grid;gap:12px;justify-items:center}.empty .icon{width:48px;height:48px;color:var(--accent)}.empty p{color:var(--muted);max-width:49ch}.search{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--muted);padding:0 13px}.search input{padding:15px 0;min-width:0;width:100%;border:0;outline:none!important;background:transparent;color:var(--ink)}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:10px 12px;font-size:.82rem;font-weight:750;min-height:44px}.filter.active{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}.sign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sign-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:17px;padding:13px;display:grid;gap:6px;justify-items:center;text-align:center;min-height:170px}.sign-card:hover{border-color:var(--accent)}.sign-card svg{height:83px;width:83px}.sign-card h3{font-size:.9rem;line-height:1.3}.sign-card small{font-weight:750;font-size:.75rem}.flip-card{width:100%;min-height:290px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;gap:18px}.flip-card:hover{border-color:var(--accent)}.flip-card svg{width:150px;height:150px}.flip-card p{max-width:40ch}.flash-control{display:flex;gap:9px;justify-content:space-between}.flash-control .btn{flex:1}.history-item{padding:13px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;justify-content:space-between}.history-item:last-child{border-bottom:0}.history-item .pill{white-space:nowrap}.history-item .meta{flex:1}.history-item .meta strong{display:block}.history-item .meta span{font-size:.8rem;color:var(--muted)}.stats-bars{display:grid;gap:17px}.stats-bars .row{margin-bottom:5px;font-size:.88rem}.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{display:grid;place-items:center;gap:5px;color:var(--muted);font-size:.73rem;font-weight:700}.day span{display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:38px;border-radius:10px;background:var(--surface2);color:var(--muted)}.day.active span{background:var(--accent-soft);color:var(--accent)}.modal{position:fixed;inset:0;z-index:100;background:#08122288;display:grid;align-items:end;justify-items:center;padding:0;backdrop-filter:blur(4px)}.modal[hidden]{display:none}.modal-panel{width:100%;max-width:560px;max-height:90dvh;overflow:auto;background:var(--surface);border-radius:24px 24px 0 0;padding:24px 18px calc(24px + env(safe-area-inset-bottom));display:grid;gap:16px;box-shadow:0 15px 70px #0003}.settings-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.settings-item>div:nth-child(2){flex:1;min-width:0}.settings-item h3{font-size:.94rem}.settings-item p{font-size:.78rem;color:var(--muted);margin-top:3px}.settings-item .btn{flex-shrink:0}.notice{font-size:.78rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:13px}.toast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100% - 25px);width:max-content;background:#172d39;color:#fff;padding:13px 17px;border-radius:12px;z-index:110;box-shadow:0 8px 30px #0003;font-size:.9rem}.toast[hidden]{display:none}.storage-warning{padding:12px;background:var(--warning-bg);border:1px solid var(--warning);color:var(--warning);border-radius:12px;margin-bottom:12px;font-size:.85rem}.footer{color:var(--muted);font-size:.76rem;text-align:center;padding:12px 6px}.footer a{color:var(--muted);text-decoration:underline}.sign-detail-visual{background:var(--surface2);border-radius:16px;display:grid;place-items:center;padding:20px}.sign-detail-visual svg{width:140px;height:140px}.list-inline{display:flex;gap:7px;flex-wrap:wrap}
+@media(min-width:660px){main{padding:30px 24px 110px}.hero{grid-template-columns:1.3fr 1fr;align-items:center;padding:30px}.readiness{border-top:0;border-left:1px solid #fff2;padding-top:0;padding-left:28px;flex-direction:column;text-align:center}.ring{width:145px;height:145px}.ring strong{font-size:2.6rem}.stats-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{padding:18px}.sign-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.exam-overview{grid-template-columns:1fr 1fr}.modal{align-items:center;padding:18px}.modal-panel{border-radius:24px;padding:24px}.card{padding:22px}}
+@media(min-width:950px){.topbar{padding:13px 25px}.nav{position:static;flex:0 1 auto;padding:0;border:0;justify-content:center;gap:5px;background:transparent}.nav button{flex-direction:row;gap:7px;padding:10px 13px;min-height:44px;font-size:.85rem}.nav button .icon{width:19px;height:19px}.top-inner{gap:20px}main{padding:33px 28px 40px}.page{gap:24px}.hero{padding:38px;grid-template-columns:1.2fr 1fr}.readiness{flex-direction:row;text-align:left;align-items:center;padding-left:35px}.ring{width:156px;height:156px}.stats-strip{gap:15px}.metric{grid-template-columns:46px 1fr;align-items:center;gap:5px 12px;padding:20px}.metric .metric-icon{grid-row:span 2;width:46px;height:46px}.metric strong{font-size:1.8rem}.metric .metric-label{font-size:.8rem}.dashboard-bottom{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.sign-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.toast{bottom:22px}.stats-page-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.quiz-card{padding:27px}}
+@media(max-width:375px){.brand-mark{width:38px;height:38px}.brand-sub{display:none}.hero{padding:19px}.readiness{gap:13px}.ring{width:92px;height:92px}.ring strong{font-size:1.7rem}.card{padding:15px}.nav button{font-size:.64rem}.settings-item{gap:8px}.settings-item .tile-icon{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top-inner">
+<button class="brand" data-nav="start" aria-label="JazdaPRO — Start"><span class="brand-mark" id="brandIcon"></span><span class="brand-text">Jazda<span>PRO</span><span class="brand-sub">PRAWO JAZDY · KAT. B</span></span></button>
+<nav class="nav" id="nav" aria-label="Nawigacja główna"></nav>
+<div class="header-actions"><button class="icon-btn" id="themeBtn" aria-label="Przełącz motyw"></button><button class="icon-btn" id="settingsBtn" aria-label="Ustawienia"></button></div>
+</div></header>
+<main id="main"><div id="storageWarning" class="storage-warning" hidden></div><div id="view"></div><footer class="footer">JazdaPRO · Trener kat. B · Autorska baza treningowa, nie oficjalne pytania WORD.</footer></main>
+<div class="modal" id="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalPanel"></section></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<!-- BAZA PYTAŃ: dopisuj obiekty w tej tablicy JSON. Każde id musi być unikalne.
+type: basic (TAK/NIE), special (A/B/C); correct: indeks od zera; points: 1–3;
+visual: kod znaku, nazwa schematu lub null. Nie zmieniaj ID istniejących pytań. -->
+<script id="questions-data" type="application/json">
+[
+  {
+    "id": "B01",
+    "type": "basic",
+    "points": 3,
+    "category": "Pierwszeństwo przejazdu",
+    "question": "Zbliżasz się do skrzyżowania równorzędnego. Czy musisz ustąpić samochodowi nadjeżdżającemu z prawej strony?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Na skrzyżowaniu równorzędnym ustępujesz pojazdowi z prawej. Na schemacie Twój pojazd jest niebieski.",
+    "source": "PoRD, art. 25 ust. 1",
+    "visual": "cross"
+  },
+  {
+    "id": "B02",
+    "type": "basic",
+    "points": 3,
+    "category": "Pierwszeństwo przejazdu",
+    "question": "Czy przy wyjeździe z parkingu na drogę musisz ustąpić pierwszeństwa innym uczestnikom ruchu?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Wyjazd z nieruchomości lub obiektu przydrożnego jest włączaniem się do ruchu. Ustąp pierwszeństwa innym uczestnikom.",
+    "source": "PoRD, art. 17",
+    "visual": null
+  },
+  {
+    "id": "B03",
+    "type": "basic",
+    "points": 3,
+    "category": "Pierwszeństwo przejazdu",
+    "question": "Czy kierując samochodem możesz wjechać na skrzyżowanie, gdy za nim nie ma miejsca na kontynuowanie jazdy?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "Nie wjeżdżaj, gdy nie ma miejsca na opuszczenie skrzyżowania, nawet jeśli masz zielone światło.",
+    "source": "PoRD, art. 25 ust. 4 pkt 1",
+    "visual": "jam"
+  },
+  {
+    "id": "B04",
+    "type": "basic",
+    "points": 3,
+    "category": "Pierwszeństwo przejazdu",
+    "question": "Skręcasz w lewo na skrzyżowaniu równorzędnym. Czy musisz przepuścić samochód jadący z przeciwka prosto?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Skręcający w lewo ustępuje pojazdom z przeciwnego kierunku jadącym prosto lub w prawo.",
+    "source": "PoRD, art. 25 ust. 1",
+    "visual": null
+  },
+  {
+    "id": "B05",
+    "type": "basic",
+    "points": 3,
+    "category": "Pierwszeństwo przejazdu",
+    "question": "Czy kierujący samochodem musi ustąpić pierwszeństwa pieszemu wchodzącemu na przejście dla pieszych?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Kierujący samochodem ma obowiązek ustąpić pieszemu znajdującemu się na przejściu albo wchodzącemu na nie.",
+    "source": "PoRD, art. 26 ust. 1",
+    "visual": "zebra"
+  },
+  {
+    "id": "B06",
+    "type": "basic",
+    "points": 3,
+    "category": "Znaki i sygnały",
+    "question": "Czy znak B-20 wymaga zatrzymania pojazdu także wtedy, gdy droga z pierwszeństwem jest pusta?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "STOP nakazuje zatrzymanie przed wjazdem na drogę z pierwszeństwem oraz ustąpienie pierwszeństwa.",
+    "source": "Znaki i sygnały drogowe, § 21",
+    "visual": "B-20"
+  },
+  {
+    "id": "B07",
+    "type": "basic",
+    "points": 3,
+    "category": "Znaki i sygnały",
+    "question": "Czy czerwony sygnał świetlny zezwala na wjazd za sygnalizator?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "Czerwony sygnał oznacza zakaz wjazdu za sygnalizator.",
+    "source": "Znaki i sygnały drogowe, § 95",
+    "visual": "redlight"
+  },
+  {
+    "id": "B08",
+    "type": "basic",
+    "points": 3,
+    "category": "Znaki i sygnały",
+    "question": "Czy przy zielonej strzałce warunkowej można skręcić bez zatrzymania przed sygnalizatorem?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "Skręt warunkowy wymaga zatrzymania i upewnienia się, że nie utrudnisz ruchu innym.",
+    "source": "Znaki i sygnały drogowe, § 96",
+    "visual": "arrowlight"
+  },
+  {
+    "id": "B09",
+    "type": "basic",
+    "points": 3,
+    "category": "Prędkość i hamowanie",
+    "question": "Czy na mokrej nawierzchni droga hamowania przy tej samej prędkości może być dłuższa?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Mniejsza przyczepność wydłuża hamowanie. Prędkość należy dostosować do warunków.",
+    "source": "PoRD, art. 19 ust. 1",
+    "visual": null
+  },
+  {
+    "id": "B10",
+    "type": "basic",
+    "points": 3,
+    "category": "Prędkość i hamowanie",
+    "question": "Czy na autostradzie przy 120 km/h, podczas zwykłej jazdy za innym pojazdem, wystarczy ustawowo 20 m odstępu?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "Minimum to połowa prędkości wyrażona w metrach, czyli w tej sytuacji 60 m. Wyjątkiem jest manewr wyprzedzania.",
+    "source": "PoRD, art. 19 ust. 3a",
+    "visual": "highway"
+  },
+  {
+    "id": "B11",
+    "type": "basic",
+    "points": 3,
+    "category": "Pierwsza pomoc",
+    "question": "Czy przed udzieleniem pierwszej pomocy należy ocenić bezpieczeństwo miejsca zdarzenia?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Najpierw zadbaj o bezpieczeństwo własne, poszkodowanego i osób postronnych.",
+    "source": "Ministerstwo Zdrowia / Poradnik bezpieczeństwa",
+    "visual": null
+  },
+  {
+    "id": "B12",
+    "type": "basic",
+    "points": 3,
+    "category": "Pierwsza pomoc",
+    "question": "Czy numer 112 służy do wezwania pomocy w nagłym zagrożeniu zdrowia lub życia?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "112 to numer alarmowy, pod którym można wezwać odpowiednie służby.",
+    "source": "Ministerstwo Zdrowia, pierwsza pomoc",
+    "visual": null
+  },
+  {
+    "id": "B13",
+    "type": "basic",
+    "points": 3,
+    "category": "Bezpieczna jazda",
+    "question": "Czy wolno podczas jazdy używać telefonu wymagającego trzymania słuchawki lub mikrofonu w ręku?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "Używanie telefonu w sposób wymagający trzymania go w ręku jest zakazane podczas jazdy.",
+    "source": "PoRD, art. 45 ust. 2 pkt 1",
+    "visual": null
+  },
+  {
+    "id": "B14",
+    "type": "basic",
+    "points": 3,
+    "category": "Bezpieczna jazda",
+    "question": "Czy wolno wyprzedzać samochód na niekierowanym przejściu dla pieszych?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "Wyprzedzanie na przejściu i bezpośrednio przed nim jest zabronione, chyba że ruch jest kierowany.",
+    "source": "PoRD, art. 26 ust. 3 pkt 1",
+    "visual": "zebra"
+  },
+  {
+    "id": "B15",
+    "type": "basic",
+    "points": 3,
+    "category": "Bezpieczna jazda",
+    "question": "Czy kierowca i pasażerowie samochodu wyposażonego w pasy bezpieczeństwa zasadniczo muszą z nich korzystać?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Zapnij pasy przed startem. Prawo przewiduje wyłącznie określone wyjątki od obowiązku.",
+    "source": "PoRD, art. 39",
+    "visual": null
+  },
+  {
+    "id": "B16",
+    "type": "basic",
+    "points": 2,
+    "category": "Pierwszeństwo przejazdu",
+    "question": "Czy kierujący zmieniający pas ruchu musi zasadniczo ustąpić pojazdowi jadącemu po pasie, na który zamierza wjechać?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Zmiana pasa wymaga szczególnej ostrożności i ustąpienia pierwszeństwa. Odrębne reguły dotyczą m.in. jazdy na suwak.",
+    "source": "PoRD, art. 22 ust. 4",
+    "visual": null
+  },
+  {
+    "id": "B17",
+    "type": "basic",
+    "points": 2,
+    "category": "Znaki i sygnały",
+    "question": "Czy znak A-7 oznacza obowiązek ustąpienia pierwszeństwa?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Uprzedza o konieczności ustąpienia pierwszeństwa przy skrzyżowaniu z drogą z pierwszeństwem.",
+    "source": "Znaki i sygnały drogowe, § 5",
+    "visual": "A-7"
+  },
+  {
+    "id": "B18",
+    "type": "basic",
+    "points": 2,
+    "category": "Znaki i sygnały",
+    "question": "Czy znak B-2 pozwala na wjazd od strony jego ustawienia?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "B-2 oznacza zakaz wjazdu od strony ustawienia znaku.",
+    "source": "Znaki i sygnały drogowe, § 17",
+    "visual": "B-2"
+  },
+  {
+    "id": "B19",
+    "type": "basic",
+    "points": 2,
+    "category": "Znaki i sygnały",
+    "question": "Czy połączenie znaków C-12 i A-7 oznacza, że wjeżdżający na rondo ustępuje pojazdom znajdującym się na rondzie?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "C-12 wraz z A-7 daje pierwszeństwo kierującym znajdującym się na skrzyżowaniu.",
+    "source": "Znaki i sygnały drogowe, § 36",
+    "visual": "roundabout"
+  },
+  {
+    "id": "B20",
+    "type": "basic",
+    "points": 2,
+    "category": "Prędkość i hamowanie",
+    "question": "Czy dopuszczalna prędkość jest zawsze prędkością bezpieczną?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "Limit to górna granica. Przy złej widoczności, śliskości czy dużym natężeniu ruchu jedź wolniej.",
+    "source": "PoRD, art. 19",
+    "visual": null
+  },
+  {
+    "id": "B21",
+    "type": "basic",
+    "points": 2,
+    "category": "Prędkość i hamowanie",
+    "question": "Czy w strefie zamieszkania dopuszczalna prędkość wynosi 20 km/h?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "W strefie zamieszkania obowiązuje ograniczenie do 20 km/h.",
+    "source": "PoRD, art. 20 ust. 2",
+    "visual": "D-40"
+  },
+  {
+    "id": "B22",
+    "type": "basic",
+    "points": 2,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Czy układ ABS ma pomagać zapobiegać blokowaniu kół podczas hamowania?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "ABS przeciwdziała blokowaniu kół, ułatwiając zachowanie sterowności; nie gwarantuje krótszej drogi hamowania.",
+    "source": "Zasada działania ABS",
+    "visual": null
+  },
+  {
+    "id": "B23",
+    "type": "basic",
+    "points": 2,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Czy kontrola ciśnienia w oponach jest istotna dla bezpieczeństwa?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Nieprawidłowe ciśnienie pogarsza prowadzenie i może zwiększać zużycie opony. Stosuj wartości producenta.",
+    "source": "PoRD, art. 66; instrukcja pojazdu",
+    "visual": null
+  },
+  {
+    "id": "B24",
+    "type": "basic",
+    "points": 2,
+    "category": "Bezpieczna jazda",
+    "question": "Czy cofanie na autostradzie jest dozwolone?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "Na autostradzie oraz na drodze ekspresowej cofanie jest zabronione.",
+    "source": "PoRD, art. 23 ust. 2",
+    "visual": null
+  },
+  {
+    "id": "B25",
+    "type": "basic",
+    "points": 2,
+    "category": "Bezpieczna jazda",
+    "question": "Czy podczas zmiany kierunku jazdy należy zawczasu i wyraźnie sygnalizować zamiar kierunkowskazem?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Zamiar zmiany kierunku jazdy lub pasa sygnalizuje się zawczasu i wyraźnie, kończąc sygnalizację po manewrze.",
+    "source": "PoRD, art. 22 ust. 5",
+    "visual": null
+  },
+  {
+    "id": "B26",
+    "type": "basic",
+    "points": 1,
+    "category": "Znaki i sygnały",
+    "question": "Czy niebieski kwadratowy znak D-18 wskazuje miejsce przeznaczone do postoju pojazdów?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "D-18 oznacza parking.",
+    "source": "Znaki i sygnały drogowe, § 52",
+    "visual": "D-18"
+  },
+  {
+    "id": "B27",
+    "type": "basic",
+    "points": 1,
+    "category": "Znaki i sygnały",
+    "question": "Czy znak C-5 nakazuje jazdę prosto w miejscu, w którym obowiązuje?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "C-5 określa obowiązkowy kierunek jazdy na wprost.",
+    "source": "Znaki i sygnały drogowe, § 35",
+    "visual": "C-5"
+  },
+  {
+    "id": "B28",
+    "type": "basic",
+    "points": 1,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Czy kierujący powinien znać rozmieszczenie przyrządów i przełączników w swoim pojeździe?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Znajomość obsługi ogranicza rozpraszanie uwagi i pozwala używać wyposażenia bez odrywania wzroku od drogi.",
+    "source": "Zasada bezpiecznej obsługi pojazdu",
+    "visual": null
+  },
+  {
+    "id": "B29",
+    "type": "basic",
+    "points": 1,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Czy płyn do spryskiwaczy służy do zapewnienia czystości szyb?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Spryskiwacz wraz z wycieraczkami pomaga utrzymać widoczność.",
+    "source": "PoRD, art. 66; instrukcja pojazdu",
+    "visual": null
+  },
+  {
+    "id": "B30",
+    "type": "basic",
+    "points": 1,
+    "category": "Bezpieczna jazda",
+    "question": "Czy kierujący może zatrzymać pojazd na autostradzie poza wyznaczonym miejscem bez przyczyny?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 1,
+    "explanation": "Zatrzymywanie i postój na autostradzie lub drodze ekspresowej poza wyznaczonym miejscem są zabronione, z wyjątkiem sytuacji wynikających z warunków lub przepisów ruchu.",
+    "source": "PoRD, art. 49",
+    "visual": null
+  },
+  {
+    "id": "B31",
+    "type": "basic",
+    "points": 1,
+    "category": "Znaki i sygnały",
+    "question": "Czy znak D-1 oznacza drogę z pierwszeństwem?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "D-1 informuje o początku lub kontynuacji drogi z pierwszeństwem.",
+    "source": "Znaki i sygnały drogowe, § 43",
+    "visual": "D-1"
+  },
+  {
+    "id": "B32",
+    "type": "basic",
+    "points": 1,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Czy czyste reflektory poprawiają skuteczność oświetlenia drogi?",
+    "options": [
+      "TAK",
+      "NIE"
+    ],
+    "correct": 0,
+    "explanation": "Brud na kloszach może ograniczyć światło i widoczność. Dbaj o sprawne i czyste oświetlenie.",
+    "source": "PoRD, art. 66",
+    "visual": null
+  },
+  {
+    "id": "S01",
+    "type": "special",
+    "points": 3,
+    "category": "Prędkość i hamowanie",
+    "question": "Z jaką maksymalną prędkością może jechać samochód osobowy bez przyczepy na autostradzie, jeżeli znaki nie nakazują mniej i warunki na to pozwalają?",
+    "options": [
+      "120 km/h",
+      "140 km/h",
+      "160 km/h"
+    ],
+    "correct": 1,
+    "explanation": "Dopuszczalna prędkość samochodu osobowego na autostradzie wynosi 140 km/h. Warunki mogą wymagać wolniejszej jazdy.",
+    "source": "PoRD, art. 20 ust. 3 pkt 1 lit. a",
+    "visual": "highway"
+  },
+  {
+    "id": "S02",
+    "type": "special",
+    "points": 3,
+    "category": "Prędkość i hamowanie",
+    "question": "Jaki odstęp od pojazdu jadącego przed Tobą na drodze ekspresowej należy zachować przy 100 km/h poza manewrem wyprzedzania?",
+    "options": [
+      "Co najmniej 25 m",
+      "Co najmniej 50 m",
+      "Co najmniej 10 m"
+    ],
+    "correct": 1,
+    "explanation": "Ustawowe minimum na ekspresówce i autostradzie to połowa prędkości w metrach; tutaj 50 m.",
+    "source": "PoRD, art. 19 ust. 3a",
+    "visual": "highway"
+  },
+  {
+    "id": "S03",
+    "type": "special",
+    "points": 3,
+    "category": "Pierwsza pomoc",
+    "question": "Poszkodowany jest nieprzytomny i nie oddycha prawidłowo. Co należy zrobić po zapewnieniu bezpieczeństwa?",
+    "options": [
+      "Wezwać pomoc i rozpocząć RKO zgodnie z instrukcjami dyspozytora",
+      "Podać wodę do picia",
+      "Czekać bez działania, aż odzyska przytomność"
+    ],
+    "correct": 0,
+    "explanation": "Wezwij 112, rozpocznij resuscytację i użyj AED, jeśli jest dostępny. Stosuj się do instrukcji dyspozytora.",
+    "source": "Ministerstwo Zdrowia / Poradnik bezpieczeństwa",
+    "visual": null
+  },
+  {
+    "id": "S04",
+    "type": "special",
+    "points": 3,
+    "category": "Pierwsza pomoc",
+    "question": "Która czynność jest właściwa w przypadku silnego krwawienia z rany kończyny?",
+    "options": [
+      "Podanie poszkodowanemu jedzenia",
+      "Bezpośredni ucisk rany i wezwanie pomocy",
+      "Przemycie rany benzyną"
+    ],
+    "correct": 1,
+    "explanation": "Zabezpiecz siebie, zastosuj bezpośredni ucisk rany i wezwij pomoc. Postępuj zgodnie z poleceniami dyspozytora.",
+    "source": "Gov.pl, Poradnik bezpieczeństwa",
+    "visual": null
+  },
+  {
+    "id": "S05",
+    "type": "special",
+    "points": 3,
+    "category": "Pierwszeństwo przejazdu",
+    "question": "Wjeżdżasz z drogi podporządkowanej na skrzyżowanie oznaczone A-7. Kto ma pierwszeństwo?",
+    "options": [
+      "Zawsze pojazd większy",
+      "Pojazd, który pierwszy włączy kierunkowskaz",
+      "Pojazdy jadące drogą z pierwszeństwem"
+    ],
+    "correct": 2,
+    "explanation": "Znak A-7 nakazuje ustąpić pierwszeństwa na skrzyżowaniu.",
+    "source": "Znaki i sygnały drogowe, § 5",
+    "visual": "A-7"
+  },
+  {
+    "id": "S06",
+    "type": "special",
+    "points": 3,
+    "category": "Bezpieczna jazda",
+    "question": "Jak zachować się, gdy zbliża się pojazd uprzywilejowany nadający odpowiednie sygnały?",
+    "options": [
+      "Ułatwić przejazd, w razie potrzeby bezpiecznie się zatrzymać",
+      "Przyspieszyć i jechać przed nim",
+      "Zachować dotychczasową jazdę niezależnie od sytuacji"
+    ],
+    "correct": 0,
+    "explanation": "Uczestnik ruchu ułatwia przejazd pojazdu uprzywilejowanego, niezwłocznie usuwając się z jego drogi i w razie potrzeby zatrzymując.",
+    "source": "PoRD, art. 9",
+    "visual": null
+  },
+  {
+    "id": "S07",
+    "type": "special",
+    "points": 3,
+    "category": "Bezpieczna jazda",
+    "question": "Co powinien zrobić kierowca, gdy odczuwa narastającą senność podczas jazdy?",
+    "options": [
+      "Otworzyć okno i jechać dalej bez przerwy",
+      "Zjechać w bezpieczne dozwolone miejsce i odpocząć",
+      "Przyspieszyć, by szybciej dotrzeć do celu"
+    ],
+    "correct": 1,
+    "explanation": "Senność pogarsza reakcję. Zatrzymaj się bezpiecznie; sama muzyka albo chłodne powietrze nie zastępują odpoczynku.",
+    "source": "Zasada bezpiecznej jazdy",
+    "visual": null
+  },
+  {
+    "id": "S08",
+    "type": "special",
+    "points": 3,
+    "category": "Bezpieczna jazda",
+    "question": "Jak należy przewozić małe dziecko w samochodzie, co do zasady jeśli ma poniżej 150 cm wzrostu?",
+    "options": [
+      "Na kolanach pasażera",
+      "W urządzeniu przytrzymującym odpowiednim do dziecka i zamontowanym zgodnie z wymaganiami",
+      "Zawsze wyłącznie z pasem dla dorosłej osoby"
+    ],
+    "correct": 1,
+    "explanation": "Co do zasady dziecko poniżej 150 cm przewozi się w odpowiednim foteliku lub innym urządzeniu; ustawa przewiduje wyjątki.",
+    "source": "PoRD, art. 39 ust. 3 i nast.",
+    "visual": null
+  },
+  {
+    "id": "S09",
+    "type": "special",
+    "points": 3,
+    "category": "Znaki i sygnały",
+    "question": "Co należy zrobić przed sygnalizatorem z czerwonym światłem?",
+    "options": [
+      "Wjechać ostrożnie",
+      "Zatrzymać się przed linią zatrzymania, a gdy jej nie ma — przed sygnalizatorem",
+      "Użyć klaksonu"
+    ],
+    "correct": 1,
+    "explanation": "Czerwone światło zabrania wjazdu; zatrzymaj pojazd we właściwym miejscu.",
+    "source": "Znaki i sygnały drogowe, § 95, § 99",
+    "visual": "redlight"
+  },
+  {
+    "id": "S10",
+    "type": "special",
+    "points": 3,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Jak zareagować na zapaloną czerwoną kontrolkę ciśnienia oleju podczas jazdy?",
+    "options": [
+      "Bezpiecznie zatrzymać się, wyłączyć silnik i sprawdzić instrukcję pojazdu",
+      "Zwiększyć obroty silnika",
+      "Kontynuować jazdę do następnego tankowania"
+    ],
+    "correct": 0,
+    "explanation": "Spadek ciśnienia oleju może szybko uszkodzić silnik. Zatrzymaj się w bezpiecznym miejscu i postępuj według instrukcji.",
+    "source": "Instrukcja obsługi pojazdu",
+    "visual": null
+  },
+  {
+    "id": "S11",
+    "type": "special",
+    "points": 2,
+    "category": "Prędkość i hamowanie",
+    "question": "Jaka jest dopuszczalna prędkość samochodu osobowego bez przyczepy na dwujezdniowej drodze ekspresowej, o ile nie ma niższego limitu?",
+    "options": [
+      "100 km/h",
+      "140 km/h",
+      "120 km/h"
+    ],
+    "correct": 2,
+    "explanation": "Na dwujezdniowej drodze ekspresowej limit dla samochodu osobowego wynosi 120 km/h.",
+    "source": "PoRD, art. 20 ust. 3 pkt 1 lit. b",
+    "visual": "highway"
+  },
+  {
+    "id": "S12",
+    "type": "special",
+    "points": 2,
+    "category": "Prędkość i hamowanie",
+    "question": "Ile wynosi ogólny limit prędkości w obszarze zabudowanym, gdy znaki nie wskazują innej wartości?",
+    "options": [
+      "60 km/h niezależnie od pory",
+      "50 km/h niezależnie od pory",
+      "70 km/h w nocy"
+    ],
+    "correct": 1,
+    "explanation": "Ogólny limit w obszarze zabudowanym wynosi 50 km/h przez całą dobę.",
+    "source": "PoRD, art. 20 ust. 1",
+    "visual": null
+  },
+  {
+    "id": "S13",
+    "type": "special",
+    "points": 2,
+    "category": "Znaki i sygnały",
+    "question": "Co oznacza przedstawiony znak?",
+    "options": [
+      "Zakaz wjazdu",
+      "Zakaz zatrzymywania się",
+      "Zakaz ruchu w obu kierunkach"
+    ],
+    "correct": 0,
+    "explanation": "B-2 zabrania wjazdu od strony, od której jest ustawiony.",
+    "source": "Znaki i sygnały drogowe, § 17",
+    "visual": "B-2"
+  },
+  {
+    "id": "S14",
+    "type": "special",
+    "points": 2,
+    "category": "Znaki i sygnały",
+    "question": "Który manewr nakazuje przedstawiony znak C-2?",
+    "options": [
+      "Skręt w prawo za znakiem",
+      "Jazdę prosto",
+      "Zawracanie"
+    ],
+    "correct": 0,
+    "explanation": "C-2 nakazuje jazdę w prawo za znakiem.",
+    "source": "Znaki i sygnały drogowe, § 35",
+    "visual": "C-2"
+  },
+  {
+    "id": "S15",
+    "type": "special",
+    "points": 2,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Kiedy najlepiej kontrolować ciśnienie w oponach?",
+    "options": [
+      "Na zimnych oponach, według zaleceń producenta",
+      "Dopiero po zauważeniu uszkodzenia",
+      "Tylko podczas przeglądu okresowego"
+    ],
+    "correct": 0,
+    "explanation": "Ciśnienie kontroluj regularnie, najlepiej na zimnych oponach, według tabeli producenta.",
+    "source": "Instrukcja obsługi pojazdu",
+    "visual": null
+  },
+  {
+    "id": "S16",
+    "type": "special",
+    "points": 2,
+    "category": "Bezpieczna jazda",
+    "question": "Jak powinien zachować się kierowca przed rozpoczęciem wyprzedzania?",
+    "options": [
+      "Upewnić się, że ma odpowiednią widoczność i dostateczne miejsce",
+      "Włączyć tylko światła awaryjne",
+      "Zawsze użyć klaksonu"
+    ],
+    "correct": 0,
+    "explanation": "Wyprzedzanie wymaga upewnienia się, że można wykonać manewr bez zagrożenia i utrudnienia ruchu.",
+    "source": "PoRD, art. 24 ust. 1",
+    "visual": null
+  },
+  {
+    "id": "S17",
+    "type": "special",
+    "points": 2,
+    "category": "Bezpieczna jazda",
+    "question": "Na zwykłej drodze, poza obszarem zabudowanym, jak daleko za pojazdem należy ustawić trójkąt ostrzegawczy w przypadku awarii wymagającej sygnalizacji postoju?",
+    "options": [
+      "5 m",
+      "30–50 m",
+      "100 m na każdej drodze"
+    ],
+    "correct": 1,
+    "explanation": "Poza obszarem zabudowanym na drogach innych niż autostrada lub ekspresowa umieść trójkąt 30–50 m za pojazdem, jeśli zachodzą ustawowe warunki sygnalizacji.",
+    "source": "PoRD, art. 50 ust. 2",
+    "visual": null
+  },
+  {
+    "id": "S18",
+    "type": "special",
+    "points": 2,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Jakie światła można stosować zamiast świateł mijania w dzień przy normalnej przejrzystości powietrza?",
+    "options": [
+      "Światła do jazdy dziennej",
+      "Światła awaryjne",
+      "Światła drogowe"
+    ],
+    "correct": 0,
+    "explanation": "Od świtu do zmierzchu przy normalnej przejrzystości powietrza można używać świateł do jazdy dziennej zamiast mijania.",
+    "source": "PoRD, art. 51 ust. 2",
+    "visual": null
+  },
+  {
+    "id": "S19",
+    "type": "special",
+    "points": 1,
+    "category": "Znaki i sygnały",
+    "question": "Co informuje przedstawiony znak?",
+    "options": [
+      "Strefa zamieszkania",
+      "Parking",
+      "Przejście dla pieszych"
+    ],
+    "correct": 1,
+    "explanation": "D-18 wskazuje miejsce przeznaczone do postoju pojazdów.",
+    "source": "Znaki i sygnały drogowe, § 52",
+    "visual": "D-18"
+  },
+  {
+    "id": "S20",
+    "type": "special",
+    "points": 1,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Do czego służy prędkościomierz?",
+    "options": [
+      "Do pomiaru temperatury oleju",
+      "Do pomiaru prędkości pojazdu",
+      "Do wskazywania ciśnienia opon"
+    ],
+    "correct": 1,
+    "explanation": "Prędkościomierz umożliwia kontrolowanie aktualnej prędkości jazdy.",
+    "source": "Wyposażenie pojazdu",
+    "visual": null
+  },
+  {
+    "id": "S21",
+    "type": "special",
+    "points": 1,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Do czego służą światła cofania?",
+    "options": [
+      "Do sygnalizowania cofania i oświetlenia obszaru za samochodem",
+      "Do oznaczania postoju na poboczu",
+      "Do oświetlania pojazdu podczas jazdy nocą do przodu"
+    ],
+    "correct": 0,
+    "explanation": "Światła cofania sygnalizują jazdę wstecz i oświetlają przestrzeń za pojazdem.",
+    "source": "Wyposażenie pojazdu",
+    "visual": null
+  },
+  {
+    "id": "S22",
+    "type": "special",
+    "points": 1,
+    "category": "Znaki i sygnały",
+    "question": "Co oznacza przedstawiony znak D-6?",
+    "options": [
+      "Tunel",
+      "Przejście dla pieszych",
+      "Droga dla rowerów"
+    ],
+    "correct": 1,
+    "explanation": "D-6 oznacza miejsce przeznaczone do przechodzenia pieszych w poprzek drogi.",
+    "source": "Znaki i sygnały drogowe, § 47",
+    "visual": "D-6"
+  },
+  {
+    "id": "S23",
+    "type": "special",
+    "points": 1,
+    "category": "Budowa i obsługa pojazdu",
+    "question": "Gdzie kierowca znajdzie zalecane przez producenta wartości ciśnienia w oponach?",
+    "options": [
+      "W instrukcji lub na tabliczce informacyjnej pojazdu",
+      "Na znaku ograniczenia prędkości",
+      "W dowodzie osobistym"
+    ],
+    "correct": 0,
+    "explanation": "Producent wskazuje zalecane wartości, zwykle na tabliczce w pojeździe lub w instrukcji.",
+    "source": "Instrukcja obsługi pojazdu",
+    "visual": null
+  },
+  {
+    "id": "S24",
+    "type": "special",
+    "points": 1,
+    "category": "Znaki i sygnały",
+    "question": "Jaki rodzaj znaku przedstawiono?",
+    "options": [
+      "Nakazu",
+      "Ostrzegawczy",
+      "Zakazu"
+    ],
+    "correct": 1,
+    "explanation": "Żółty trójkątny znak z czerwoną obwódką A-30 należy do znaków ostrzegawczych.",
+    "source": "Znaki i sygnały drogowe, § 3",
+    "visual": "A-30"
+  }
+]
+</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), view=$("#view");
+const I={
+road:'<path d="M5 22 9 2h6l4 20M12 3v4m0 4v3m0 4v4"/>',
+home:'<path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/>',
+book:'<path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2zM12 6v15"/>',
+exam:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/>',
+sign:'<path d="m12 2 10 18H2zM12 9v4m0 3h.01"/>',
+chart:'<path d="M3 3v18h18M7 17v-6m5 6V7m5 10V4"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+moon:'<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="m9 2-.7 3.2-2 .9-2.9-1.6L1 8.6l2.8 1.8v3.2L1 15.4l2.4 4.1 2.9-1.6 2 .9L9 22h6l.7-3.2 2-.9 2.9 1.6 2.4-4.1-2.8-1.8v-3.2L23 8.6l-2.4-4.1-2.9 1.6-2-.9L15 2z"/>',
+arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+back:'<path d="M20 12H5m6-6-6 6 6 6"/>',
+chevron:'<path d="m9 5 7 7-7 7"/>',
+check:'<path d="m4 12 5 5L20 6"/>',
+x:'<path d="m6 6 12 12M18 6 6 18"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+flame:'<path d="M12 2c1 5 6 6 6 11a6 6 0 1 1-12 0c0-3 2-5 4-7 0 3 2 4 2 4 2-2 2-5 0-8z"/>',
+repeat:'<path d="M4 9a8 8 0 0 1 14-4l2 3M20 4v4h-4M20 15a8 8 0 0 1-14 4l-2-3m0 4v-4h4"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+trophy:'<path d="M7 3h10v7a5 5 0 0 1-10 0V3zM7 5H3v3a5 5 0 0 0 4 5m10-8h4v3a5 5 0 0 1-4 5m-5 2v5m-5 1h10"/>',
+search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+shield:'<path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6zM8 12l3 3 5-6"/>',
+cross:'<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
+car:'<path d="M4 17v-5l2-6h12l2 6v5H4zm0 0v3m16-3v3M4 12h16M7 15h1m8 0h1"/>',
+speed:'<path d="M3 18a9 9 0 1 1 18 0H3zm9-4 4-5"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/>',
+trash:'<path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/>',
+layers:'<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/>',
+};
+const icon=(name,size=24)=>'<svg class="icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(I[name]||I.info)+'</svg>';
+$("#brandIcon").innerHTML=icon("road");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const percent=(n,d)=>d?Math.round(n/d*100):0;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const Q=JSON.parse($("#questions-data").textContent);
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const cats=[...new Set(Q.map(q=>q.category))];
+const catIcons=["road","sign","speed","cross","car","shield"];
+const navs=[["start","Start","home"],["learn","Nauka","book"],["exam","Egzamin","exam"],["signs","Znaki","sign"],["stats","Statystyki","chart"]];
+const quotas={basic:{3:10,2:6,1:4},special:{3:6,2:4,1:2}};
+const K="jazdapro-b-v1";
+const defaults=()=>({version:1,theme:"auto",records:{},days:{},history:[],exam:null,lastCategory:"all"});
+let state=defaults(), storageError=false, toastTimer, active="start", learnSession=null, resultId=null, signFilter="all", signQuery="", flash=null, returnFocus=null, tickHandle=null;
+function dayKey(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return y+"-"+m+"-"+d}
+function pastDay(n){let d=new Date();d.setDate(d.getDate()-n);return dayKey(d)}
+function niceDate(s){let d=new Date(s);return Number.isNaN(d.getTime())?"—":d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"})}
+function duration(ms){let n=Math.max(0,Math.floor(ms/1000));return Math.floor(n/60)+" min "+String(n%60).padStart(2,"0")+" s"}
+function validAnswer(q,a){return Number.isInteger(a)&&a>=0&&a<q.options.length}
+function int(v,max=1000000){return Number.isFinite(v)?clamp(Math.trunc(v),0,max):0}
+function sanitize(raw){
+ if(!raw||typeof raw!=="object"||raw.version!==1||!raw.records||typeof raw.records!=="object"||!raw.days||typeof raw.days!=="object"||!Array.isArray(raw.history))throw new Error("Nieprawidłowy format kopii JazdaPRO (wersja 1).");
+ const s=defaults();
+ s.theme=["auto","light","dark"].includes(raw.theme)?raw.theme:"auto";
+ s.lastCategory=["all","errors","hard",...cats].includes(raw.lastCategory)?raw.lastCategory:"all";
+ for(const [id,r] of Object.entries(raw.records)){if(!byId[id]||!r||typeof r!=="object")continue;let attempts=int(r.attempts),correct=int(r.correct,attempts);if(!attempts)continue;let consecutive=int(r.consecutive,correct);s.records[id]={attempts,correct,consecutive,lastCorrect:r.lastCorrect===true,review:r.review===true&&consecutive<2}}
+ for(const [d,n] of Object.entries(raw.days)){if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=dayKey()&&int(n)>0)s.days[d]=int(n)}
+ for(const h of raw.history){if(!h||typeof h.id!=="string"||!Array.isArray(h.answers)||h.answers.length!==32||!Number.isFinite(h.started)||!Number.isFinite(h.finished)||h.finished<h.started)continue;let ids=new Set(),answers=[];for(const a of h.answers){const q=byId[a?.qid];if(!q||ids.has(q.id)||!(a.answer===null||validAnswer(q,a.answer)))break;ids.add(q.id);answers.push({qid:q.id,answer:a.answer})}if(answers.length!==32||!validExamIds(answers.map(a=>a.qid)))continue;let score=answers.reduce((v,a)=>v+(byId[a.qid].correct===a.answer?byId[a.qid].points:0),0);s.history.push({id:h.id.slice(0,100),started:h.started,finished:h.finished,score,answers})}
+ const e=raw.exam;if(e&&validExamIds(e.ids)&&Number.isFinite(e.started)&&Number.isFinite(e.deadline)&&Number.isInteger(e.index)&&e.index>=0&&e.index<32&&Array.isArray(e.answers)&&e.answers.length===e.index&&["read","answer"].includes(e.phase)){const q=byId[e.ids[e.index]];if((q.type==="basic"||e.phase==="answer")&&e.answers.every((a,i)=>a?.qid===e.ids[i]&&(a.answer===null||validAnswer(byId[a.qid],a.answer)))&&(e.selected===null||validAnswer(q,e.selected))){s.exam={ids:[...e.ids],index:e.index,answers:e.answers.map(a=>({qid:a.qid,answer:a.answer})),phase:e.phase,deadline:e.deadline,started:e.started,selected:e.selected}}}
+ return s;
+}
+function save(){try{localStorage.setItem(K,JSON.stringify(state));storageError=false}catch(e){storageError=true}updateStorage()}
+function updateStorage(){let el=$("#storageWarning");el.hidden=!storageError;el.textContent=storageError?"Przeglądarka zablokowała zapis lokalny. Możesz nadal ćwiczyć, ale wyeksportuj postępy przed zamknięciem aplikacji.":""}
+try{let raw=localStorage.getItem(K);if(raw)state=sanitize(JSON.parse(raw))}catch(e){storageError=true}
+function record(q,answer){const r=state.records[q.id]||{attempts:0,correct:0,consecutive:0,lastCorrect:false,review:false},ok=answer===q.correct;r.attempts++;if(ok){r.correct++;r.consecutive++;if(r.consecutive>=2)r.review=false}else{r.consecutive=0;r.review=true}r.lastCorrect=ok;state.records[q.id]=r;const d=dayKey();state.days[d]=(state.days[d]||0)+1;save()}
+function reviewIds(){return Q.filter(q=>state.records[q.id]?.review).map(q=>q.id)}
+function metrics(){const rec=Object.values(state.records),attempts=rec.reduce((a,r)=>a+r.attempts,0),correct=rec.reduce((a,r)=>a+r.correct,0),seen=rec.length,mastered=rec.filter(r=>r.lastCorrect&&!r.review).length;let streak=0,i=state.days[dayKey()]?0:1;for(;state.days[pastDay(i)];i++)streak++;return{attempts,correct,seen,mastered,streak,accuracy:percent(correct,attempts),ready:Math.round((mastered/Q.length)*100),errors:reviewIds().length}}
+function categoryMetrics(c){const list=Q.filter(q=>q.category===c);return{total:list.length,seen:list.filter(q=>state.records[q.id]).length,mastered:list.filter(q=>state.records[q.id]?.lastCorrect&&!state.records[q.id]?.review).length}}
+function theme(){const dark=state.theme==="dark"||(state.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";document.querySelector('meta[name="theme-color"]').content=dark?"#0d1523":"#f5f7fb";$("#themeBtn").innerHTML=icon(dark?"sun":"moon");$("#themeBtn").setAttribute("aria-label",dark?"Włącz jasny motyw":"Włącz ciemny motyw")}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",theme);
+$("#themeBtn").onclick=()=>{state.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";save();theme()};
+$("#settingsBtn").innerHTML=icon("settings");
+function toast(msg){const el=$("#toast");el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3200)}
+const btn=(label,action,style="primary",ic="",extra="")=>'<button class="btn btn-'+style+'" data-action="'+action+'" '+extra+'>'+(ic?icon(ic):"")+esc(label)+'</button>';
+const progress=p=>'<div class="progress-track" role="progressbar" aria-valuenow="'+clamp(p,0,100)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Postęp"><div class="progress-fill" style="width:'+clamp(p,0,100)+'%"></div></div>';
+const heading=(title,sub="")=>'<div class="heading"><div><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':"")+'</div></div>';
+const empty=(ic,title,p,action="")=>'<div class="card empty">'+icon(ic)+'<h2>'+esc(title)+'</h2><p>'+esc(p)+'</p>'+action+'</div>';
+function navRender(){ $("#nav").innerHTML=navs.map(([id,label,ic])=>'<button data-nav="'+id+'" class="'+(id===active?"active":"")+'" '+(id===active?'aria-current="page"':'')+'>'+icon(ic)+'<span>'+label+'</span></button>').join("")}
+function navigate(id,{keep=false}={}){if(!navs.some(n=>n[0]===id))return;if(active==="exam"&&state.exam&&id!=="exam"){toast("Egzamin trwa dalej — czas nie jest zatrzymywany.");}active=id;if(!keep){if(id!=="learn")learnSession=null;if(id!=="signs")flash=null;if(id!=="exam")resultId=null}render();window.scrollTo({top:0,behavior:"instant"})}
+function actionCard(title,desc,ic,act){return '<button class="card action-card" data-action="'+act+'"><span class="tile-icon">'+icon(ic)+'</span><span class="tile-info"><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></span>'+icon("chevron")+'</button>'}
+function metricCard(ic,value,label){return '<article class="card metric"><span class="metric-icon">'+icon(ic)+'</span><strong>'+esc(value)+'</strong><span class="metric-label">'+esc(label)+'</span></article>'}
+function ring(p){const c=2*Math.PI*47;return '<div class="ring" aria-label="Gotowość '+p+' procent"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="47" fill="none" stroke="#ffffff22" stroke-width="9"/><circle cx="55" cy="55" r="47" fill="none" stroke="#69e8bb" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-p/100))+'"/></svg><div><strong>'+p+'%</strong><small>GOTOWOŚĆ</small></div></div>'}
+function dashboard(){const m=metrics(),goal=10,today=state.days[dayKey()]||0,last=state.history[0];return '<div class="page">'+
+ '<section class="hero"><div><div class="kicker">Kategoria B</div><h1>Twoja droga do prawa jazdy</h1><p>Ćwicz przepisy, powtarzaj błędy i sprawdź się w realistycznym egzaminie.</p>'+btn("Kontynuuj naukę","continue","primary","arrow", 'aria-label="Kontynuuj naukę"')+'</div><div class="readiness">'+ring(m.ready)+'<div class="ring-copy"><h3>'+ (m.ready>=90?"Blisko celu!":m.ready>=50?"Jesteś na dobrej drodze":"Zacznij od podstaw")+'</h3><p>'+m.mastered+' z '+Q.length+' pytań opanowanych. Gotowość to udział pytań opanowanych w bazie, nie prognoza wyniku WORD.</p></div></div></section>'+
+ '<div class="stats-strip">'+metricCard("book",m.seen+"/"+Q.length,"Przerobione pytania")+metricCard("flame",m.streak+(m.streak===1?" dzień":" dni"),"Seria nauki")+metricCard("target",m.accuracy+"%","Skuteczność")+metricCard("repeat",m.errors,"Do powtórki")+'</div>'+
+ '<div class="dashboard-bottom"><section class="column"><div class="section-title"><h2>Wybierz tryb nauki</h2></div>'+actionCard("Nauka działami","Ćwicz w swoim tempie, z wyjaśnieniami","book","open-learn")+actionCard("Symulator egzaminu","32 pytania · 74 pkt · limit czasu","exam","open-exam")+actionCard("Znaki drogowe","Katalog i interaktywne fiszki","sign","open-signs")+actionCard("Moje błędy",m.errors?m.errors+" pyt. czeka na powtórkę":"Tutaj pojawią się pytania do powtórzenia","repeat","learn-errors")+'</section><section class="column"><h2>Twój plan na dziś</h2><div class="card column"><div class="row spread"><span class="tile-icon">'+icon("target")+'</span><span class="pill accent">Cel dzienny</span></div><h3>'+today+' / '+goal+' odpowiedzi</h3>'+progress(percent(Math.min(today,goal),goal))+'<p class="small">'+(today>=goal?"Cel osiągnięty! Świetna robota.":'Jeszcze '+(goal-today)+' odpowiedzi do osiągnięcia celu.')+'</p>'+btn("Ucz się teraz","continue","outline","arrow")+'</div><div class="card column"><div class="row"><span class="tile-icon">'+icon("trophy")+'</span><h3>Ostatni egzamin</h3></div>'+(last?'<div class="row spread"><strong style="font-size:1.6rem">'+last.score+' / 74</strong><span class="pill '+(last.score>=68?'good':'bad')+'">'+(last.score>=68?'ZDANY':'NIEZDANY')+'</span></div><p class="small">'+niceDate(last.finished)+'</p>'+btn("Zobacz wynik","history:"+esc(last.id),"outline","chevron"):'<p class="muted small">Nie masz jeszcze ukończonego egzaminu.</p>'+btn("Rozpocznij próbny egzamin","open-exam","outline","arrow"))+'</div></section></div></div>'}
+/* Katalog znaków: kod, grupa, nazwa, opis, paragraf, grafika (rysowana z SVG). */
+const SIGNS=[
+["A-7","Ostrzegawcze","Ustąp pierwszeństwa","Ostrzega o skrzyżowaniu z drogą z pierwszeństwem; ustąp pierwszeństwa.","§ 5"],
+["A-1","Ostrzegawcze","Niebezpieczny zakręt w prawo","Ostrzega o niebezpiecznym zakręcie w prawo.","§ 4"],
+["A-16","Ostrzegawcze","Przejście dla pieszych","Ostrzega o przejściu dla pieszych.","§ 8"],
+["A-17","Ostrzegawcze","Dzieci","Ostrzega o miejscu szczególnie uczęszczanym przez dzieci.","§ 8"],
+["A-30","Ostrzegawcze","Inne niebezpieczeństwo","Ostrzega o niebezpieczeństwie innym niż określone pozostałymi znakami ostrzegawczymi. Może być uzupełniony tabliczką.","§ 11"],
+["B-1","Zakazu","Zakaz ruchu w obu kierunkach","Zakazuje ruchu na drodze pojazdów i innych wskazanych uczestników, z uwzględnieniem wyjątków oraz tabliczek.","§ 16"],
+["B-2","Zakazu","Zakaz wjazdu","Zakazuje wjazdu od strony ustawienia znaku.","§ 17"],
+["B-20","Zakazu","STOP","Nakazuje zatrzymać pojazd przed wjazdem na drogę z pierwszeństwem i ustąpić pierwszeństwa.","§ 21"],
+["B-33","Zakazu","Ograniczenie prędkości","Zakazuje przekraczania prędkości wskazanej na znaku (tu: 50 km/h).","§ 27"],
+["B-35","Zakazu","Zakaz postoju","Zakazuje postoju pojazdu; z uwzględnieniem ewentualnych informacji na znaku lub tabliczce.","§ 28"],
+["B-36","Zakazu","Zakaz zatrzymywania się","Zakazuje zatrzymywania pojazdu, jeżeli nie wynika ono z warunków lub przepisów ruchu.","§ 28"],
+["C-2","Nakazu","Nakaz jazdy w prawo za znakiem","Nakazuje ruch w prawo za znakiem.","§ 35"],
+["C-4","Nakazu","Nakaz jazdy w lewo za znakiem","Nakazuje ruch w lewo za znakiem.","§ 35"],
+["C-5","Nakazu","Nakaz jazdy prosto","Nakazuje jazdę na wprost.","§ 35"],
+["C-9","Nakazu","Nakaz jazdy z prawej strony znaku","Nakazuje przejechać z prawej strony znaku.","§ 35"],
+["C-12","Nakazu","Ruch okrężny","Ruch odbywa się wokół wyspy lub placu w kierunku strzałek. Gdy znak występuje z A-7, pierwszeństwo ma ruch na skrzyżowaniu.","§ 36"],
+["D-1","Informacyjne","Droga z pierwszeństwem","Oznacza początek lub kontynuację drogi z pierwszeństwem.","§ 43"],
+["D-3","Informacyjne","Droga jednokierunkowa","Oznacza początek lub kontynuację drogi lub jezdni, na której ruch odbywa się w jednym kierunku.","§ 44"],
+["D-6","Informacyjne","Przejście dla pieszych","Oznacza miejsce przeznaczone do przechodzenia pieszych w poprzek drogi.","§ 47"],
+["D-18","Informacyjne","Parking","Oznacza miejsce przeznaczone do postoju pojazdów.","§ 52"],
+["D-40","Informacyjne","Strefa zamieszkania","Oznacza wjazd do strefy, w której piesi mają pierwszeństwo, a limit to 20 km/h. Postój tylko w miejscach wyznaczonych.","§ 58; PoRD art. 11, 20, 49"]
+].map(([code,group,name,desc,source])=>({code,group,name,desc,source}));
+const signByCode=Object.fromEntries(SIGNS.map(s=>[s.code,s]));
+function signSvg(code){let p="",tri='<path d="M50 8 96 87Q98 91 92 92H8Q2 91 4 87Z" fill="#db282c"/><path d="M50 24 83 82H17Z" fill="#ffe329"/>';
+ const red='<circle cx="50" cy="50" r="44" fill="#fff" stroke="#d8272b" stroke-width="10"/>';
+ const blue='<circle cx="50" cy="50" r="46" fill="#1357a4" stroke="#fff" stroke-width="2"/>';
+ const square='<rect x="4" y="4" width="92" height="92" rx="3" fill="#1658a3" stroke="#fff" stroke-width="2"/>';
+ const up='<path d="M50 17 26 45h15v38h18V45h15z" fill="#fff"/>';
+ const walk='<circle cx="52" cy="35" r="6"/><path d="m51 43-8 15 13 10 5 15m-18-25-10 23m18-38 15 11m-21-9-10 10" fill="none" stroke="#101b25" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+ switch(code){
+ case "A-7":p='<path d="M5 11H95Q98 11 96 16L54 94Q50 100 46 94L4 16Q2 11 5 11Z" fill="#d9272b"/><path d="M18 22H82L50 81Z" fill="#ffe329"/>';break;
+ case "A-1":p=tri+'<path d="M43 80V59q0-24 26-24h8v13h-8q-13 0-13 12v20Z" fill="#17202a"/>';break;
+ case "A-16":p=tri+walk+'<path d="M24 86h52m-44-5h36" stroke="#101b25" stroke-width="2"/>';break;
+ case "A-17":p=tri+'<g fill="#111" stroke="#111" stroke-width="4" stroke-linecap="round"><circle cx="40" cy="43" r="4"/><path d="m40 49-5 14 9 10m-9-10-9 12m14-25 12 9m-15-9-9 5"/><circle cx="65" cy="50" r="3.5"/><path d="m65 56-4 12 8 9m-8-9-7 11m11-22 8 5m-11-6-10 3"/></g>';break;
+ case "A-30":p=tri+'<path d="M46 34h8l-1.6 30h-4.8z" fill="#111"/><circle cx="50" cy="72" r="4.5"/>';break;
+ case "B-1":p=red;break;
+ case "B-2":p='<circle cx="50" cy="50" r="47" fill="#d8272b" stroke="white" stroke-width="2"/><rect x="14" y="41" width="72" height="18" rx="1" fill="#fff"/>';break;
+ case "B-20":p='<path d="M32 3H68L97 32V68L68 97H32L3 68V32Z" fill="#d8272b" stroke="#fff" stroke-width="3"/><text x="50" y="60" font-size="27" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle" fill="#fff">STOP</text>';break;
+ case "B-33":p=red+'<text x="50" y="65" font-size="43" font-family="Arial,sans-serif" font-weight="700" fill="#15171b" text-anchor="middle">50</text>';break;
+ case "B-35":case "B-36":p='<circle cx="50" cy="50" r="44" fill="#1457a0" stroke="#d8272b" stroke-width="10"/><path d="m19 19 62 62" stroke="#d8272b" stroke-width="10"/>'+(code==="B-36"?'<path d="m81 19-62 62" stroke="#d8272b" stroke-width="10"/>':"");break;
+ case "C-2":p=blue+'<path d="M32 82V43q0-12 12-12h14V18l24 23-24 23V50H51v32z" fill="#fff"/>';break;
+ case "C-4":p=blue+'<g transform="translate(100 0) scale(-1 1)"><path d="M32 82V43q0-12 12-12h14V18l24 23-24 23V50H51v32z" fill="#fff"/></g>';break;
+ case "C-5":p=blue+up;break;
+ case "C-9":p=blue+'<path d="m25 18 42 39 1-17 19 39-41-14 16-2L18 27z" fill="#fff"/>';break;
+ case "C-12":p=blue+[0,120,240].map(a=>'<g transform="rotate('+a+' 50 50)"><path d="M78 50A28 28 0 0 0 54 22" fill="none" stroke="white" stroke-width="8"/><path d="M40 22 58 11 58 33Z" fill="white"/></g>').join("");break;
+ case "D-1":p='<path d="m50 3 47 47-47 47L3 50Z" fill="#fff" stroke="#171717" stroke-width="2"/><path d="m50 14 36 36-36 36-36-36z" fill="#ffdd22" stroke="#171717" stroke-width="1"/>';break;
+ case "D-3":p=square+up;break;
+ case "D-6":p=square+'<path d="M50 12 89 83H11z" fill="white"/><g transform="translate(6 -5) scale(.9)">'+walk+'</g><g fill="#111"><path d="m17 84 8-8h8l-5 8zm17 0 5-8h8l-2 8zm19 0v-8h8l3 8zm19 0-5-8h8l8 8z"/></g>';break;
+ case "D-18":p=square+'<text x="50" y="79" font-family="Arial,sans-serif" font-weight="700" font-size="79" text-anchor="middle" fill="white">P</text>';break;
+ case "D-40":p='<rect x="2" y="13" width="96" height="74" rx="2" fill="#1658a3" stroke="#fff" stroke-width="2"/><g stroke="white" fill="none" stroke-width="3"><path d="M8 50 22 38 36 50v25H8zM15 75V61h10v14"/><path d="m55 68 4-9h22l6 9v9H55zM59 77v4m24-4v4"/><circle cx="51" cy="35" r="4" fill="white"/><path d="m51 42-5 11-2 12m2-12 10 10m-5-21 7 11m-7-10-8 8"/><circle cx="38" cy="69" r="3.5" fill="white"/></g>';break;
+ default:p=square+'<text x="50" y="60" text-anchor="middle" fill="#fff" font-size="15">'+esc(code)+'</text>';
+ }
+ return '<svg class="sign-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Grafika znaku '+esc(code)+'" role="img">'+p+'</svg>'
+}
+function diagram(code){
+ if(signByCode[code])return signSvg(code);
+ const car=(x,y,r,fill)=>'<g transform="translate('+x+' '+y+') rotate('+r+')"><rect x="-13" y="-25" width="26" height="50" rx="8" fill="'+fill+'" stroke="#123140" stroke-width="1.5"/><path d="M-9-12H9L7-5H-7ZM-8 7H8v8H-8z" fill="#d9e7ee"/><path d="M-10-21h5m10 0h5" stroke="#fff6ad" stroke-width="3"/></g>';
+ const arrow=(x,y,r,fill)=>'<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M0 13V-15m-8 8 8-8 8 8" stroke="'+fill+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>';
+ let content='';
+ if(code==="cross"||code==="jam"){content='<rect width="360" height="200" fill="#b9d5bc"/><path d="M142 0h76v200h-76zM0 62h360v76H0z" fill="#5b6872"/><path d="M180 0v62m0 76v62M0 100h142m76 0h142" stroke="#f5f2d5" stroke-width="2" stroke-dasharray="11 9"/>'+car(198,166,0,"#3d9fe8")+arrow(198,125,0,"#a4d5ff")+(code==="cross"?car(296,84,-90,"#efb33d")+arrow(252,84,-90,"#ffe6ad"):car(198,25,0,"#e97260")+car(198,75,0,"#efb33d")+car(198,125,0,"#d4d7db"));}
+ else if(code==="zebra"){content='<rect width="360" height="200" fill="#b9d5bc"/><rect x="0" y="42" width="360" height="116" fill="#596772"/><path d="M0 100H360" stroke="#f4efda" stroke-width="2" stroke-dasharray="12 10"/><g fill="#fff"><path d="M155 45h39v10h-39zm0 20h39v10h-39zm0 20h39v10h-39zm0 20h39v10h-39zm0 20h39v10h-39zm0 20h39v10h-39z"/></g>'+car(85,127,90,"#3d9fe8")+'<circle cx="175" cy="26" r="9" fill="#334455"/><path d="M175 36v20m-10-9 10 4 9-5m-9 10-7 12m7-12 8 12" stroke="#17243a" stroke-width="4" stroke-linecap="round"/>';}
+ else if(code==="highway"){content='<rect width="360" height="200" fill="#bad4bd"/><rect x="0" y="35" width="360" height="130" fill="#5b6872"/><path d="M0 100h360" stroke="#f1eedb" stroke-width="2" stroke-dasharray="14 12"/>'+car(85,131,90,"#3d9fe8")+car(286,131,90,"#e7b14d")+'<path d="M120 133h130m-130-9v18m130-18v18" stroke="#fff" stroke-width="2"/><text x="185" y="119" font-size="14" font-weight="700" text-anchor="middle" fill="white">odstęp</text>'+arrow(178,72,90,"#e8e8d8");}
+ else if(code==="redlight"||code==="arrowlight"){content='<rect width="360" height="200" fill="#dce8ee"/><rect x="174" y="120" width="12" height="74" fill="#778694"/><rect x="132" y="10" width="96" height="152" rx="15" fill="#273740"/><circle cx="180" cy="37" r="18" fill="#f3413e"/><circle cx="180" cy="84" r="18" fill="#5b4c29"/><circle cx="180" cy="131" r="18" fill="#244c37"/>'+(code==="arrowlight"?'<rect x="237" y="101" width="56" height="56" rx="9" fill="#23343b"/><path d="M249 129h31m-12-10 12 10-12 10" stroke="#5bf197" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':"");}
+ else if(code==="roundabout"){content='<rect width="360" height="200" fill="#b9d5bc"/><path d="M145 0h70v200h-70zM0 65h360v70H0z" fill="#5b6872"/><circle cx="180" cy="100" r="76" fill="#5b6872"/><circle cx="180" cy="100" r="43" fill="#83b78a"/>'+car(202,177,0,"#3d9fe8")+car(119,100,180,"#e9b23e")+'<path d="M230 35 248 35 239 52Z" fill="#ffe329" stroke="#d8272b" stroke-width="3"/><path d="M238 63v-11" stroke="#7b858d" stroke-width="2"/>';}
+ else return "";
+ return '<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schemat sytuacji drogowej">'+content+'</svg>'
+}
+function visual(q){return q.visual?'<div class="question-visual">'+diagram(q.visual)+'</div>':""}
+function options(q,selection=null,feedback=false,disabled=false){return '<div class="column">'+q.options.map((o,i)=>{const cl=feedback?(i===q.correct?"correct":i===selection?"incorrect":""):(i===selection?"selected":"");return '<button class="choice '+cl+'" data-action="answer:'+i+'" '+(feedback||disabled?"disabled":"")+' aria-pressed="'+(selection===i)+'"><span class="letter">'+(q.type==="basic"?(i===0?"T":"N"):"ABC"[i])+'</span><span class="text">'+esc(o)+'</span>'+(feedback&&i===q.correct?icon("check"):feedback&&i===selection?icon("x"):"")+'</button>'}).join("")+'</div>'}
+function legal(q){return '<span class="source">Podstawa: '+esc(q.source)+'</span>'}
+function learnHome(){const m=metrics();return '<div class="page">'+heading("Nauka","Wybierz dział i ucz się bez presji czasu.")+'<div class="review-banner">'+icon("repeat")+'<div class="review-info"><h3>Moje błędy · '+m.errors+'</h3><p>Odpowiedz poprawnie 2 razy z rzędu, aby usunąć pytanie z powtórek.</p></div>'+btn("Powtórz","learn-errors","outline",'',m.errors?"":'disabled')+'</div><div class="grid grid-fluent">'+actionCard("Wszystkie pytania",Q.length+" pytań · losowa kolejność","layers","learn-all")+actionCard("Trudne pytania","Pytania za 3 punkty i wymagające powtórki","target","learn-hard")+'</div><div class="section-title"><h2>Działy tematyczne</h2></div><div class="grid grid-fluent">'+cats.map((c)=>{let i=["Pierwszeństwo przejazdu","Znaki i sygnały","Prędkość i hamowanie","Pierwsza pomoc","Budowa i obsługa pojazdu","Bezpieczna jazda"].indexOf(c),m=categoryMetrics(c);return '<button class="card category" data-action="learn-cat:'+cats.indexOf(c)+'"><div class="row"><span class="tile-icon">'+icon(catIcons[i]||"book")+'</span><div><h3>'+esc(c)+'</h3><small>'+m.total+' pytań</small></div>'+icon("chevron",17)+'</div>'+progress(percent(m.mastered,m.total))+'<span class="count">'+m.mastered+' / '+m.total+' opanowanych</span></button>'}).join("")+'</div></div>'}
+function startLearning(mode){let ids,title;if(mode==="errors"){ids=shuffle(reviewIds());title="Moje błędy"}else if(mode==="hard"){ids=shuffle(Q.filter(q=>q.points===3||state.records[q.id]?.review).map(q=>q.id));title="Trudne pytania"}else if(mode==="all"){ids=shuffle(Q.map(q=>q.id));title="Wszystkie pytania"}else{ids=shuffle(Q.filter(q=>q.category===mode).map(q=>q.id));title=mode}
+ // Nieprzerobione pytania najpierw, a w powtórkach nie sortuj po przerobieniu.
+ if(mode!=="errors")ids.sort((a,b)=>Number(!!state.records[a])-Number(!!state.records[b]));
+ state.lastCategory=mode;save();learnSession={mode,title,ids,index:0,answer:null,corr:0,done:false};active="learn";render();window.scrollTo({top:0,behavior:"instant"});
+}
+function learnView(){const s=learnSession;if(!s)return learnHome();if(!s.ids.length)return '<div class="page">'+btn("Wróć do nauki","end-learn","ghost","back") +empty("check","Brak pytań do powtórki","Nie masz aktualnie żadnych błędów do utrwalenia. Wybierz inny tryb.",btn("Wybierz dział","end-learn","primary"))+'</div>';
+ if(s.done)return '<div class="page">'+empty("trophy","Sesja zakończona",s.corr+" z "+s.ids.length+" odpowiedzi poprawnych ("+percent(s.corr,s.ids.length)+"%). Do powtórki: "+reviewIds().length+".",'<div class="quiz-actions">'+btn("Powtórz sesję","restart-learn","primary","repeat")+btn("Wybierz dział","end-learn","outline","back")+'</div>')+'</div>';
+ const q=byId[s.ids[s.index]],answered=s.answer!==null,ok=s.answer===q.correct,r=state.records[q.id];return '<div class="page"><div class="heading">'+btn("Wróć do nauki","end-learn","ghost","back")+'<strong class="small">'+esc(s.title)+'</strong></div><section class="card quiz-card"><div class="quiz-top"><strong>Pytanie '+(s.index+1)+' z '+s.ids.length+'</strong><span class="pill accent">'+q.points+' pkt</span></div>'+progress(percent(s.index+(answered?1:0),s.ids.length))+'<div class="q-info"><span class="pill">'+esc(q.category)+'</span>'+(r?.review?'<span class="pill warn">Do powtórki '+r.consecutive+'/2</span>':"")+'</div><h2>'+esc(q.question)+'</h2>'+visual(q)+options(q,s.answer,answered,false)+(answered?'<div class="feedback '+(ok?"good":"bad")+'" role="status"><strong>'+icon(ok?"check":"x")+' '+(ok?"Poprawna odpowiedź":"Niepoprawna odpowiedź")+'</strong><div><strong>Dlaczego?</strong><p>'+esc(q.explanation)+'</p></div>'+legal(q)+(r?.review?'<p class="small">Do usunięcia z błędów: '+(2-r.consecutive)+' kolejne poprawne odpowiedzi.</p>':"")+'</div>'+btn(s.index===s.ids.length-1?"Zakończ sesję":"Następne pytanie","next-learn","primary","arrow"):'<p class="small">Wybierz jedną odpowiedź.</p>')+'</section></div>'}
+function learnAnswer(i){const s=learnSession;if(!s||s.done||s.answer!==null)return;const q=byId[s.ids[s.index]];if(!validAnswer(q,i))return;s.answer=i;if(i===q.correct)s.corr++;record(q,i);render()}
+function nextLearn(){if(!learnSession||learnSession.answer===null)return;const s=learnSession;if(s.index+1===s.ids.length)s.done=true;else{s.index++;s.answer=null}render();window.scrollTo({top:0,behavior:"instant"})}
+/* Egzamin: rozkład wg § 19 rozporządzenia (20 podstawowych + 12 specjalistycznych). */
+
+function validExamIds(ids){if(!Array.isArray(ids)||ids.length!==32||new Set(ids).size!==32||ids.some(id=>!byId[id]))return false;return ["basic","special"].every((type)=>[1,2,3].every(p=>ids.filter((id,i)=>byId[id].type===type&&byId[id].points===p&&(type==="basic"?i<20:i>=20)).length===quotas[type][p]))}
+function generateExam(){let ids=[];for(const type of ["basic","special"]){let group=[];for(const points of [3,2,1]){const pool=Q.filter(q=>q.type===type&&q.points===points);if(pool.length<quotas[type][points])throw new Error("Za mało pytań w grupie "+type+" / "+points+" pkt.");group.push(...shuffle(pool).slice(0,quotas[type][points]).map(q=>q.id))}ids.push(...shuffle(group))}return ids}
+function newExam(){try{const ids=generateExam(),now=Date.now();state.exam={ids,index:0,answers:[],phase:"read",selected:null,started:now,deadline:now+20000};resultId=null;save();active="exam";render();window.scrollTo({top:0,behavior:"instant"})}catch(e){toast(e.message)}}
+function changeExamPhase(anchor=Date.now()){if(!state.exam||state.exam.phase!=="read")return;state.exam.phase="answer";state.exam.deadline=anchor+15000;save()}
+function advanceExam(anchor=Date.now()){const e=state.exam;if(!e||e.phase!=="answer")return;const q=byId[e.ids[e.index]],a=e.selected;e.answers.push({qid:q.id,answer:a});record(q,a);e.index++;
+ if(e.index===e.ids.length){const score=e.answers.reduce((n,a)=>n+(byId[a.qid].correct===a.answer?byId[a.qid].points:0),0),h={id:"e-"+e.started+"-"+Math.random().toString(36).slice(2,7),started:e.started,finished:Math.max(e.started,anchor),score,answers:e.answers};state.history.unshift(h);state.exam=null;resultId=h.id;save();if(active!=="exam")toast("Egzamin zakończony. Wynik znajdziesz w statystykach.");return}
+ const next=byId[e.ids[e.index]];e.selected=null;e.phase=next.type==="basic"?"read":"answer";e.deadline=anchor+(next.type==="basic"?20000:50000);save()
+}
+function examTick(draw=true){let change=false,now=Date.now();while(state.exam&&now>=state.exam.deadline){const e=state.exam,anchor=e.deadline;if(e.phase==="read")changeExamPhase(anchor);else advanceExam(anchor);change=true}if(change&&draw&&active==="exam"){render();return}if(change&&draw&&active==="start"){render();return}if(state.exam&&active==="exam"){const e=state.exam,n=Math.max(0,Math.ceil((e.deadline-now)/1000)),limit=e.phase==="read"?20:byId[e.ids[e.index]].type==="basic"?15:50;const t=$("#timerNum"),bar=$("#timerBar"),wrap=$("#timerWrap");if(t)t.textContent=String(n).padStart(2,"0")+" s";if(bar)bar.style.width=clamp(100*(e.deadline-now)/(limit*1000),0,100)+"%";if(wrap)wrap.classList.toggle("urgent",n<=5);if(bar?.parentElement)bar.parentElement.classList.toggle("urgent",n<=5)}}
+function examHome(){return '<div class="page">'+heading("Egzamin teoretyczny","Symulacja zasad egzaminu państwowego WORD.")+'<div class="exam-overview"><div class="card column"><div class="row"><span class="tile-icon">'+icon("exam")+'</span><span class="pill accent">Kategoria B</span></div><h2>Sprawdź, czy jesteś gotowy</h2><p class="muted">Losowany zestaw z autorskiej bazy. Odpowiedzi nie są oceniane w trakcie egzaminu — zobaczysz je dopiero na końcu.</p><div class="grid grid-2">'+metricCard("layers",32,"Pytania")+metricCard("trophy","68/74","Próg zaliczenia")+'</div>'+btn("Rozpocznij egzamin","start-exam","primary","arrow")+'</div><div class="card column"><h2>Zasady egzaminu</h2><div class="exam-rules"><div class="rule"><span class="tile-icon">'+icon("clock")+'</span><div><strong>20 pytań TAK/NIE</strong><p>20 s na zapoznanie się + 15 s na odpowiedź</p></div></div><div class="rule"><span class="tile-icon">'+icon("clock")+'</span><div><strong>12 pytań A/B/C</strong><p>50 s na przeczytanie i wybór odpowiedzi</p></div></div><div class="rule"><span class="tile-icon">'+icon("target")+'</span><div><strong>1, 2 lub 3 punkty</strong><p>Wysoka, średnia i niska waga. Zawsze 74 pkt maks.</p></div></div><div class="rule"><span class="tile-icon">'+icon("shield")+'</span><div><strong>Bez cofania pytań</strong><p>Po przejściu dalej odpowiedź jest ostateczna. Brak odpowiedzi = 0 pkt.</p></div></div></div><p class="small">Limit ustawowy egzaminu wynosi 25 minut. W tej symulacji czas wyznaczają limity poszczególnych pytań. Czas biegnie także po zmianie zakładki lub uśpieniu urządzenia.</p></div></div></div>'}
+function examView(){const e=state.exam;if(!e){const h=resultId&&state.history.find(x=>x.id===resultId);return h?resultView(h):examHome()}
+ const q=byId[e.ids[e.index]],reading=e.phase==="read",n=Math.max(0,Math.ceil((e.deadline-Date.now())/1000)),limit=reading?20:q.type==="basic"?15:50;
+ return '<div class="page"><div class="heading"><div><h1>Egzamin w toku</h1><p>Nie można wrócić do poprzedniego pytania.</p></div>'+btn("Przerwij","cancel-exam","outline","x")+'</div><section class="card quiz-card"><div class="quiz-top"><strong>Pytanie '+(e.index+1)+' z 32</strong><div class="timer '+(n<=5?"urgent":"")+'" id="timerWrap">'+icon("clock")+'<span id="timerNum">'+String(n).padStart(2,"0")+' s</span></div></div>'+progress(percent(e.index,32))+'<div class="timer-track '+(n<=5?"urgent":"")+'"><div id="timerBar" style="width:'+clamp(n/limit*100,0,100)+'%"></div></div><div class="q-info"><span class="pill accent">'+(q.type==="basic"?"Podstawowe · TAK/NIE":"Specjalistyczne · A/B/C")+'</span><span class="pill">'+q.points+' pkt</span><span class="pill '+(reading?"warn":"good")+'">'+(reading?"Zapoznaj się z pytaniem":"Czas na odpowiedź")+'</span></div><h2>'+esc(q.question)+'</h2>'+visual(q)+options(q,e.selected,false,reading)+(reading?'<p class="small">Odpowiedzi odblokują się po zakończeniu czytania. Możesz przejść do odpowiedzi wcześniej.</p>'+btn("Przejdź do odpowiedzi","exam-read","primary","arrow"):'<p class="small">Wybór możesz zmienić przed zatwierdzeniem lub upływem czasu.</p>'+btn(e.index===31?"Zakończ egzamin":"Zatwierdź i przejdź dalej","exam-next","primary","arrow"))+'</section></div>'}
+function resultView(h){const pass=h.score>=68,wrong=h.answers.filter(a=>a.answer!==byId[a.qid].correct),correct=h.answers.length-wrong.length;return '<div class="page">'+heading("Wynik egzaminu")+'<section class="card result-hero '+(pass?"pass":"fail")+'"><span class="result-icon">'+icon(pass?"trophy":"target")+'</span><span class="pill '+(pass?"good":"bad")+'">'+(pass?"ZDANY":"NIEZDANY")+'</span><div class="result-score">'+h.score+' <small>/ 74 pkt</small></div><p class="muted">'+(pass?"Gratulacje! Próg zaliczenia osiągnięty.":"Do zaliczenia zabrakło "+(68-h.score)+" pkt.")+'</p><div style="width:min(100%,400px)">'+progress(percent(h.score,74))+'</div><p class="small">Próg 68 pkt · czas '+duration(h.finished-h.started)+'</p><div class="quiz-actions">'+btn("Nowy egzamin","start-exam","primary","repeat")+btn("Moje błędy","learn-errors","outline","book")+'</div></section><div class="grid grid-2">'+metricCard("check",correct+"/32","Poprawne odpowiedzi")+metricCard("x",wrong.length+"/32","Błędne lub bez odpowiedzi")+'</div><section class="card column"><div class="card-head"><div><h2>Analiza błędów</h2><p>'+wrong.length+' pytań do przejrzenia</p></div></div>'+(wrong.length?wrong.map(a=>{const q=byId[a.qid];return '<article class="error-item"><div class="row spread"><span class="pill bad">−'+q.points+' pkt</span><span class="small">'+esc(q.category)+'</span></div><h3>'+esc(q.question)+'</h3>'+visual(q)+'<p class="answer-wrong"><strong>Twoja odpowiedź:</strong> '+esc(a.answer===null?"Brak odpowiedzi":q.options[a.answer])+'</p><p class="answer-good"><strong>Poprawna:</strong> '+esc(q.options[q.correct])+'</p><p><strong>Dlaczego?</strong> '+esc(q.explanation)+'</p><p class="small">'+esc(q.source)+'</p></article>'}).join(""):'<p class="muted">Wszystkie odpowiedzi poprawne — świetna robota!</p>')+'</section>'+btn("Wróć do statystyk","open-stats","outline","chart")+'</div>'}
+function filteredSigns(){let q=signQuery.trim().toLocaleLowerCase("pl");return SIGNS.filter(s=>(signFilter==="all"||s.group===signFilter)&&(!q||[s.code,s.name,s.desc].some(t=>t.toLocaleLowerCase("pl").includes(q))))}
+function signTiles(){let list=filteredSigns();return list.length?list.map(s=>'<button class="sign-card" data-action="sign:'+s.code+'">'+signSvg(s.code)+'<small>'+s.code+'</small><h3>'+esc(s.name)+'</h3></button>').join(""):'<div class="card empty" style="grid-column:1/-1"><h3>Nie znaleziono znaków</h3><p>Zmień wyszukiwane hasło lub kategorię.</p></div>'}
+function signsView(){if(flash)return flashView();return '<div class="page">'+heading("Znaki drogowe","Poznaj nazwy, znaczenie i kształty znaków.")+'<div class="card column"><div class="row spread"><div><h2>Fiszki znaków</h2><p class="small">Sprawdź się: rozpoznaj znak, potem odkryj odpowiedź.</p></div><span class="tile-icon">'+icon("layers")+'</span></div>'+btn("Rozpocznij fiszki","start-flash","primary","arrow")+'</div><div class="search">'+icon("search")+'<input type="search" id="signSearch" placeholder="Szukaj po nazwie lub kodzie…" aria-label="Wyszukaj znak drogowy" value="'+esc(signQuery)+'"></div><div class="filters" aria-label="Kategorie znaków">'+["all","Ostrzegawcze","Zakazu","Nakazu","Informacyjne"].map((f,i)=>'<button class="filter '+(signFilter===f?"active":"")+'" data-action="filter:'+i+'" aria-pressed="'+(signFilter===f)+'">'+esc(f==="all"?"Wszystkie":f)+'</button>').join("")+'</div><div class="section-title"><h2>Katalog</h2><span class="small" id="signCount">'+filteredSigns().length+' znaków</span></div><div class="sign-grid" id="signGrid">'+signTiles()+'</div><p class="small">Grafiki SVG są uproszczonymi ilustracjami edukacyjnymi znaków, nie wzorami do druku ani oznakowania dróg.</p></div>'}
+function flashView(){const s=signByCode[flash.ids[flash.index]];return '<div class="page">'+btn("Wróć do katalogu","end-flash","ghost","back")+'<div class="card quiz-card"><div class="quiz-top"><strong>Fiszka '+(flash.index+1)+' z '+flash.ids.length+'</strong><span class="pill accent">'+(flash.flipped?"Odpowiedź":"Rozpoznaj znak")+'</span></div>'+progress(percent(flash.index+1,flash.ids.length))+'<button class="flip-card" data-action="flip" aria-label="'+(flash.flipped?"Pokaż grafikę znaku":"Odkryj odpowiedź")+'">'+(flash.flipped?'<span class="pill">'+esc(s.code)+'</span><h2>'+esc(s.name)+'</h2><p>'+esc(s.desc)+'</p><span class="small">'+esc(s.source)+'</span><p class="muted small">Dotknij, aby wrócić do znaku.</p>':signSvg(s.code)+'<h3>Co oznacza ten znak?</h3><p class="small">Dotknij, aby odwrócić fiszkę.</p>')+'</button><div class="flash-control">'+btn("Poprzednia","prev-flash","outline","back",flash.index===0?"disabled":"")+btn(flash.index===flash.ids.length-1?"Zakończ":"Następna","next-flash","primary","arrow")+'</div></div></div>'}
+function statsView(){const m=metrics(),hist=state.history,passed=hist.filter(h=>h.score>=68).length,best=hist.length?Math.max(...hist.map(h=>h.score)):"—";return '<div class="page">'+heading("Statystyki","Monitoruj postępy i wyniki egzaminów.")+'<div class="stats-strip">'+metricCard("book",m.attempts,"Udzielone odpowiedzi")+metricCard("target",m.accuracy+"%","Skuteczność")+metricCard("trophy",hist.length,"Ukończone egzaminy")+metricCard("check",m.mastered+"/"+Q.length,"Opanowane pytania")+'</div><div class="stats-page-grid grid"><section class="card column"><div class="card-head"><div><h2>Postępy w działach</h2><p>Opanowane = ostatnia odpowiedź poprawna i brak aktywnej powtórki.</p></div></div><div class="stats-bars">'+cats.map(c=>{let m=categoryMetrics(c);return '<div><div class="row spread"><strong>'+esc(c)+'</strong><span class="small">'+m.mastered+'/'+m.total+'</span></div>'+progress(percent(m.mastered,m.total))+'</div>'}).join("")+'</div></section><section class="card column"><div class="card-head"><div><h2>Aktywność</h2><p>Ostatnie 7 dni · '+m.streak+' dni serii</p></div><span class="tile-icon">'+icon("flame")+'</span></div><div class="day-grid">'+Array.from({length:7},(_,i)=>{let n=6-i,d=new Date();d.setDate(d.getDate()-n);let count=state.days[dayKey(d)]||0;return '<div class="day '+(count?"active":"")+'"><strong>'+d.toLocaleDateString("pl-PL",{weekday:"short"}).replace(".","")+'</strong><span title="'+count+' odpowiedzi">'+(count?icon("check",18):"–")+'</span><small>'+count+'</small></div>'}).join("")+'</div><p class="small">Seria obejmuje kolejne dni z przynajmniej jedną odpowiedzią. Nauka i egzaminy są liczone razem.</p><div class="row spread"><span>Najlepszy wynik</span><strong>'+best+(hist.length?" / 74":"")+'</strong></div><div class="row spread"><span>Zdane egzaminy</span><strong>'+passed+' / '+hist.length+'</strong></div></section></div><section class="card column"><div class="card-head"><div><h2>Historia egzaminów</h2><p>Ostatnie '+hist.length+' ukończonych prób</p></div></div>'+(hist.length?hist.map(h=>'<button class="history-item" data-action="history:'+esc(h.id)+'" style="border-top:0;border-left:0;border-right:0;background:transparent;color:var(--ink);text-align:left;width:100%"><div class="meta"><strong>'+h.score+' / 74 pkt</strong><span>'+niceDate(h.finished)+' · '+duration(h.finished-h.started)+'</span></div><span class="pill '+(h.score>=68?"good":"bad")+'">'+(h.score>=68?"ZDANY":"NIEZDANY")+'</span>'+icon("chevron",17)+'</button>').join(""):'<p class="muted">Po pierwszym egzaminie pojawi się tutaj Twój wynik i analiza błędów.</p>'+btn("Przejdź do egzaminu","open-exam","outline","arrow"))+'</section>'+btn("Zarządzaj danymi","settings","outline","settings")+'</div>'}
+function openModal(title,content){returnFocus=document.activeElement;$("#modalPanel").innerHTML='<div class="row spread"><h2 id="modalTitle">'+esc(title)+'</h2><button class="icon-btn" data-action="close-modal" aria-label="Zamknij okno">'+icon("x")+'</button></div>'+content;$("#modal").hidden=false;document.body.style.overflow="hidden";$("#modalPanel").querySelector("button")?.focus()}
+function closeModal(){if($("#modal").hidden)return;$("#modal").hidden=true;document.body.style.overflow="";returnFocus?.focus?.();returnFocus=null}
+function settings(){openModal("Ustawienia",'<div class="settings-item"><span class="tile-icon">'+icon("moon")+'</span><div><h3>Motyw</h3><p>Jasny, ciemny lub systemowy.</p></div><select id="themeSelect" aria-label="Motyw" class="btn btn-outline btn-small"><option value="auto" '+(state.theme==="auto"?"selected":"")+'>Auto</option><option value="light" '+(state.theme==="light"?"selected":"")+'>Jasny</option><option value="dark" '+(state.theme==="dark"?"selected":"")+'>Ciemny</option></select></div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Eksport postępów</h3><p>Zapisz kopię do pliku JSON.</p></div>'+btn("Eksportuj","export","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("upload")+'</span><div><h3>Import postępów</h3><p>Przywróć dane z kopii. Zastąpi obecne postępy.</p></div>'+btn("Importuj","import","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("trash")+'</span><div><h3>Reset statystyk</h3><p>Usuń postępy, błędy, serię i historię.</p></div>'+btn("Resetuj","reset","danger")+'</div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Instalacja aplikacji</h3><p id="pwaStatus">Sprawdzanie trybu offline…</p></div>'+btn("Zainstaluj","install-pwa","outline")+'</div><div class="notice"><strong>O aplikacji</strong><p>JazdaPRO 1.1 – aplikacja PWA. Po pierwszym udanym uruchomieniu online podstawowe funkcje działają także bez internetu. Dane są lokalne dla przeglądarki i mogą zniknąć po wyczyszczeniu jej pamięci. Eksportuj kopię regularnie. Aplikacja nie jest oficjalnym systemem WORD.</p><p style="margin-top:8px"><strong>Źródła i podstawy prawne:</strong></p><p>• <a href="https://eli.gov.pl/api/acts/DU/2023/2659/text.html" target="_blank" rel="noopener noreferrer">Rozporządzenie dotyczące egzaminowania — § 19</a><br>• <a href="https://eli.gov.pl/api/acts/DU/2024/1251/text.html" target="_blank" rel="noopener noreferrer">Prawo o ruchu drogowym (PoRD)</a><br>• <a href="https://eli.gov.pl/eli/DU/2019/2310/ogl" target="_blank" rel="noopener noreferrer">Znaki i sygnały drogowe</a><br>• <a href="https://www.gov.pl/web/poradnikbezpieczenstwa/pierwsza-pomoc" target="_blank" rel="noopener noreferrer">Gov.pl: pierwsza pomoc</a></p><p style="margin-top:8px">Materiał treningowy jest autorski, a schematy znaków uproszczone. Aktualizuj bazę przy zmianach prawa. Linki do źródeł wymagają internetu.</p></div>');$("#themeSelect").onchange=e=>{state.theme=e.target.value;save();theme()};updatePwaStatus()}
+$("#settingsBtn").onclick=settings;
+$("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden){closeModal();return}if(e.key==="Tab"&&!$("#modal").hidden){let els=[...$("#modalPanel").querySelectorAll('button:not(:disabled),input,select,a[href]')],first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
+function exportState(){save();let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="JazdaPRO-postepy-"+dayKey()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast("Kopia postępów została przygotowana.")}
+$("#importFile").addEventListener("change",async e=>{let file=e.target.files[0];e.target.value="";if(!file)return;try{if(file.size>5_000_000)throw new Error("Plik jest zbyt duży.");let imported=sanitize(JSON.parse(await file.text()));if(!confirm("Import zastąpi wszystkie obecne postępy. Kontynuować?"))return;state=imported;learnSession=null;resultId=null;save();theme();closeModal();examTick(false);navigate("start");toast("Postępy zaimportowane.")}catch(err){toast("Nie udało się zaimportować: "+err.message)}});
+function signDetail(code){const s=signByCode[code];if(s)openModal(s.code+" · "+s.name,'<div class="sign-detail-visual">'+signSvg(code)+'</div><span class="pill accent">'+esc(s.group)+'</span><h3>Znaczenie</h3><p>'+esc(s.desc)+'</p><p class="small">Rozporządzenie w sprawie znaków i sygnałów drogowych, '+esc(s.source)+'</p>'+btn("Zamknij","close-modal","outline"))}
+function render(){navRender();view.innerHTML=active==="start"?dashboard():active==="learn"?learnView():active==="exam"?examView():active==="signs"?signsView():statsView();updateStorage();if(active==="signs"&&!flash){$("#signSearch")?.addEventListener("input",e=>{signQuery=e.target.value;$("#signGrid").innerHTML=signTiles();$("#signCount").textContent=filteredSigns().length+" znaków"})}}
+document.addEventListener("click",e=>{const nav=e.target.closest("[data-nav]");if(nav){navigate(nav.dataset.nav);return}const el=e.target.closest("[data-action]");if(!el||el.disabled)return;let action=el.dataset.action,[cmd,...parts]=action.split(":"),arg=parts.join(":");
+ if(cmd==="answer"){let i=Number(arg);if(active==="learn")learnAnswer(i);else if(active==="exam"){const before=state.exam?.index,wasAnswer=state.exam?.phase==="answer";examTick(false);const ex=state.exam;if(ex&&ex.index===before&&wasAnswer&&ex.phase==="answer"&&validAnswer(byId[ex.ids[ex.index]],i)){ex.selected=i;save()}render()}return}
+ if(cmd==="open-learn"){learnSession=null;navigate("learn");return}
+ if(cmd==="open-exam"){resultId=null;navigate("exam");return}
+ if(cmd==="open-signs"){flash=null;navigate("signs");return}
+ if(cmd==="open-stats"){navigate("stats");return}
+ if(cmd==="continue"){startLearning(state.lastCategory==="errors"&&!reviewIds().length?"all":state.lastCategory);return}
+ if(cmd==="learn-all"){startLearning("all");return}
+ if(cmd==="learn-hard"){startLearning("hard");return}
+ if(cmd==="learn-errors"){startLearning("errors");return}
+ if(cmd==="learn-cat"){startLearning(cats[Number(arg)]||"all");return}
+ if(cmd==="end-learn"){learnSession=null;render();window.scrollTo(0,0);return}
+ if(cmd==="restart-learn"){startLearning(learnSession?.mode||"all");return}
+ if(cmd==="next-learn"){nextLearn();return}
+ if(cmd==="start-exam"){if(state.exam&&!confirm("Rozpoczęcie nowej próby przerwie trwający egzamin. Kontynuować?"))return;newExam();return}
+ if(cmd==="exam-read"){const before=state.exam?.index;examTick(false);if(state.exam?.index===before&&state.exam.phase==="read")changeExamPhase();render();return}
+ if(cmd==="exam-next"){const before=state.exam?.index;examTick(false);if(state.exam?.index===before&&state.exam.phase==="answer")advanceExam();render();window.scrollTo(0,0);return}
+ if(cmd==="cancel-exam"){if(confirm("Przerwać egzamin? Nie zostanie zapisany w historii. Już udzielone odpowiedzi pozostaną w statystykach.")){state.exam=null;resultId=null;save();render();toast("Egzamin przerwany.")}return}
+ if(cmd==="history"){if(state.exam){toast("Najpierw zakończ trwający egzamin.");return}resultId=arg;active="exam";render();window.scrollTo(0,0);return}
+ if(cmd==="filter"){signFilter=["all","Ostrzegawcze","Zakazu","Nakazu","Informacyjne"][Number(arg)]||"all";render();return}
+ if(cmd==="sign"){signDetail(arg);return}
+ if(cmd==="start-flash"){const list=filteredSigns();if(!list.length){toast("Brak znaków w wybranym filtrze.");return}flash={ids:shuffle(list.map(s=>s.code)),index:0,flipped:false};render();window.scrollTo(0,0);return}
+ if(cmd==="flip"){flash.flipped=!flash.flipped;render();return}
+ if(cmd==="prev-flash"){flash.index=Math.max(0,flash.index-1);flash.flipped=false;render();return}
+ if(cmd==="next-flash"){if(flash.index+1>=flash.ids.length){flash=null;toast("Fiszki ukończone!")}else{flash.index++;flash.flipped=false}render();return}
+ if(cmd==="end-flash"){flash=null;render();return}
+ if(cmd==="settings"){settings();return}
+ if(cmd==="install-pwa"){installPwa();return}
+ if(cmd==="close-modal"){closeModal();return}
+ if(cmd==="export"){exportState();return}
+ if(cmd==="import"){$("#importFile").click();return}
+ if(cmd==="reset"){if(confirm("Usunąć wszystkie postępy, historię egzaminów, serię i listę błędów? Tej operacji nie można cofnąć.")){const t=state.theme;state=defaults();state.theme=t;learnSession=null;resultId=null;save();closeModal();navigate("start");toast("Statystyki wyzerowane.")}return}
+});
+/* Dostępność: automatyczne odliczanie nie odświeża całego widoku co sekundę. */
+// PWA – statyczny manifest i Service Worker, również w podkatalogu GitHub Pages.
+let installPrompt = null;
+let offlineReady = false;
+let pwaStatusText = "Przygotowywanie pamięci offline…";
+const isPwaInstalled = () =>
+  window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+function updatePwaStatus() {
+  const status = document.getElementById("pwaStatus");
+  if (status) {
+    status.textContent = isPwaInstalled()
+      ? (offlineReady ? "Zainstalowana · tryb offline gotowy." : "Aplikacja zainstalowana.")
+      : pwaStatusText;
+  }
+  const installButton = document.querySelector('[data-action="install-pwa"]');
+  if (installButton) {
+    installButton.disabled = isPwaInstalled();
+    installButton.textContent = isPwaInstalled() ? "Zainstalowana" : "Zainstaluj";
+  }
+}
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  installPrompt = event;
+  updatePwaStatus();
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  updatePwaStatus();
+  toast("JazdaPRO została zainstalowana.");
+});
+async function installPwa() {
+  if (installPrompt) {
+    const prompt = installPrompt;
+    installPrompt = null;
+    try {
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (choice.outcome === "accepted") toast("Wybrano instalację.");
+    } catch (_) {
+      toast("Skorzystaj z menu przeglądarki, aby dodać aplikację.");
+    }
+    updatePwaStatus();
+  } else if (location.protocol === "file:") {
+    toast("Aby zainstalować PWA, otwórz JazdaPRO na hostingu HTTPS.");
+  } else {
+    toast("Android: menu przeglądarki → Zainstaluj aplikację lub Dodaj do ekranu głównego. iOS: Safari → Udostępnij → Do ekranu początkowego.");
+  }
+}
+if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+  navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => {
+      offlineReady = true;
+      pwaStatusText = "Tryb offline gotowy. Możesz dodać aplikację do ekranu głównego.";
+      updatePwaStatus();
+    })
+    .catch(error => {
+      console.warn("JazdaPRO: Service Worker nie został uruchomiony.", error);
+      pwaStatusText = "Nie udało się przygotować trybu offline. Sprawdź hosting i komplet plików.";
+      updatePwaStatus();
+    });
+} else {
+  pwaStatusText = location.protocol === "file:"
+    ? "Tryb pliku lokalnego. Instalacja PWA wymaga bezpiecznego hostingu."
+    : "Ta przeglądarka lub połączenie nie obsługuje instalacji offline.";
+}
+theme();examTick(false);render();tickHandle=setInterval(()=>examTick(true),200);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){examTick(false);render()}});
+</script>
+</body>
+</html>
