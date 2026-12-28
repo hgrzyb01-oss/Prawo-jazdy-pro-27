@@ -59,7 +59,18 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
    } catch (secondError) {
      try {
        const resp=await fetch("http://127.0.0.1:8080/emulator/v1/projects/demo-jazdapro:ruleCoverage");
-       console.log("RULE COVERAGE:",(await resp.text()).slice(0,32000));
+       const cov=await resp.json();
+       const rule=cov.rules.files[0].content;
+       function walk(node){
+         const p=node.sourcePosition;
+         if(p && p.line>=19 && p.line<=25){
+           const expr=rule.slice(p.currentOffset,p.endOffset);
+           console.log("TRIAL_EXPR",p.line,p.column,JSON.stringify(expr),JSON.stringify(node.values).slice(0,450));
+         }
+         for(const child of node.children||[])walk(child);
+       }
+       for(const entry of cov.report||[])walk(entry);
+       console.log("EMULATOR_LOG",readFileSync("firestore-debug.log","utf8").split("\n").filter(x=>/Exception|Error|evaluation|denied/i.test(x)).slice(-30).join("\n").slice(0,12000));
      } catch (coverageError) {console.log("Coverage failed:",coverageError.message)}
      throw secondError;
    }
