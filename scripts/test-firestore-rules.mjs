@@ -44,18 +44,19 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
  await assertFails(getDoc(trial(B,"A")));
  await assertFails(setDoc(trial(A,"A"),{startedAt:serverTimestamp()}));
  await assertFails(deleteDoc(trial(A,"A")));
- const started=(await getDocFromServer(trial(A,"A"))).data().startedAt;
+ const AAfter=env.authenticatedContext("A",{email_verified:true}).firestore();
+ const started=(await getDocFromServer(trial(AAfter,"A"))).data().startedAt;
  console.log("Trial timestamp (server) / wall clock:",started.toMillis(),Date.now());
  try {
    // Read a non-existent protected document first: if allowed, it returns exists=false.
-   await assertSucceeds(getDocFromServer(gate(A)));
+   await assertSucceeds(getDocFromServer(gate(AAfter)));
  } catch (error) {
    console.log("Missing gate read failed:",error.code);
    await env.withSecurityRulesDisabled(async context=>{
      await setDoc(gate(context.firestore()),{purpose:"access-check"});
    });
    try {
-     await assertSucceeds(getDocFromServer(gate(A)));
+     await assertSucceeds(getDocFromServer(gate(AAfter)));
    } catch (secondError) {
      try {
        const resp=await fetch("http://127.0.0.1:8080/emulator/v1/projects/demo-jazdapro:ruleCoverage");
@@ -83,7 +84,8 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
    const db=context.firestore();
    await setDoc(trial(db,"B"),{startedAt:Timestamp.fromMillis(Date.now()-8*86400000)});
  });
- await assertFails(getDoc(gate(B)));
+ const BAfter=env.authenticatedContext("B",{email_verified:true}).firestore();
+ await assertFails(getDocFromServer(gate(BAfter)));
  await assertFails(setDoc(trial(B,"B"),{startedAt:serverTimestamp()}));
  await assertFails(getDoc(doc(A,"unrelated","secret")));
 });
