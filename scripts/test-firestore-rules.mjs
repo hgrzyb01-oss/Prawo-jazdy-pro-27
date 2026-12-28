@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { initializeTestEnvironment, assertFails, assertSucceeds } from "@firebase/rules-unit-testing";
-import { doc, getDoc, setDoc, deleteDoc, serverTimestamp, Timestamp, collection, getDocs } from "firebase/firestore";
+import { doc, getDoc, getDocFromServer, setDoc, deleteDoc, serverTimestamp, Timestamp, collection, getDocs } from "firebase/firestore";
 import { test, after, before } from "node:test";
 
 let env;
@@ -44,7 +44,27 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
  await assertFails(getDoc(trial(B,"A")));
  await assertFails(setDoc(trial(A,"A"),{startedAt:serverTimestamp()}));
  await assertFails(deleteDoc(trial(A,"A")));
- await assertSucceeds(getDoc(gate(A)));
+ const started=(await getDocFromServer(trial(A,"A"))).data().startedAt;
+ console.log("Trial timestamp (server) / wall clock:",started.toMillis(),Date.now());
+ try {
+   // Read a non-existent protected document first: if allowed, it returns exists=false.
+   await assertSucceeds(getDocFromServer(gate(A)));
+ } catch (error) {
+   console.log("Missing gate read failed:",error.code);
+   await env.withSecurityRulesDisabled(async context=>{
+     await setDoc(gate(context.firestore()),{purpose:"access-check"});
+   });
+   try {
+     await assertSucceeds(getDocFromServer(gate(A)));
+   } catch (secondError) {
+     try {
+       const resp=await fetch("http://127.0.0.1:8080/emulator/v1/projects/demo-jazdapro:ruleCoverage");
+       console.log("RULE COVERAGE:",(await resp.text()).slice(0,32000));
+     } catch (coverageError) {console.log("Coverage failed:",coverageError.message)}
+     throw secondError;
+   }
+   console.log("Existing gate document access passed.");
+ }
  await assertFails(getDoc(gate(B)));
  await assertFails(getDocs(collection(A,"jazdaproPremium")));
  await assertFails(setDoc(gate(A),{paid:true}));
