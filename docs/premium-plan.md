@@ -45,7 +45,9 @@ Premium: rozszerzona zweryfikowana baza, interaktywne skrzyżowania, dodatkowa a
 Płatna baza i dostęp do niej NIE mogą być realizowane przez ukrywanie HTML/JavaScript lub flagę localStorage. Publiczny kod może zostać odczytany przez każdego.
 
 ## Etap 3–4 – konta i 7 dni Premium gratis
-Planowany mechanizm, nie aktywna funkcja:
+**Dev.5:** implementacja prototypu kont, synchronizacji z kontrolą rewizji, izolacji UID i ograniczonego, jednokrotnego triala z regułami Firestore `request.time` bez Cloud Functions. Konfiguracja projektu nadal wyłączona, gotowe testy mock oraz skrypt emulatora (emulator nieuruchomiony). Szczegóły: [integracja Firebase](firebase-integration.md). Poniższe założenia docelowe pozostają aktualne; chroniona płatna pula i płatności nie zostały wdrożone.
+
+Planowany mechanizm docelowy:
 1. Użytkownik tworzy i weryfikuje konto. Sam wybiera „Aktywuj 7 dni Premium gratis”.
 2. Uwierzytelniony backend uruchamia okres próbny **jednorazowo na konto** w transakcji: `trialStartedAt` i `trialExpiresAt` są tworzone przez serwer; koniec = początek + 7 × 24 godziny. Wielokrotne wywołania nie resetują daty.
 3. Dostęp sprawdza backend na podstawie tożsamości, czasu serwera i aktualnego uprawnienia. Klient nie może nadać sobie roli Premium, zmieniać statusów ani przedłużać daty.

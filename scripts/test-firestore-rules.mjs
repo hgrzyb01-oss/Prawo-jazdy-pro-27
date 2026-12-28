@@ -1,0 +1,58 @@
+import { readFileSync } from "node:fs";
+import { initializeTestEnvironment, assertFails, assertSucceeds } from "@firebase/rules-unit-testing";
+import { doc, getDoc, setDoc, deleteDoc, serverTimestamp, Timestamp, collection, getDocs } from "firebase/firestore";
+import { test, after, before } from "node:test";
+
+let env;
+const projectId="demo-jazdapro";
+before(async()=>{
+  env=await initializeTestEnvironment({projectId,firestore:{rules:readFileSync(new URL("../firestore.rules",import.meta.url),"utf8")}});
+  await env.clearFirestore();
+});
+after(async()=>{if(env)await env.cleanup()});
+test("rules: guest/account isolation, revision, immutable server-timed trial, expiry",async()=>{
+ const A=env.authenticatedContext("A",{email_verified:true}).firestore();
+ const B=env.authenticatedContext("B",{email_verified:true}).firestore();
+ const U=env.authenticatedContext("U",{email_verified:false}).firestore();
+ const guest=env.unauthenticatedContext().firestore();
+ const progress=(db,uid)=>doc(db,"jazdaproProgress",uid);
+ const trial=(db,uid)=>doc(db,"jazdaproTrials",uid);
+ const gate=db=>doc(db,"jazdaproPremium","access-check");
+ const value=(r,payload="{}")=>({version:1,revision:r,payload,updatedAt:serverTimestamp()});
+ await assertFails(getDoc(progress(guest,"A")));
+ await assertFails(setDoc(progress(B,"A"),value(1)));
+ await assertFails(setDoc(progress(U,"U"),value(1)));
+ await assertFails(setDoc(progress(A,"A"),value(2)));
+ await assertSucceeds(setDoc(progress(A,"A"),value(1)));
+ await assertSucceeds(getDoc(progress(A,"A")));
+ await assertFails(getDoc(progress(B,"A")));
+ await assertFails(getDocs(collection(A,"jazdaproProgress")));
+ await assertFails(setDoc(progress(A,"A"),value(1)));
+ await assertFails(setDoc(progress(A,"A"),value(3)));
+ await assertFails(setDoc(progress(A,"A"),{...value(2),premium:true}));
+ await assertFails(setDoc(progress(A,"A"),value(2,"A".repeat(200001))));
+ await assertSucceeds(setDoc(progress(A,"A"),value(2,'{"reset":true}')));
+ await assertFails(deleteDoc(progress(A,"A")));
+ await assertFails(getDoc(gate(guest)));
+ await assertFails(getDoc(gate(A)));
+ await assertFails(setDoc(trial(B,"A"),{startedAt:serverTimestamp()}));
+ await assertFails(setDoc(trial(U,"U"),{startedAt:serverTimestamp()}));
+ await assertFails(setDoc(trial(A,"A"),{startedAt:Timestamp.fromMillis(Date.now()-1000000)}));
+ await assertFails(setDoc(trial(A,"A"),{startedAt:serverTimestamp(),expiresAt:Timestamp.fromMillis(Date.now()+999999999)}));
+ await assertSucceeds(setDoc(trial(A,"A"),{startedAt:serverTimestamp()}));
+ await assertSucceeds(getDoc(trial(A,"A")));
+ await assertFails(getDoc(trial(B,"A")));
+ await assertFails(setDoc(trial(A,"A"),{startedAt:serverTimestamp()}));
+ await assertFails(deleteDoc(trial(A,"A")));
+ await assertSucceeds(getDoc(gate(A)));
+ await assertFails(getDoc(gate(B)));
+ await assertFails(getDocs(collection(A,"jazdaproPremium")));
+ await assertFails(setDoc(gate(A),{paid:true}));
+ await env.withSecurityRulesDisabled(async context=>{
+   const db=context.firestore();
+   await setDoc(trial(db,"B"),{startedAt:Timestamp.fromMillis(Date.now()-8*86400000)});
+ });
+ await assertFails(getDoc(gate(B)));
+ await assertFails(setDoc(trial(B,"B"),{startedAt:serverTimestamp()}));
+ await assertFails(getDoc(doc(A,"unrelated","secret")));
+});

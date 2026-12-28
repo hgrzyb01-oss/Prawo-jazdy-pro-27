@@ -26,6 +26,7 @@ main{max-width:1180px;margin:auto;padding:20px 15px 110px;min-height:80vh}.page{
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .premium-banner{background:linear-gradient(125deg,#20364a,#264d48);color:white;border:0;padding:20px;display:grid;gap:14px;align-items:center}.premium-banner .pill{background:#ffdf9a;color:#553b08}.premium-banner p{color:#d1e4e6;max-width:60ch}.premium-banner .btn{background:#ffe0a2;color:#36290d;border-color:#ffe0a2}.premium-banner .btn:hover{background:#fff0cd}.premium-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.premium-nav .btn{min-width:0;font-size:.81rem;padding:10px 5px;flex-direction:column;gap:5px}.premium-nav .btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}.premium-form{display:grid;gap:12px}.premium-form label{display:grid;gap:5px;font-weight:650;font-size:.88rem}.premium-input{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:11px;width:100%;min-width:0;min-height:48px;padding:8px 11px}.premium-stat{display:grid;gap:9px;padding:14px 0;border-bottom:1px solid var(--line)}.premium-stat:last-child{border:0}.premium-stat .row{flex-wrap:wrap}.premium-stat .stats-label{font-size:.82rem;color:var(--muted)}.premium-plan-list{display:grid;gap:9px;max-height:340px;overflow:auto;padding-right:3px}.premium-plan-item{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.84rem;min-width:0}.premium-plan-item span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.premium-plan-item.done{background:var(--good-bg);color:var(--good);border-color:transparent}.premium-plan-item .icon{width:18px;height:18px}.scene-map{background:#dce7dc;border-radius:15px;overflow:hidden;padding:7px;max-width:550px;margin:auto;width:100%}.scene-map svg{display:block;width:100%;height:auto}.scene-choice-grid{display:grid;gap:9px}.scene-choice{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;width:100%;padding:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;font-weight:700;min-height:54px}.scene-choice[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}.scene-choice .scene-key{width:33px;height:33px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;font-weight:850;color:#101e31;background:#b8d7ff}.scene-a .scene-key{background:#9cd0ff}.scene-b .scene-key{background:#ffe098}.scene-c .scene-key{background:#deaaff}.scene-choice .scene-text{flex:1;min-width:0}.scene-choice .scene-order{font-size:.74rem;color:var(--accent);font-weight:800}.scene-sequence{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:40px}.scene-slot{background:var(--surface2);border:1px dashed var(--line);color:var(--muted);border-radius:9px;min-width:37px;min-height:37px;display:grid;place-items:center;font-weight:800}.scene-slot.filled{background:var(--accent-soft);color:var(--accent);border-style:solid;border-color:var(--accent)}.scene-list{display:grid;gap:10px}.scene-list .card{padding:14px;min-height:76px}.premium-activity{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end}.premium-day{display:grid;justify-items:center;gap:4px;min-width:0}.premium-day strong{font-size:.74rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.premium-day small{font-size:.68rem}.premium-day-track{height:80px;width:100%;max-width:35px;background:var(--surface2);border-radius:7px;display:flex;align-items:end;overflow:hidden}.premium-day-fill{background:var(--accent2);width:100%;border-radius:7px;min-height:0}.premium-exam-row{display:grid;gap:5px}.premium-exam-row .row{font-size:.82rem}.premium-exam-row .progress-fill.pass{background:var(--good)}.premium-exam-row .progress-fill.fail{background:var(--warning)}.premium-back{justify-self:start}.premium-disclaimer{font-size:.82rem;line-height:1.6;color:var(--muted)}.premium-panel{display:grid;gap:15px;min-width:0}.premium-scene-status{font-size:.8rem;color:var(--muted);white-space:nowrap}.scene-choice:disabled{opacity:1}.premium-analytics-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}@media(min-width:660px){.premium-banner{grid-template-columns:1fr auto}.premium-nav .btn{flex-direction:row;padding:12px;font-size:.93rem}.premium-form{grid-template-columns:1fr 1fr auto;align-items:end}.premium-form .btn{min-width:90px}.scene-choice-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.scene-list{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-panel.two{grid-template-columns:1fr 1fr;align-items:start}.premium-activity{gap:7px}}@media(max-width:375px){.premium-banner{padding:15px}.premium-nav .btn{font-size:.73rem}.premium-nav .icon{width:19px;height:19px}}
+.account-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.account-actions .btn{min-height:44px}#accountCard .notice,#settingsAccount .notice{margin:0}#accountCard h3,#settingsAccount h3{overflow-wrap:anywhere}#accountCard .small,#settingsAccount .small{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -5888,6 +5889,7 @@ visual: kod znaku, nazwa schematu lub null. Nie zmieniaj ID istniejących pytań
   }
 ]
 </script>
+<script src="./firebase-config.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), view=$("#view");
@@ -6493,14 +6495,163 @@ function sanitize(raw){
  const s=defaults();
  s.theme=["auto","light","dark"].includes(raw.theme)?raw.theme:"auto";
  s.lastCategory=["all","errors","hard",...cats].includes(raw.lastCategory)?raw.lastCategory:"all";
- for(const [id,r] of Object.entries(raw.records)){if(!byId[id]||!r||typeof r!=="object")continue;let attempts=int(r.attempts),correct=int(r.correct,attempts);if(!attempts)continue;let consecutive=int(r.consecutive,correct);s.records[id]={attempts,correct,consecutive,lastCorrect:r.lastCorrect===true,review:r.review===true&&consecutive<2}}
+ for(const [id,r] of Object.entries(raw.records)){if(!Object.hasOwn(byId,id)||!r||typeof r!=="object")continue;let attempts=int(r.attempts),correct=int(r.correct,attempts);if(!attempts)continue;let consecutive=int(r.consecutive,correct);s.records[id]={attempts,correct,consecutive,lastCorrect:r.lastCorrect===true,review:r.review===true&&consecutive<2}}
  for(const [d,n] of Object.entries(raw.days)){if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=dayKey()&&int(n)>0)s.days[d]=int(n)}
  for(const h of raw.history){if(!h||typeof h.id!=="string"||!Array.isArray(h.answers)||h.answers.length!==32||!Number.isFinite(h.started)||!Number.isFinite(h.finished)||h.finished<h.started)continue;let ids=new Set(),answers=[];for(const a of h.answers){const q=byId[a?.qid];if(!q||ids.has(q.id)||!(a.answer===null||validAnswer(q,a.answer)))break;ids.add(q.id);answers.push({qid:q.id,answer:a.answer})}if(answers.length!==32||!validExamIds(answers.map(a=>a.qid)))continue;let score=answers.reduce((v,a)=>v+(byId[a.qid].correct===a.answer?byId[a.qid].points:0),0);s.history.push({id:h.id.slice(0,100),started:h.started,finished:h.finished,score,answers})}
  const e=raw.exam;if(e&&validExamIds(e.ids)&&Number.isFinite(e.started)&&Number.isFinite(e.deadline)&&Number.isInteger(e.index)&&e.index>=0&&e.index<32&&Array.isArray(e.answers)&&e.answers.length===e.index&&["read","answer"].includes(e.phase)){const q=byId[e.ids[e.index]];if((q.type==="basic"||e.phase==="answer")&&e.answers.every((a,i)=>a?.qid===e.ids[i]&&(a.answer===null||validAnswer(byId[a.qid],a.answer)))&&(e.selected===null||validAnswer(q,e.selected))){s.exam={ids:[...e.ids],index:e.index,answers:e.answers.map(a=>({qid:a.qid,answer:a.answer})),phase:e.phase,deadline:e.deadline,started:e.started,selected:e.selected}}}
  s.premium=sanitizePremium(raw.premium);
  return s;
 }
-function save(){try{localStorage.setItem(K,JSON.stringify(state));storageError=false}catch(e){storageError=true}updateStorage()}
+
+// Firebase: gość i każdy UID mają niezależne lokalne zapisy. Aktywacja po konfiguracji projektu.
+const firebaseConfig=window.JAZDAPRO_FIREBASE_CONFIG||null;
+const cloudConfigured=!!(firebaseConfig?.apiKey&&firebaseConfig?.projectId&&firebaseConfig?.authDomain&&firebaseConfig?.appId);
+const CLOUD_MAX=200000, TRIAL_MS=7*24*60*60*1000;
+let cloudClient=null,cloudPhase=cloudConfigured?"connecting":"disabled",cloudMessage="",account=null,accountEpoch=0,cloudTimer=null,trialTimer=null,cloudStarting=false,authBusy=false;
+function localAccountKey(uid){return K+"-account-"+encodeURIComponent(firebaseConfig?.projectId||"test")+"-"+encodeURIComponent(uid)}
+function guestProgress(){try{const raw=localStorage.getItem(K);return raw?sanitize(JSON.parse(raw)):defaults()}catch(_){return defaults()}}
+function cloudProjection(s){return JSON.stringify({...s,exam:null})}
+function readLocalAccount(uid){try{
+ const raw=localStorage.getItem(localAccountKey(uid));if(!raw)return null;const item=JSON.parse(raw);
+ if(!Number.isSafeInteger(item.rev)||item.rev<0||typeof item.dirty!=="boolean")throw Error("Nieprawidłowy zapis konta.");
+ return {state:sanitize(item.state),rev:item.rev,dirty:item.dirty};
+ }catch(_){return null}}
+function accountCurrent(a){return account===a&&a.epoch===accountEpoch}
+function persistAccount(a){if(!accountCurrent(a))return;try{localStorage.setItem(localAccountKey(a.uid),JSON.stringify({state,rev:a.rev,dirty:a.dirty}));storageError=false}catch(_){storageError=true}updateStorage()}
+function accountSave(){
+ const a=account;if(!a)return;
+ const payload=cloudProjection(state);
+ if(payload!==a.payload){a.payload=payload;a.dirty=true;if(!a.conflict)queueCloudSync();}
+ persistAccount(a);
+}
+function queueCloudSync(){clearTimeout(cloudTimer);if(!account||account.conflict||!cloudClient)return;const a=account;cloudTimer=setTimeout(()=>{if(accountCurrent(a))syncAccount(a)},1200)}
+function safeCloudError(err){return err?.code==="permission-denied"?"Brak dostępu. Sprawdź reguły Firestore.":err?.code==="auth/popup-blocked"?"Przeglądarka zablokowała okno logowania. Otwórz aplikację w Safari/Chrome.":err?.code==="auth/unauthorized-domain"?"Domena aplikacji nie została autoryzowana w Firebase.":err?.code==="auth/popup-closed-by-user"?"Logowanie anulowane.":err?.code==="auth/operation-not-allowed"?"Logowanie Google nie jest jeszcze włączone.":"Brak połączenia lub problem z Firebase. Dane pozostają na urządzeniu."}
+function clearAccountView(){learnSession=null;sceneSession=null;flash=null;resultId=null;active="start";closeModal();theme();render()}
+function cloudAttach(client){
+ cloudClient=client;cloudPhase="ready";cloudMessage="";
+ client.onAuth(user=>cloudOnAuth(user),()=>{cloudPhase="error";cloudMessage="Nie udało się potwierdzić sesji.";cloudOnAuth(null)});
+}
+async function cloudInit(){
+ if(!cloudConfigured||cloudStarting||cloudClient)return;
+ cloudStarting=true;cloudPhase="connecting";cloudMessage="";refreshAccountCard();
+ try{const mod=await import("./firebase-client.mjs");cloudAttach(mod.createFirebaseClient(firebaseConfig));}
+ catch(err){cloudPhase="error";cloudMessage=safeCloudError(err)}
+ finally{cloudStarting=false;refreshAccountCard()}
+}
+function cloudOnAuth(user){
+ if(!user?.uid&&!account){authBusy=false;refreshAccountCard();return}
+ if(user?.uid&&account?.uid===user.uid){account.user=user;refreshAccountCard();return}
+ clearTimeout(cloudTimer);clearTimeout(trialTimer);accountEpoch++;account=null;authBusy=false;
+ if(!user?.uid){storageError=false;state=guestProgress();clearAccountView();refreshAccountCard();return}
+ const local=readLocalAccount(user.uid);
+ storageError=false;state=local?.state||defaults();
+ const a={uid:user.uid,user,epoch:accountEpoch,rev:local?.rev||0,dirty:local?.dirty||false,payload:cloudProjection(state),busy:false,conflict:null,remoteKnown:false,status:"Łączenie z chmurą…",trial:{status:"checking"},trialBusy:false};
+ account=a;clearAccountView();persistAccount(a);syncAccount(a);refreshTrial(a);
+}
+function decodeCloud(remote){
+ if(!remote||!Number.isSafeInteger(remote.revision)||remote.revision<1||typeof remote.payload!=="string"||remote.payload.length>CLOUD_MAX)throw Error("Nieprawidłowy zapis w chmurze.");
+ const s=sanitize(JSON.parse(remote.payload));s.exam=null;return s;
+}
+function applyCloud(a,remote,discardExam=false){
+ if(!accountCurrent(a))return;
+ const s=remote?decodeCloud(remote):defaults();
+ // Bieżący egzamin jest lokalny; nie przenosimy sesji i timerów pomiędzy urządzeniami.
+ s.exam=discardExam?null:state.exam;state=s;a.rev=remote?.revision||0;a.dirty=false;a.payload=cloudProjection(state);a.conflict=null;a.remoteKnown=true;a.status="Synchronizacja zakończona.";
+ persistAccount(a);learnSession=null;sceneSession=null;flash=null;resultId=null;if(active==="learn"||active==="premium")active="start";theme();render();
+}
+function markConflict(a,remote){
+ a.conflict={remote};a.status="Konflikt zapisów – wybierz, który zachować.";persistAccount(a);refreshAccountCard();
+}
+async function syncAccount(a=account,{resolve=null}={}){
+ if(!a||!accountCurrent(a)||!cloudClient||a.busy||(!resolve&&a.conflict))return false;
+ a.busy=true;a.status="Synchronizacja…";refreshAccountCard();
+ try{
+  const remote=await cloudClient.readProgress(a.uid);
+  if(!accountCurrent(a))return false;
+  if(remote)decodeCloud(remote);a.remoteKnown=true;
+  const remoteRev=remote?.revision||0;
+  if(resolve==="cloud"){
+   if(a.conflict?.remote?.revision!==remote?.revision){markConflict(a,remote);return false}
+   applyCloud(a,remote,true);return true;
+  }
+  if(resolve==="local"){
+   if(a.conflict?.remote?.revision!==remote?.revision){markConflict(a,remote);return false}
+  }else if(!a.dirty){
+   if(remoteRev!==a.rev){
+    if(!remote&&a.rev){markConflict(a,remote);return false}
+    applyCloud(a,remote);
+   }else{a.status=remote?"Postępy zsynchronizowane.":"Brak zapisu w chmurze – rozpocznij naukę lub przenieś postępy gościa."}
+   return true;
+  }else if(remoteRev!==a.rev){
+   // Jeśli serwer zapisał dokładnie tę samą wersję po utracie odpowiedzi, nie powielaj zapisu.
+   if(remote?.payload===a.payload){a.rev=remoteRev;a.dirty=false;a.conflict=null;a.status="Postępy zsynchronizowane.";persistAccount(a);return true}
+   markConflict(a,remote);return false;
+  }
+  const payload=a.payload;
+  if(payload.length>CLOUD_MAX){a.status="Zapis zbyt duży do chmury. Wyeksportuj kopię JSON. Dane lokalne zachowano.";return false}
+  const result=await cloudClient.writeProgress(a.uid,remoteRev,payload);
+  if(!accountCurrent(a))return false;
+  if(!result.ok){if(result.remote)decodeCloud(result.remote);markConflict(a,result.remote||null);return false}
+  a.rev=result.revision;a.dirty=a.payload!==payload;a.conflict=null;a.status=a.dirty?"Oczekujące zmiany zapisane lokalnie.":"Postępy zsynchronizowane.";persistAccount(a);
+  if(a.dirty)queueCloudSync();return true;
+ }catch(err){if(accountCurrent(a)){a.status=safeCloudError(err);persistAccount(a)}return false}
+ finally{if(accountCurrent(a)){a.busy=false;refreshAccountCard()}}
+}
+function importGuestToAccount(){
+ const a=account;if(!a||a.busy||a.conflict||!a.remoteKnown)return;
+ const guest=guestProgress();
+ if(!Object.keys(guest.records).length&&!Object.keys(guest.premium.scenes).length&&!guest.history.length){toast("Brak wyników gościa do przeniesienia.");return}
+ if(!confirm("Skopiować postępy gościa na bieżące konto? Zastąpi to zapis tego konta. Kopia gościa pozostanie na urządzeniu."))return;
+ guest.exam=null;state=guest;save();clearAccountView();toast("Skopiowano postępy gościa. Trwa synchronizacja.");
+}
+async function loginCloud(){
+ if(!cloudClient){cloudInit();return}if(authBusy||account)return;
+ authBusy=true;cloudMessage="";refreshAccountCard();
+ try{await cloudClient.signIn()}catch(err){cloudMessage=safeCloudError(err)}
+ finally{authBusy=false;refreshAccountCard()}
+}
+async function logoutCloud(){
+ const a=account;if(!a||authBusy)return;
+ if((a.dirty||a.conflict||a.busy)&&!confirm("Nie wszystkie zmiany są w chmurze. Zostaną na urządzeniu dla tego konta. Wylogować?"))return;
+ authBusy=true;refreshAccountCard();try{await cloudClient.signOut()}catch(err){if(accountCurrent(a))a.status=safeCloudError(err)}
+ finally{authBusy=false;refreshAccountCard()}
+}
+async function refreshTrial(a=account){
+ if(!a||!accountCurrent(a)||!cloudClient||a.trialBusy)return;
+ clearTimeout(trialTimer);a.trialBusy=true;refreshAccountCard();
+ try{
+  const trial=await cloudClient.readTrial(a.uid);
+  if(!accountCurrent(a))return;
+  a.trial=trial?{status:trial.active?"active":"inactive",started:trial.startedAt,expires:trial.startedAt+TRIAL_MS}:{status:"available"};
+ }catch(err){if(accountCurrent(a))a.trial={status:"unknown"}}
+ finally{if(accountCurrent(a)){a.trialBusy=false;refreshAccountCard();trialTimer=setTimeout(()=>{if(accountCurrent(a)&&!document.hidden)refreshTrial(a)},300000)}}
+}
+async function activateTrial(){
+ const a=account;if(!a||a.trialBusy||a.trial.status!=="available"||!a.user.emailVerified)return;
+ if(!confirm("Aktywować 7 dni Premium gratis, jednorazowo na to konto? Nie podajesz karty i nie zostanie pobrana automatyczna opłata."))return;
+ a.trialBusy=true;refreshAccountCard();
+ try{await cloudClient.startTrial(a.uid)}catch(err){if(accountCurrent(a))toast(safeCloudError(err))}
+ finally{if(accountCurrent(a)){a.trialBusy=false;await refreshTrial(a)}}
+}
+function accountBody(){
+ if(!cloudConfigured&&!cloudClient)return '<div class="row spread"><div><h3>Konto i synchronizacja</h3><p class="small">Tryb lokalny · Firebase oczekuje na konfigurację projektu.</p></div><span class="pill">OFFLINE</span></div>';
+ if(!account){
+  const disabled=authBusy||cloudPhase==="connecting";
+  return '<div class="row spread"><div><h3>Konto JazdaPRO</h3><p class="small">Zaloguj się Google, aby synchronizować postępy. Tryb gościa nadal działa offline.</p></div><span class="pill">GOŚĆ</span></div>'+btn(cloudPhase==="connecting"?"Łączenie…":cloudClient?"Zaloguj przez Google":"Połącz z Firebase","account-login","outline","",disabled?"disabled":"")+(cloudMessage?'<p class="small" role="status">'+esc(cloudMessage)+'</p>':"");
+ }
+ const a=account,t=a.trial,locked=a.busy||authBusy,trialText=t.status==="active"?"Okres próbny aktywny (potwierdzony przez serwer). Koniec: "+new Date(t.expires).toLocaleString("pl-PL",{timeZone:"Europe/Warsaw"}):t.status==="inactive"?"Okres próbny nieaktywny. Funkcje Free pozostają dostępne.":t.status==="available"?"7 dni gratis, bez karty i automatycznych opłat.":t.status==="checking"?"Sprawdzanie okresu próbnego…":"Nie można potwierdzić dostępu. Połącz się z internetem i sprawdź ponownie.";
+ return '<div class="row spread"><div><h3>'+esc(a.user.displayName||"Konto Google")+'</h3><p class="small">'+esc(a.user.email||"")+'</p></div><span class="pill accent">KONTO</span></div><p class="small" role="status">'+esc(a.status)+(a.dirty?" · oczekuje zapis lokalny":"")+'</p><div class="account-actions">'+btn("Synchronizuj","account-sync","outline","repeat",locked||a.conflict?"disabled":"")+btn("Wyloguj","account-logout","ghost","",authBusy?"disabled":"")+'</div>'+
+ (a.conflict?'<div class="notice"><strong>Różne zapisy na urządzeniach</strong><p>Nie łączymy automatycznie, żeby uniknąć utraty danych i podwójnego naliczenia wyników. Najpierw zapisz kopię lokalną (JSON).</p><div class="account-actions">'+btn("Eksportuj kopię","export","outline")+btn("Wczytaj chmurę","account-use-cloud","outline","",locked?"disabled":"")+btn("Zapisz lokalną wersję w chmurze","account-use-local","outline","",locked?"disabled":"")+'</div></div>':btn("Przenieś postępy gościa","account-guest","ghost","",locked||!a.remoteKnown?"disabled":""))+
+ '<div class="notice"><strong>Premium · okres próbny (test)</strong><p>'+esc(trialText)+'</p><p class="small">Funkcje demonstracyjne Premium nadal są publiczne. Chroniona płatna baza nie jest jeszcze udostępniona.</p><div class="account-actions">'+(t.status==="available"?btn("Aktywuj 7 dni gratis","account-trial","primary","",a.trialBusy||!a.user.emailVerified?"disabled":""):"")+btn("Sprawdź dostęp","account-trial-check","outline","",a.trialBusy?"disabled":"")+'</div></div>';
+}
+function accountCard(){return '<section class="card column" id="accountCard">'+accountBody()+'</section>'}
+function refreshAccountCard(){const el=$("#accountCard");if(el)el.innerHTML=accountBody();const se=$("#settingsAccount");if(se)se.innerHTML=accountBody()}
+function resolveAccount(choice){
+ const a=account;if(!a||!a.conflict||a.busy)return;
+ if(confirm(choice==="cloud"?"Wczytać zapis z chmury i zastąpić lokalne postępy tego konta?":"Nadpisać zapis w chmurze aktualną wersją lokalną?"))syncAccount(a,{resolve:choice});
+}
+
+function save(){if(account){accountSave();return}try{localStorage.setItem(K,JSON.stringify(state));storageError=false}catch(e){storageError=true}updateStorage()}
 function updateStorage(){let el=$("#storageWarning");el.hidden=!storageError;el.textContent=storageError?"Przeglądarka zablokowała zapis lokalny. Możesz nadal ćwiczyć, ale wyeksportuj postępy przed zamknięciem aplikacji.":""}
 try{let raw=localStorage.getItem(K);if(raw)state=sanitize(JSON.parse(raw))}catch(e){storageError=true}
 function record(q,answer){const r=state.records[q.id]||{attempts:0,correct:0,consecutive:0,lastCorrect:false,review:false},ok=answer===q.correct;r.attempts++;if(ok){r.correct++;r.consecutive++;if(r.consecutive>=2)r.review=false}else{r.consecutive=0;r.review=true}r.lastCorrect=ok;state.records[q.id]=r;const d=dayKey();state.days[d]=(state.days[d]||0)+1;notePlanAnswer(q.id);save()}
@@ -6524,7 +6675,7 @@ function ring(p){const c=2*Math.PI*47;return '<div class="ring" aria-label="Goto
 function dashboard(){const m=metrics(),goal=10,today=state.days[dayKey()]||0,last=state.history[0];return '<div class="page">'+
  '<section class="hero"><div><div class="kicker">Kategoria B</div><h1>Twoja droga do prawa jazdy</h1><p>Ćwicz przepisy, powtarzaj błędy i sprawdź się w realistycznym egzaminie.</p>'+btn("Kontynuuj naukę","continue","primary","arrow", 'aria-label="Kontynuuj naukę"')+'</div><div class="readiness">'+ring(m.ready)+'<div class="ring-copy"><h3>'+ (m.ready>=90?"Blisko celu!":m.ready>=50?"Jesteś na dobrej drodze":"Zacznij od podstaw")+'</h3><p>'+m.mastered+' z '+Q.length+' pytań opanowanych. Gotowość to udział pytań opanowanych w bazie, nie prognoza wyniku WORD.</p></div></div></section>'+
  '<div class="stats-strip">'+metricCard("book",m.seen+"/"+Q.length,"Przerobione pytania")+metricCard("flame",m.streak+(m.streak===1?" dzień":" dni"),"Seria nauki")+metricCard("target",m.accuracy+"%","Skuteczność")+metricCard("repeat",m.errors,"Do powtórki")+'</div>'+
- premiumEntry()+
+ accountCard()+premiumEntry()+
  '<div class="dashboard-bottom"><section class="column"><div class="section-title"><h2>Wybierz tryb nauki</h2></div>'+actionCard("Nauka działami","Ćwicz w swoim tempie, z wyjaśnieniami","book","open-learn")+actionCard("Symulator egzaminu","32 pytania · 74 pkt · limit czasu","exam","open-exam")+actionCard("Znaki drogowe","Katalog i interaktywne fiszki","sign","open-signs")+actionCard("Moje błędy",m.errors?m.errors+" pyt. czeka na powtórkę":"Tutaj pojawią się pytania do powtórzenia","repeat","learn-errors")+'</section><section class="column"><h2>Dzienna aktywność</h2><div class="card column"><div class="row spread"><span class="tile-icon">'+icon("target")+'</span><span class="pill accent">Cel podstawowy</span></div><h3>'+today+' / '+goal+' odpowiedzi</h3>'+progress(percent(Math.min(today,goal),goal))+'<p class="small">'+(today>=goal?"Cel osiągnięty! Świetna robota.":'Jeszcze '+(goal-today)+' odpowiedzi do osiągnięcia celu.')+'</p>'+btn("Ucz się teraz","continue","outline","arrow")+'</div><div class="card column"><div class="row"><span class="tile-icon">'+icon("trophy")+'</span><h3>Ostatni egzamin</h3></div>'+(last?'<div class="row spread"><strong style="font-size:1.6rem">'+last.score+' / 74</strong><span class="pill '+(last.score>=68?'good':'bad')+'">'+(last.score>=68?'ZDANY':'NIEZDANY')+'</span></div><p class="small">'+niceDate(last.finished)+'</p>'+btn("Zobacz wynik","history:"+esc(last.id),"outline","chevron"):'<p class="muted small">Nie masz jeszcze ukończonego egzaminu.</p>'+btn("Rozpocznij próbny egzamin","open-exam","outline","arrow"))+'</div></section></div></div>'}
 /* Katalog znaków: kod, grupa, nazwa, opis, paragraf, grafika (rysowana z SVG). */
 const SIGNS=[
@@ -6661,15 +6812,23 @@ function flashView(){const s=signByCode[flash.ids[flash.index]];return '<div cla
 function statsView(){const m=metrics(),hist=state.history,passed=hist.filter(h=>h.score>=68).length,best=hist.length?Math.max(...hist.map(h=>h.score)):"—";return '<div class="page">'+heading("Statystyki","Monitoruj postępy i wyniki egzaminów.")+btn("Zaawansowana analiza · demo Premium","premium-open:analytics","outline","chart")+'<div class="stats-strip">'+metricCard("book",m.attempts,"Udzielone odpowiedzi")+metricCard("target",m.accuracy+"%","Skuteczność")+metricCard("trophy",hist.length,"Ukończone egzaminy")+metricCard("check",m.mastered+"/"+Q.length,"Opanowane pytania")+'</div><div class="stats-page-grid grid"><section class="card column"><div class="card-head"><div><h2>Postępy w działach</h2><p>Opanowane = ostatnia odpowiedź poprawna i brak aktywnej powtórki.</p></div></div><div class="stats-bars">'+cats.map(c=>{let m=categoryMetrics(c);return '<div><div class="row spread"><strong>'+esc(c)+'</strong><span class="small">'+m.mastered+'/'+m.total+'</span></div>'+progress(percent(m.mastered,m.total))+'</div>'}).join("")+'</div></section><section class="card column"><div class="card-head"><div><h2>Aktywność</h2><p>Ostatnie 7 dni · '+m.streak+' dni serii</p></div><span class="tile-icon">'+icon("flame")+'</span></div><div class="day-grid">'+Array.from({length:7},(_,i)=>{let n=6-i,d=new Date();d.setDate(d.getDate()-n);let count=state.days[dayKey(d)]||0;return '<div class="day '+(count?"active":"")+'"><strong>'+d.toLocaleDateString("pl-PL",{weekday:"short"}).replace(".","")+'</strong><span title="'+count+' odpowiedzi">'+(count?icon("check",18):"–")+'</span><small>'+count+'</small></div>'}).join("")+'</div><p class="small">Seria obejmuje kolejne dni z przynajmniej jedną odpowiedzią. Nauka i egzaminy są liczone razem.</p><div class="row spread"><span>Najlepszy wynik</span><strong>'+best+(hist.length?" / 74":"")+'</strong></div><div class="row spread"><span>Zdane egzaminy</span><strong>'+passed+' / '+hist.length+'</strong></div></section></div><section class="card column"><div class="card-head"><div><h2>Historia egzaminów</h2><p>Ostatnie '+hist.length+' ukończonych prób</p></div></div>'+(hist.length?hist.map(h=>'<button class="history-item" data-action="history:'+esc(h.id)+'" style="border-top:0;border-left:0;border-right:0;background:transparent;color:var(--ink);text-align:left;width:100%"><div class="meta"><strong>'+h.score+' / 74 pkt</strong><span>'+niceDate(h.finished)+' · '+duration(h.finished-h.started)+'</span></div><span class="pill '+(h.score>=68?"good":"bad")+'">'+(h.score>=68?"ZDANY":"NIEZDANY")+'</span>'+icon("chevron",17)+'</button>').join(""):'<p class="muted">Po pierwszym egzaminie pojawi się tutaj Twój wynik i analiza błędów.</p>'+btn("Przejdź do egzaminu","open-exam","outline","arrow"))+'</section>'+btn("Zarządzaj danymi","settings","outline","settings")+'</div>'}
 function openModal(title,content){returnFocus=document.activeElement;$("#modalPanel").innerHTML='<div class="row spread"><h2 id="modalTitle">'+esc(title)+'</h2><button class="icon-btn" data-action="close-modal" aria-label="Zamknij okno">'+icon("x")+'</button></div>'+content;$("#modal").hidden=false;document.body.style.overflow="hidden";$("#modalPanel").querySelector("button")?.focus()}
 function closeModal(){if($("#modal").hidden)return;$("#modal").hidden=true;document.body.style.overflow="";returnFocus?.focus?.();returnFocus=null}
-function settings(){openModal("Ustawienia",'<div class="settings-item"><span class="tile-icon">'+icon("moon")+'</span><div><h3>Motyw</h3><p>Jasny, ciemny lub systemowy.</p></div><select id="themeSelect" aria-label="Motyw" class="btn btn-outline btn-small"><option value="auto" '+(state.theme==="auto"?"selected":"")+'>Auto</option><option value="light" '+(state.theme==="light"?"selected":"")+'>Jasny</option><option value="dark" '+(state.theme==="dark"?"selected":"")+'>Ciemny</option></select></div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Eksport postępów</h3><p>Zapisz kopię do pliku JSON.</p></div>'+btn("Eksportuj","export","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("upload")+'</span><div><h3>Import postępów</h3><p>Przywróć dane z kopii. Zastąpi obecne postępy.</p></div>'+btn("Importuj","import","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("trash")+'</span><div><h3>Reset statystyk</h3><p>Usuń postępy, błędy, serię i historię.</p></div>'+btn("Resetuj","reset","danger")+'</div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Instalacja aplikacji</h3><p id="pwaStatus">Sprawdzanie trybu offline…</p></div>'+btn("Zainstaluj","install-pwa","outline")+'</div><div class="notice"><strong>O aplikacji</strong><p>JazdaPRO 1.1 – aplikacja PWA. Po pierwszym udanym uruchomieniu online podstawowe funkcje działają także bez internetu. Dane są lokalne dla przeglądarki i mogą zniknąć po wyczyszczeniu jej pamięci. Eksportuj kopię regularnie. Aplikacja nie jest oficjalnym systemem WORD.</p><p style="margin-top:8px"><strong>Źródła i podstawy prawne:</strong></p><p>• <a href="https://eli.gov.pl/api/acts/DU/2023/2659/text.html" target="_blank" rel="noopener noreferrer">Rozporządzenie dotyczące egzaminowania — § 19</a><br>• <a href="https://eli.gov.pl/api/acts/DU/2024/1251/text.html" target="_blank" rel="noopener noreferrer">Prawo o ruchu drogowym (PoRD)</a><br>• <a href="https://eli.gov.pl/eli/DU/2019/2310/ogl" target="_blank" rel="noopener noreferrer">Znaki i sygnały drogowe</a><br>• <a href="https://www.gov.pl/web/poradnikbezpieczenstwa/pierwsza-pomoc" target="_blank" rel="noopener noreferrer">Gov.pl: pierwsza pomoc</a></p><p style="margin-top:8px">Materiał treningowy jest autorski, a schematy znaków uproszczone. Aktualizuj bazę przy zmianach prawa. Linki do źródeł wymagają internetu.</p></div>');$("#themeSelect").onchange=e=>{state.theme=e.target.value;save();theme()};updatePwaStatus()}
+function settings(){openModal("Ustawienia",'<div class="card column" id="settingsAccount">'+accountBody()+'</div>'+'<div class="settings-item"><span class="tile-icon">'+icon("moon")+'</span><div><h3>Motyw</h3><p>Jasny, ciemny lub systemowy.</p></div><select id="themeSelect" aria-label="Motyw" class="btn btn-outline btn-small"><option value="auto" '+(state.theme==="auto"?"selected":"")+'>Auto</option><option value="light" '+(state.theme==="light"?"selected":"")+'>Jasny</option><option value="dark" '+(state.theme==="dark"?"selected":"")+'>Ciemny</option></select></div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Eksport postępów</h3><p>Zapisz kopię do pliku JSON.</p></div>'+btn("Eksportuj","export","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("upload")+'</span><div><h3>Import postępów</h3><p>Przywróć dane z kopii. Zastąpi obecne postępy.</p></div>'+btn("Importuj","import","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("trash")+'</span><div><h3>Reset statystyk</h3><p>Usuń postępy, błędy, serię i historię.</p></div>'+btn("Resetuj","reset","danger")+'</div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Instalacja aplikacji</h3><p id="pwaStatus">Sprawdzanie trybu offline…</p></div>'+btn("Zainstaluj","install-pwa","outline")+'</div><div class="notice"><strong>O aplikacji</strong><p>JazdaPRO 2.0 – aplikacja PWA. Po pierwszym udanym uruchomieniu online podstawowe funkcje działają także bez internetu. W trybie gościa dane są lokalne; po zalogowaniu mogą być synchronizowane z kontem. Niezsynchronizowane dane mogą zniknąć po wyczyszczeniu pamięci przeglądarki. Eksportuj kopię regularnie. Aplikacja nie jest oficjalnym systemem WORD.</p><p style="margin-top:8px"><strong>Źródła i podstawy prawne:</strong></p><p>• <a href="https://eli.gov.pl/api/acts/DU/2023/2659/text.html" target="_blank" rel="noopener noreferrer">Rozporządzenie dotyczące egzaminowania — § 19</a><br>• <a href="https://eli.gov.pl/api/acts/DU/2024/1251/text.html" target="_blank" rel="noopener noreferrer">Prawo o ruchu drogowym (PoRD)</a><br>• <a href="https://eli.gov.pl/eli/DU/2019/2310/ogl" target="_blank" rel="noopener noreferrer">Znaki i sygnały drogowe</a><br>• <a href="https://www.gov.pl/web/poradnikbezpieczenstwa/pierwsza-pomoc" target="_blank" rel="noopener noreferrer">Gov.pl: pierwsza pomoc</a></p><p style="margin-top:8px">Materiał treningowy jest autorski, a schematy znaków uproszczone. Aktualizuj bazę przy zmianach prawa. Linki do źródeł wymagają internetu.</p></div>');$("#themeSelect").onchange=e=>{state.theme=e.target.value;save();theme()};updatePwaStatus()}
 $("#settingsBtn").onclick=settings;
 $("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden){closeModal();return}if(e.key==="Tab"&&!$("#modal").hidden){let els=[...$("#modalPanel").querySelectorAll('button:not(:disabled),input,select,a[href]')],first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
 function exportState(){save();let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="JazdaPRO-postepy-"+dayKey()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast("Kopia postępów została przygotowana.")}
-$("#importFile").addEventListener("change",async e=>{let file=e.target.files[0];e.target.value="";if(!file)return;try{if(file.size>5_000_000)throw new Error("Plik jest zbyt duży.");let imported=sanitize(JSON.parse(await file.text()));if(!confirm("Import zastąpi wszystkie obecne postępy. Kontynuować?"))return;state=imported;learnSession=null;sceneSession=null;resultId=null;save();theme();closeModal();examTick(false);navigate("start");toast("Postępy zaimportowane.")}catch(err){toast("Nie udało się zaimportować: "+err.message)}});
+$("#importFile").addEventListener("change",async e=>{let file=e.target.files[0];e.target.value="";if(!file)return;const importEpoch=accountEpoch;try{if(file.size>5_000_000)throw new Error("Plik jest zbyt duży.");let imported=sanitize(JSON.parse(await file.text()));if(importEpoch!==accountEpoch)throw Error("Konto zmieniło się w trakcie importu.");if(!confirm("Import zastąpi wszystkie obecne postępy. Kontynuować?"))return;state=imported;learnSession=null;sceneSession=null;resultId=null;save();theme();closeModal();examTick(false);navigate("start");toast("Postępy zaimportowane.")}catch(err){toast("Nie udało się zaimportować: "+err.message)}});
 function signDetail(code){const s=signByCode[code];if(s)openModal(s.code+" · "+s.name,'<div class="sign-detail-visual">'+signSvg(code)+'</div><span class="pill accent">'+esc(s.group)+'</span><h3>Znaczenie</h3><p>'+esc(s.desc)+'</p><p class="small">Rozporządzenie w sprawie znaków i sygnałów drogowych, '+esc(s.source)+'</p>'+btn("Zamknij","close-modal","outline"))}
 function render(){navRender();view.innerHTML=active==="start"?dashboard():active==="learn"?learnView():active==="exam"?examView():active==="signs"?signsView():active==="premium"?premiumView():statsView();updateStorage();if(active==="signs"&&!flash){$("#signSearch")?.addEventListener("input",e=>{signQuery=e.target.value;$("#signGrid").innerHTML=signTiles();$("#signCount").textContent=filteredSigns().length+" znaków"})}}
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-nav]");if(nav){navigate(nav.dataset.nav);return}const el=e.target.closest("[data-action]");if(!el||el.disabled)return;let action=el.dataset.action,[cmd,...parts]=action.split(":"),arg=parts.join(":");
+ if(cmd==="account-login"){loginCloud();return}
+ if(cmd==="account-logout"){logoutCloud();return}
+ if(cmd==="account-sync"){syncAccount();return}
+ if(cmd==="account-guest"){importGuestToAccount();return}
+ if(cmd==="account-use-cloud"){resolveAccount("cloud");return}
+ if(cmd==="account-use-local"){resolveAccount("local");return}
+ if(cmd==="account-trial"){activateTrial();return}
+ if(cmd==="account-trial-check"){refreshTrial();return}
  if(cmd==="premium-open"){openPremium(arg);return}
  if(cmd==="premium-back"){navigate("start");return}
  if(cmd==="premium-plan-start"){startPlanLearning();return}
@@ -6709,7 +6868,7 @@ document.addEventListener("click",e=>{const nav=e.target.closest("[data-nav]");i
  if(cmd==="close-modal"){closeModal();return}
  if(cmd==="export"){exportState();return}
  if(cmd==="import"){$("#importFile").click();return}
- if(cmd==="reset"){if(confirm("Usunąć wszystkie postępy, historię egzaminów, serię i listę błędów? Tej operacji nie można cofnąć.")){const t=state.theme;state=defaults();state.theme=t;learnSession=null;sceneSession=null;resultId=null;save();closeModal();navigate("start");toast("Statystyki wyzerowane.")}return}
+ if(cmd==="reset"){if(confirm("Usunąć wszystkie postępy, historię egzaminów, serię i listę błędów bieżącego profilu? Po synchronizacji reset obejmie też chmurę. Okres próbny nie zostanie odnowiony.")){const t=state.theme;state=defaults();state.theme=t;learnSession=null;sceneSession=null;resultId=null;save();closeModal();navigate("start");toast("Statystyki wyzerowane.")}return}
 });
 /* Dostępność: automatyczne odliczanie nie odświeża całego widoku co sekundę. */
 // PWA – statyczny manifest i Service Worker, również w podkatalogu GitHub Pages.
@@ -6779,7 +6938,9 @@ if ("serviceWorker" in navigator && window.isSecureContext && location.protocol 
     : "Ta przeglądarka lub połączenie nie obsługuje instalacji offline.";
 }
 theme();examTick(false);render();tickHandle=setInterval(()=>examTick(true),200);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){examTick(false);render()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){examTick(false);render();if(account){syncAccount();refreshTrial()}}});
+window.addEventListener("online",()=>{if(account){syncAccount();refreshTrial()}else if(cloudConfigured&&!cloudClient)cloudInit()});
+if(cloudConfigured&&location.protocol!=="file:")cloudInit();
 </script>
 </body>
 </html>
