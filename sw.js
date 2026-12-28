@@ -1,7 +1,7 @@
-/* JazdaPRO PWA 2.0.0-dev.2. Podnieś VERSION po każdej aktualizacji pakietu. */
+/* JazdaPRO PWA 2.0.0-dev.3. Podnieś VERSION po każdej aktualizacji pakietu. */
 "use strict";
 
-const VERSION = "2.0.0-dev.2";
+const VERSION = "2.0.0-dev.3";
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = "jazdapro-shell-" + encodeURIComponent(SCOPE) + "-";
 const CACHE = CACHE_PREFIX + VERSION;
