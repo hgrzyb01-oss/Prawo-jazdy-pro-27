@@ -30,10 +30,10 @@ Bez zależności: `node scripts/validate-questions.mjs`, `node scripts/test-app.
 
 **Wymagany test reguł przed wdrożeniem**. Jest przygotowany `scripts/test-firestore-rules.mjs`. Na urządzeniu/CI z Node, Java i dostępem do npm:
 ```sh
-npm install --no-save --package-lock=false firebase@13.5.1 @firebase/rules-unit-testing firebase-tools
+npm install --no-save --package-lock=false firebase@12 @firebase/rules-unit-testing@5.0.2 firebase-tools
 npx firebase emulators:exec --only firestore --project demo-jazdapro "node --test scripts/test-firestore-rules.mjs"
 ```
-Używamy projektu demo (nie prawdziwego). Testy obejmują odmowę dostępu gościa, innego UID, niezweryfikowanego adresu; niedozwolone rewizje, pola, rozmiar, odczyt listy, modyfikację/skasowanie triala, fałszywy timestamp, dostęp premium przed/po aktywacji i po upływie 7 dni. NPM i pobrany emulator były niedostępne w środowisku tworzącym commit, przez co test reguł nie został uruchomiony. Nie przedstawiać go jako zaliczonego.
+Używamy projektu demo (nie prawdziwego). Wersja SDK npm 12 odpowiada peer dependency biblioteki testującej reguły 5.0.2; klient przeglądarkowy pozostaje na SDK 13.5.1. Testy reguł nie są testami klienta przeglądarkowego. Test CI uruchamia się także przy push na gałąź rozwojową. Testy obejmują odmowę dostępu gościa, innego UID, niezweryfikowanego adresu; niedozwolone rewizje, pola, rozmiar, odczyt listy, modyfikację/skasowanie triala, fałszywy timestamp, dostęp premium przed/po aktywacji i po upływie 7 dni. NPM i pobrany emulator były niedostępne w środowisku tworzącym commit, przez co test reguł nie został uruchomiony. Nie przedstawiać go jako zaliczonego.
 
 Po udanych testach emulatora: skonfigurowany projekt testowy, dwa konta Google, telefon Android/iOS, logowanie i wylogowanie, zapis oraz import, praca offline, konflikt, reload/offline PWA, reset z drugiego urządzenia, stan triala oraz odmowa odczytu chronionych dokumentów. Potem uzyskać zgodę na publikację.
 

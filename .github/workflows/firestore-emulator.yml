@@ -17,12 +17,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
       - name: Install test dependencies
-        run: npm install --no-save --package-lock=false firebase@13.5.1 @firebase/rules-unit-testing firebase-tools
+        run: npm install --no-save --package-lock=false firebase@12 @firebase/rules-unit-testing@5.0.2 firebase-tools
       - name: Run isolated Firestore emulator and security rules tests
         run: ./node_modules/.bin/firebase emulators:exec --only firestore --project demo-jazdapro "node --test scripts/test-firestore-rules.mjs"
       - name: Run application regression tests
