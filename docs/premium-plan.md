@@ -4,13 +4,20 @@
 Na tym etapie nie aktywujemy Firebase Blaze, prawdziwych płatności ani płatnego hostingu.
 
 ## Etap 1 – baza
-- 120 pytań treningowych (56 zachowanych wcześniej + 64 nowych), 6 kategorii.
+- 300 pytań treningowych (56 pierwotnych + 244 nowych), 6 kategorii: 154 podstawowe i 146 specjalistycznych. Dodano 4 znaki do katalogu (łącznie 25) i 9 typów schematów oznakowania poziomego.
 - Nowe pytania mają status `pending-instructor`: odwołania do przepisów lub zasad bezpieczeństwa, ale nadal wymagają merytorycznej kontroli instruktora/eksperta. Nie przedstawiamy ich jako oficjalnej bazy WORD.
 - Zachowane ID obecnych pytań i klucz localStorage. Nowe pytania są oznaczone `tier: "free"` – materiał widoczny w publicznym repozytorium nie jest zabezpieczonym Premium.
-- Cel: co najmniej 300 rzetelnych pytań po kontroli merytorycznej, nie mnożenie parafraz tego samego pytania. Docelową płatną pulę przygotować osobno, po stronie backendu, nie w publicznym HTML.
-- Automatyczna walidacja: `node scripts/validate-questions.mjs`.
+- Cel liczbowy osiągnięty (300 pytań). Przed publikacją: kontrola merytoryczna wszystkich 300 pytań, w tym 244 nowych (status pending-instructor), sprawdzenie schematów i testy manualne. Docelową płatną pulę przygotować osobno, po stronie backendu, nie w publicznym HTML.
+- Automatyczna walidacja: `node scripts/validate-questions.mjs` (300 pytań, 1000 losowań egzaminu, SVG).
+- Test logiki aplikacji: `node scripts/test-app.mjs` (symulowany DOM, zachowanie starego zapisu, SRS, pełny egzamin, katalog i zapis historii).
+- Test Service Workera: `node scripts/test-sw.cjs` (symulacja instalacji, izolacji pamięci i dostępu offline).
+- Testy w rzeczywistej przeglądarce nadal wymagane (lokalny Chromium był niedostępny). Testy automatyczne nie potwierdzają poprawności merytorycznej pytań.
 
 ### Źródła i przegląd
+- [Aktualizacja PoRD z 2025 r. (Dz.U. poz. 1676)](https://eli.gov.pl/eli/DU/2025/1676/ogl).
+- [Rozporządzenie o warunkach technicznych pojazdów (Dz.U. 2024 poz. 502)](https://eli.gov.pl/eli/DU/2024/502/ogl).
+- [Wytyczne ERC 2025 – broszura PRC](https://www.prc.krakow.pl/wp-content/uploads/2026/04/Broszura-ERC-2025-i.pdf), [szczegółowe wytyczne pierwszej pomocy](https://www.prc.krakow.pl/wp-content/uploads/2026/10/wytyczne-ERC-2025_pierwsza-pomoc_i_C.pdf).
+- [Pacjent.gov.pl – pomoc po wypadku](https://pacjent.gov.pl/aktualnosc/mojeikp-ratunek-po-wypadku), [PSSE – drgawki](https://www.gov.pl/web/psse-gniezno/instrukcja-postepowania-podczas-napadu-padaczkowego).
 - [Prawo o ruchu drogowym, Dz.U. 2024 poz. 1251, z późniejszymi zmianami](https://eli.gov.pl/eli/DU/2024/1251/ogl) – sprawdzać aktualne brzmienie i daty wejścia w życie.
 - [Znaki i sygnały drogowe, Dz.U. 2019 poz. 2310, z późn. zm.](https://eli.gov.pl/eli/DU/2019/2310/ogl), w tym [zmiana z 2026 r.](https://eli.gov.pl/eli/DU/2026/133/ogl).
 - [Zmiana PoRD z 8.10.2026](https://eli.gov.pl/eli/DU/2026/1466/ogl).
