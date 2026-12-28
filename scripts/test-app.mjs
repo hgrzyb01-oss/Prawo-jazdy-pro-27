@@ -18,10 +18,10 @@ const ctx=vm.createContext({document,window:{scrollTo(){},matchMedia,addEventLis
  localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},console});
 const run=expression=>vm.runInContext(expression,ctx);
 run(code);
-assert.equal(run("Q.length"),300);
+assert.equal(run("Q.length"),320);
 assert.equal(run("state.records.B01.attempts"),3);
 run('startLearning("all")');
-assert.match(el("#view").innerHTML,/z 300/);
+assert.match(el("#view").innerHTML,/z 320/);
 const id=run('Q.find(q=>q.visual==="P-4").id');
 run('learnSession.ids=['+JSON.stringify(id)+'];learnSession.index=0;learnSession.answer=null;render()');
 assert.match(el("#view").innerHTML,/question-visual/);
@@ -33,7 +33,7 @@ for(let i=0;i<2;i++){
  assert.match(el("#view").innerHTML,/feedback good/);
 }
 assert.equal(run('reviewIds().length'),0);
-run('navigate("signs")');assert.equal(run('filteredSigns().length'),25);
+run('navigate("signs")');assert.equal(run('filteredSigns().length'),29);
 run('signQuery="B-21";render()');assert.equal(run('filteredSigns().length'),1);
 assert.match(el("#view").innerHTML,/Grafika znaku B-21/);
 run('newExam()');
@@ -45,4 +45,4 @@ assert.equal(run('state.history[0].answers.length'),32);
 assert.match(el("#view").innerHTML,/ZDANY/);
 assert.equal(JSON.parse(storage.get("jazdapro-b-v1")).history[0].score,74);
 assert.equal(run('sanitize(JSON.parse(localStorage.getItem(K))).records.B01.attempts')>=3,true);
-console.log("OK: zachowanie danych, nauka 300 pytań, grafika, SRS 2x, wyszukiwarka znaków, egzamin 74/74 i zapis historii (symulowany DOM).");
+console.log("OK: zachowanie danych, nauka 320 pytań, grafika, SRS 2x, wyszukiwarka znaków, egzamin 74/74 i zapis historii (symulowany DOM).");

@@ -20,7 +20,7 @@ function init(initial){
 }
 const a=init({version:1,theme:"auto",records:{B01:{attempts:3,correct:1,consecutive:0,lastCorrect:false,review:true}},days:{},history:[],exam:null,lastCategory:"all"});
 const {run,el,click,nav}=a;
-assert.equal(run("Q.length"),300);
+assert.equal(run("Q.length"),320);
 assert.equal(run("state.records.B01.attempts"),3);
 assert.equal(run("state.premium.goal"),10);
 assert.match(el("#view").innerHTML,/PREMIUM · DEMO/);
@@ -61,7 +61,7 @@ assert.equal(run("state.premium.plan.done.length"),0);
 assert.equal(run("state.premium.plan.date"),run("dayKey()"));
 assert.equal(run("state.premium.plan.ids.length"),20);
 click("premium-open:scenes");
-assert.equal(run("SCENES.length"),9);
+assert.equal(run("SCENES.length"),13);
 assert.match(el("#view").innerHTML,/Trenażer skrzyżowań/);
 for(const s of JSON.parse(JSON.stringify(run("SCENES")))){
  assert.ok(s.answer.length===1||s.answer.length===s.cars.length);
@@ -71,6 +71,8 @@ for(const s of JSON.parse(JSON.stringify(run("SCENES")))){
  click("premium-scene:"+s.id);
  assert.match(el("#view").innerHTML,/<svg viewBox="0 0 360 280"/);
  assert.ok(!el("#view").innerHTML.includes("undefined"));
+ if(s.priority)assert.match(el("#view").innerHTML,/gruba linia oznacza/);
+ if(s.layout==="roundabout")assert.match(el("#view").innerHTML,/roundarrowA/);
  assert.equal(run("checkScene()"),false);
  // Correct sequence and one-time grading.
  for(const id of s.answer)click("premium-pick:"+id);
@@ -82,19 +84,19 @@ for(const s of JSON.parse(JSON.stringify(run("SCENES")))){
 click("premium-scene:X08");for(const id of ["A","B","C"])click("premium-pick:"+id);
  click("premium-scene-check");assert.equal(run("sceneSession.ok"),false);assert.match(el("#view").innerHTML,/Niepoprawna odpowiedź/);
  assert.equal(run("state.premium.scenes.X08.attempts"),2);
-assert.equal(run("sceneStats().mastered"),8);
+assert.equal(run("sceneStats().mastered"),12);
 click("premium-scene:X08");click("premium-pick:C");click("premium-pick:C");assert.equal(run("sceneSession.selected.length"),0);
 click("premium-pick:B");click("premium-scene-clear");assert.equal(run("sceneSession.selected.length"),0);
 click("premium-open:analytics");
 assert.match(el("#view").innerHTML,/Szczegółowe wyniki działów/);
 assert.equal(run("categoryAnalysis().length"),6);
-assert.equal(run("categoryAnalysis().reduce((n,c)=>n+c.total,0)"),300);
+assert.equal(run("categoryAnalysis().reduce((n,c)=>n+c.total,0)"),320);
 assert.ok(!el("#view").innerHTML.includes("NaN"));
 nav("stats");click("premium-open:analytics");assert.equal(run("active"),"premium");
 click("premium-back");assert.equal(run("active"),"start");
 const sanitized=JSON.parse(JSON.stringify(run("sanitize({version:1,records:{},days:{},history:[],premium:{goal:900,targetDate:'2027-02-31',plan:{date:dayKey(),ids:['__proto__','bad'],done:['bad']},scenes:{X01:{attempts:2,correct:999,lastCorrect:true},junk:{attempts:99}}}}).premium")));
 assert.equal(sanitized.goal,10);assert.equal(sanitized.targetDate,"");assert.equal(sanitized.plan,null);
 assert.equal(sanitized.scenes.X01.correct,2);assert.equal(sanitized.scenes.junk,undefined);
-const savedBeforeReset=a.saved();const reloaded=init(savedBeforeReset);assert.equal(reloaded.run("sceneStats().attempts"),10);
+const savedBeforeReset=a.saved();const reloaded=init(savedBeforeReset);assert.equal(reloaded.run("sceneStats().attempts"),14);
 click("reset");assert.equal(run("sceneStats().attempts"),0);assert.equal(run("state.premium.plan"),null);assert.equal(run("state.premium.goal"),10);
-console.log("OK: 9 scenariuszy, kolejność i pojedyncza odpowiedź, brak podwójnego punktowania, błędna próba, plan z SRS, zmiana celu, zapis/odczyt, kontrola danych, rollover dnia, analityka, reset, nawigacja (symulowany DOM).");
+console.log("OK: 13 scenariuszy, kolejność i pojedyncza odpowiedź, brak podwójnego punktowania, błędna próba, plan z SRS, zmiana celu, zapis/odczyt, kontrola danych, rollover dnia, analityka, reset, nawigacja (symulowany DOM).");

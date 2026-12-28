@@ -25,6 +25,11 @@ Na tym etapie nie aktywujemy Firebase Blaze, prawdziwych płatności ani płatne
 - [Gov.pl – pierwsza pomoc](https://www.gov.pl/web/poradnikbezpieczenstwa/pierwsza-pomoc), [postępowanie na miejscu zdarzenia](https://www.gov.pl/web/zdrowie/sposob-postepowania-na-miejscu-zdarzenia), [wybrane wypadki](https://www.gov.pl/web/zdrowie/sposob-udzielania-pierwszej-pomocy-w-wybranych-naglych-wypadkach).
 - Ogólne pytania o eksploatację samochodu opierają się również na zasadach bezpiecznej obsługi i instrukcji producenta. Wymagają kontroli tak samo jak przepisy.
 
+## Aktualizacja materiału – 28.12.2026 (dev.4)
+- Ukierunkowany przegląd autorskich pytań na podstawie wybranego fragmentu podręcznika z 2018 r. oraz aktualnych regulacji. Szczegóły: [przegląd merytoryczny](knowledge-review-2026-12-28.md).
+- 320 pytań (164 podstawowe, 156 specjalistycznych), 29 znaków, 56 pytań z diagramem i 13 ćwiczeń skrzyżowań. Zachowano wszystkie dotychczasowe identyfikatory oraz indeksy odpowiedzi.
+- To nie jest kompletna urzędowa baza ani pełna recenzja instruktorska. Materiały nie są publikowane na produkcję.
+
 ## Etap 2 – funkcje i oferta (prototyp testowy zrealizowany)
 Free: dotychczasowe moduły nauki, egzamin, znaki, zapis i dostęp offline. Nie odbieramy dotychczasowych funkcji osobom korzystającym z prototypu.
 Premium: rozszerzona zweryfikowana baza, interaktywne skrzyżowania, dodatkowa analityka i indywidualny plan nauki. Proponowana cena jednorazowa 24,99 zł jest do potwierdzenia po pilotażu.
@@ -32,10 +37,10 @@ Premium: rozszerzona zweryfikowana baza, interaktywne skrzyżowania, dodatkowa a
 ### Funkcje demonstracyjne dostępne w gałęzi rozwojowej
 - Osobna sekcja Premium z ekranu Start i Statystyk, bez usuwania istniejących darmowych funkcji. Widoczne określenie DEMO, brak płatności, brak aktywacji okresu próbnego.
 - Dzienny plan 10/20/30 unikalnych pytań, opcjonalna data egzaminu, priorytet aktywnych błędów SRS i działów o niższym opanowaniu. Plan odnawia się przy otwarciu następnego dnia, jest stabilny w obrębie dnia. Zmiana celu zachowuje ukończone pytania; odpowiedź na wybrane pytanie poza planem zalicza je również raz (jeżeli plan danego dnia już istnieje). Ukończenie planu nie jest równoznaczne z opanowaniem pytań. Dobór jest regułowy, nie wykorzystuje płatnego AI ani nie prognozuje zdania egzaminu.
-- 9 scenariuszy skrzyżowań: pierwszeństwo, skręt, A-7, STOP, sygnalizacja, tramwaj i trzy pojazdy. Użytkownik wybiera rzeczywistą kolejność lub jeden pojazd, otrzymuje informację zwrotną z podstawą prawną. Grafiki SVG są samodzielnymi schematami edukacyjnymi i wymagają weryfikacji instruktora przed publikacją. Dane o próbach i ostatniej poprawnej odpowiedzi są przechowywane oddzielnie od 300 pytań i symulacji WORD.
+- 9 pierwotnych scenariuszy skrzyżowań (aktualnie 13): pierwszeństwo, skręt, A-7, STOP, sygnalizacja, tramwaj i trzy pojazdy. Użytkownik wybiera rzeczywistą kolejność lub jeden pojazd, otrzymuje informację zwrotną z podstawą prawną. Grafiki SVG są samodzielnymi schematami edukacyjnymi i wymagają weryfikacji instruktora przed publikacją. Dane o próbach i ostatniej poprawnej odpowiedzi są przechowywane oddzielnie od puli pytań i symulacji WORD.
 - Analityka: dokładne pokrycie bazy, opanowanie, odpowiedzi poprawne i wszystkie próby, aktywne powtórki w każdym dziale, 7-dniowa aktywność, ostatnie maks. 10 egzaminów (średnia ostatnich maks. 5), skuteczność skrzyżowań.
 - Zapis modułów w `premium` w istniejącym obiekcie localStorage; zgodność z poprzednimi zapisami wersji 1, eksport/import oraz reset. To są tylko dane edukacyjne i ustawienia – bez flagi uprawnień użytkownika. Przy przejściu na konto i backend potrzebna będzie migracja.
-- `node scripts/test-premium.mjs` – test logiki i renderowanego HTML w symulowanym DOM: 9 scenariuszy, kolejność i pojedyncza odpowiedź, brak podwójnego punktowania, niepoprawne próby, plan z SRS, zmiana celu, dzienny rollover, zapis/odczyt, kontrola danych, reset i nawigacja. Pozostałe trzy testy nadal przechodzą. Test fizycznych urządzeń i przegląd merytoryczny pozostają do wykonania.
+- `node scripts/test-premium.mjs` – test logiki i renderowanego HTML w symulowanym DOM: 13 scenariuszy, kolejność i pojedyncza odpowiedź, brak podwójnego punktowania, niepoprawne próby, plan z SRS, zmiana celu, dzienny rollover, zapis/odczyt, kontrola danych, reset i nawigacja. Pozostałe trzy testy nadal przechodzą. Test fizycznych urządzeń i przegląd merytoryczny pozostają do wykonania.
 - **Prototyp nie jest paywallem.** Funkcje demonstracyjne są dostępne w publicznym kodzie; docelowe ograniczenie dostępu i treści płatne wymagają serwera. Nie publikować tej gałęzi jako wersji komercyjnej.
 Płatna baza i dostęp do niej NIE mogą być realizowane przez ukrywanie HTML/JavaScript lub flagę localStorage. Publiczny kod może zostać odczytany przez każdego.
 

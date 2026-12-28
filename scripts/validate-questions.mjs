@@ -12,9 +12,9 @@ const script = html.match(/<script>\s*([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script, "Brak kodu aplikacji");
 new vm.Script(script);
 new vm.Script(sw);
-assert.ok(questions.length >= 300, "Baza nie może zmaleć poniżej 300 pytań w tej wersji");
+assert.ok(questions.length >= 320, "Baza nie może zmaleć poniżej 320 pytań w tej wersji");
 const ids = new Set(), questionKeys = new Set();
-const expected = new Map([["basic",154],["special",146]]);
+const expected = new Map([["basic",164],["special",156]]);
 const categories = new Set([
   "Pierwszeństwo przejazdu", "Znaki i sygnały", "Prędkość i hamowanie",
   "Pierwsza pomoc", "Budowa i obsługa pojazdu", "Bezpieczna jazda"
@@ -40,8 +40,9 @@ for (const q of questions) {
   questionKeys.add(key);
   assert.equal(q.tier, "free", "Publiczne repozytorium nie może zawierać zamkniętej bazy Premium");
   if (q.sourceUrl) assert.equal(new URL(q.sourceUrl).protocol, "https:");
+  if ((q.type==="basic"&&Number(q.id.slice(1))>=155)||(q.type==="special"&&Number(q.id.slice(1))>=147)) assert.equal(q.sourceCheckedAt,"2026-12-28");
 }
-for (const [prefix, count] of [["B",154],["S",146]]) {
+for (const [prefix, count] of [["B",164],["S",156]]) {
   for (let i=1;i<=count;i++) assert.ok(ids.has(prefix + String(i).padStart(2,"0")), "Brak starego ID");
 }
 for (const [type, min] of expected) assert.ok(questions.filter(q=>q.type===type).length>=min, "Za mało pytań typu "+type);
@@ -88,7 +89,7 @@ const svgCtx=vm.createContext({});
 vm.runInContext(line("const esc=")+"\n"+script.slice(signStart,signEnd),svgCtx);
 const diagram=vm.runInContext("diagram",svgCtx);
 const signs=vm.runInContext("SIGNS",svgCtx);
-assert.ok(signs.length>=25);
+assert.ok(signs.length>=29);
 assert.equal(new Set(signs.map(s=>s.code)).size,signs.length);
 for (const s of signs) assert.match(diagram(s.code),/<svg[\s>]/,s.code);
 for (const q of questions) if (q.visual) assert.match(diagram(q.visual),/<svg[\s>]/,q.id+" – brak grafiki SVG");
