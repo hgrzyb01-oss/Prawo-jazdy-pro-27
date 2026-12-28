@@ -45,7 +45,11 @@ export function createFirebaseClient(config) {
       // This get is authorized only when request.time is within the immutable trial period.
       // Document need not exist: allowed read of missing doc still proves rules permitted that read.
       let active=false;
-      try{await getDocFromServer(doc(db,"jazdaproPremium","access-check"));active=true}
+      try{
+        // A transaction uses a fresh backend read, instead of reusing a watch stream.
+        // This avoids stale request.time immediately after trial activation.
+        await runTransaction(db,tx=>tx.get(doc(db,"jazdaproPremium","access-check")));active=true
+      }
       catch(e){if(e.code!=="permission-denied")throw e}
       checkUser(uid);return {startedAt,active};
     },

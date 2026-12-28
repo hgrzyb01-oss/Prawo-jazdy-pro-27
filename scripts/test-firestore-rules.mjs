@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { initializeTestEnvironment, assertFails, assertSucceeds } from "@firebase/rules-unit-testing";
-import { doc, getDoc, getDocFromServer, setDoc, deleteDoc, serverTimestamp, Timestamp, collection, getDocs } from "firebase/firestore";
+import { doc, getDoc, getDocFromServer, setDoc, deleteDoc, serverTimestamp, Timestamp, collection, getDocs, runTransaction } from "firebase/firestore";
 import { test, after, before } from "node:test";
 
 let env;
@@ -44,6 +44,10 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
  await assertFails(getDoc(trial(B,"A")));
  await assertFails(setDoc(trial(A,"A"),{startedAt:serverTimestamp()}));
  await assertFails(deleteDoc(trial(A,"A")));
+ // The production client uses a unary transaction read for the gate, so the
+ // check does not reuse an older watch stream's request.time after activation.
+ const gateViaTransaction=db=>runTransaction(db,tx=>tx.get(gate(db)));
+ await assertSucceeds(gateViaTransaction(A));
  const AAfter=env.authenticatedContext("A",{email_verified:true}).firestore();
  const started=(await getDocFromServer(trial(AAfter,"A"))).data().startedAt;
  console.log("Trial timestamp (server) / wall clock:",started.toMillis(),Date.now());
@@ -86,6 +90,8 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
  });
  const BAfter=env.authenticatedContext("B",{email_verified:true}).firestore();
  await assertFails(getDocFromServer(gate(BAfter)));
+ await assertFails(gateViaTransaction(B));
+ await assertFails(gateViaTransaction(guest));
  await assertFails(setDoc(trial(B,"B"),{startedAt:serverTimestamp()}));
  await assertFails(getDoc(doc(A,"unrelated","secret")));
 });

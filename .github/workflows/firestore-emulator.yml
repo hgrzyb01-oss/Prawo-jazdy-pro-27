@@ -32,3 +32,4 @@ jobs:
           node scripts/test-sw.cjs
           node scripts/test-premium.mjs
           node scripts/test-account.mjs
+          node scripts/test-preview.mjs
