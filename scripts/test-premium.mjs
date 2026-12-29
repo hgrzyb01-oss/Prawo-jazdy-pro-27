@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 
 // Izolowany test prototypu w symulowanym DOM. Nie jest testem wyglądu w przeglądarce.
 const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
 const data=html.match(/<script id="questions-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
 const code=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+// Source content was already publicly published in dev.7. Reuse it only in regression tests,
+// never copy it to the current PWA or new public fixtures.
+const previous=process.env.JAZDAPRO_SCENES_FIXTURE?readFileSync(process.env.JAZDAPRO_SCENES_FIXTURE,"utf8"):execFileSync("git",["show","d982e6eeecb0d964afceb5e276e44cb2af86dbc9:index.html"],{encoding:"utf8",maxBuffer:2_000_000});
+const payload=JSON.stringify({version:1,scenes:JSON.parse(previous.match(/const SCENES=(\[[\s\S]*?\]);\nconst sceneById/)[1])});
 function init(initial){
  const els=new Map(),events={},storage=new Map(initial?[["jazdapro-b-v1",JSON.stringify(initial)]]:[]);
  function el(sel){if(!els.has(sel))els.set(sel,{innerHTML:"",textContent:sel==="#questions-data"?data:"",value:"",hidden:true,dataset:{},style:{},setAttribute(){},addEventListener(){},focus(){}});return els.get(sel)}
@@ -14,6 +19,8 @@ function init(initial){
  const ctx=vm.createContext({document,window:{scrollTo(){},matchMedia,addEventListener(){},isSecureContext:false},matchMedia,navigator:{},location:{protocol:"file:"},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},confirm:()=>true,console});
  const run=expr=>vm.runInContext(expr,ctx);
  run(code);
+ // Pure module test: the access gate is separately tested by test-account.mjs.
+ run("premiumHasAccess=()=>true;setPremiumScenes("+JSON.stringify(payload)+")");
  const click=action=>events.click({target:{closest(sel){return sel==="[data-action]"?{dataset:{action},disabled:false}:null}}});
  const nav=id=>events.click({target:{closest(sel){return sel==="[data-nav]"?{dataset:{nav:id}}:null}}});
  return {run,el,click,nav,storage,saved:()=>JSON.parse(storage.get("jazdapro-b-v1"))};
@@ -23,7 +30,7 @@ const {run,el,click,nav}=a;
 assert.equal(run("Q.length"),320);
 assert.equal(run("state.records.B01.attempts"),3);
 assert.equal(run("state.premium.goal"),10);
-assert.match(el("#view").innerHTML,/PREMIUM · DEMO/);
+assert.match(el("#view").innerHTML,/7 DNI GRATIS/);
 click("premium-open:plan");
 assert.match(el("#view").innerHTML,/Plan na dziś/);
 assert.equal(run("state.premium.plan.ids.length"),10);

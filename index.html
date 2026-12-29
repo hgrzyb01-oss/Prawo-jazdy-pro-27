@@ -35,7 +35,7 @@ main{max-width:1180px;margin:auto;padding:20px 15px 110px;min-height:80vh}.page{
 <nav class="nav" id="nav" aria-label="Nawigacja główna"></nav>
 <div class="header-actions"><button class="icon-btn" id="themeBtn" aria-label="Przełącz motyw"></button><button class="icon-btn" id="settingsBtn" aria-label="Ustawienia"></button></div>
 </div></header>
-<main id="main"><div id="storageWarning" class="storage-warning" hidden></div><div id="view"></div><footer class="footer">JazdaPRO · Trener kat. B · Autorska baza treningowa, nie oficjalne pytania WORD.</footer></main>
+<main id="main"><div id="storageWarning" class="storage-warning" hidden></div><div id="view"></div><footer class="footer">JazdaPRO · Bezpłatny pilotaż · Materiał autorski, nie oficjalna baza WORD. Materiały wymagają weryfikacji instruktorskiej.<div><button class="btn btn-ghost btn-small" data-action="share-app">Udostępnij aplikację</button></div></footer></main>
 <div class="modal" id="modal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalPanel"></section></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -5939,413 +5939,33 @@ const navs=[["start","Start","home"],["learn","Nauka","book"],["exam","Egzamin",
 const quotas={basic:{3:10,2:6,1:4},special:{3:6,2:4,1:2}};
 const K="jazdapro-b-v1";
 // Publiczny prototyp Premium. To NIE jest kontrola uprawnień, trial ani płatność.
-const SCENES=[
-  {
-    "id": "X01",
-    "title": "Prawa ręka",
-    "kind": "order",
-    "intro": "Skrzyżowanie równorzędne, bez znaków i sygnalizacji. Oba auta jadą prosto. Wybierz kolejność przejazdu.",
-    "cars": [
-      [
-        "A",
-        "S",
-        "straight"
-      ],
-      [
-        "B",
-        "E",
-        "straight"
-      ]
-    ],
-    "answer": [
-      "B",
-      "A"
-    ],
-    "explanation": "B znajduje się po prawej stronie A, więc A ustępuje pierwszeństwa B.",
-    "source": "PoRD, art. 25 ust. 1"
-  },
-  {
-    "id": "X02",
-    "title": "Pojazd z lewej",
-    "kind": "order",
-    "intro": "Skrzyżowanie równorzędne. A i B jadą prosto; ich tory się przecinają. Wybierz kolejność przejazdu.",
-    "cars": [
-      [
-        "A",
-        "S",
-        "straight"
-      ],
-      [
-        "B",
-        "W",
-        "straight"
-      ]
-    ],
-    "answer": [
-      "A",
-      "B"
-    ],
-    "explanation": "Dla B samochód A nadjeżdża z prawej. B ustępuje mu pierwszeństwa.",
-    "source": "PoRD, art. 25 ust. 1"
-  },
-  {
-    "id": "X03",
-    "title": "Skręt w lewo",
-    "kind": "order",
-    "intro": "Skrzyżowanie równorzędne. A skręca w lewo, B jedzie z przeciwka prosto. Wybierz kolejność przejazdu.",
-    "cars": [
-      [
-        "A",
-        "S",
-        "left"
-      ],
-      [
-        "B",
-        "N",
-        "straight"
-      ]
-    ],
-    "answer": [
-      "B",
-      "A"
-    ],
-    "explanation": "Przy skręcie w lewo A musi ustąpić także pojazdowi jadącemu z przeciwka na wprost.",
-    "source": "PoRD, art. 25 ust. 1"
-  },
-  {
-    "id": "X04",
-    "title": "Droga podporządkowana",
-    "kind": "order",
-    "intro": "Droga pionowa ma pierwszeństwo (D-1), a A dojeżdża z drogi podporządkowanej ze znakiem A-7. Oba auta jadą prosto.",
-    "cars": [
-      [
-        "A",
-        "W",
-        "straight"
-      ],
-      [
-        "B",
-        "S",
-        "straight"
-      ]
-    ],
-    "signs": [
-      [
-        "W",
-        "A-7"
-      ],
-      [
-        "S",
-        "D-1"
-      ]
-    ],
-    "answer": [
-      "B",
-      "A"
-    ],
-    "explanation": "A ustępuje B, który porusza się drogą z pierwszeństwem. Znak A-7 rozstrzyga pierwszeństwo.",
-    "source": "Rozporządzenie o znakach i sygnałach, § 5 i § 43"
-  },
-  {
-    "id": "X05",
-    "title": "Znak STOP",
-    "kind": "order",
-    "intro": "Droga pionowa ma pierwszeństwo (D-1). B stoi przed linią STOP, A nadjeżdża drogą z pierwszeństwem. Oba auta jadą prosto.",
-    "cars": [
-      [
-        "A",
-        "N",
-        "straight"
-      ],
-      [
-        "B",
-        "E",
-        "straight"
-      ]
-    ],
-    "signs": [
-      [
-        "E",
-        "B-20"
-      ],
-      [
-        "N",
-        "D-1"
-      ]
-    ],
-    "stop": "E",
-    "answer": [
-      "A",
-      "B"
-    ],
-    "explanation": "B po obowiązkowym zatrzymaniu nadal ustępuje A. STOP nie daje pierwszeństwa po samym zatrzymaniu.",
-    "source": "Rozporządzenie o znakach i sygnałach, § 21"
-  },
-  {
-    "id": "X06",
-    "title": "Sygnalizacja świetlna",
-    "kind": "first",
-    "intro": "A widzi czerwony sygnał, B zielony. Za skrzyżowaniem jest miejsce, ruchu nie kieruje policjant. Kto teraz może wjechać za sygnalizator?",
-    "cars": [
-      [
-        "A",
-        "S",
-        "straight"
-      ],
-      [
-        "B",
-        "E",
-        "straight"
-      ]
-    ],
-    "lights": [
-      [
-        "S",
-        "red"
-      ],
-      [
-        "E",
-        "green"
-      ]
-    ],
-    "answer": [
-      "B"
-    ],
-    "explanation": "Zielony sygnał zezwala B na wjazd, a czerwony zabrania A wjazdu. Nie ustalamy tu kolejności późniejszych faz.",
-    "source": "Rozporządzenie o znakach i sygnałach, § 95"
-  },
-  {
-    "id": "X07",
-    "title": "Tramwaj na skrzyżowaniu",
-    "kind": "order",
-    "intro": "Skrzyżowanie równorzędne, bez sygnałów i znaków pierwszeństwa. A jest samochodem, B tramwajem. Oba jadą prosto.",
-    "cars": [
-      [
-        "A",
-        "S",
-        "straight"
-      ],
-      [
-        "B",
-        "W",
-        "straight",
-        "tram"
-      ]
-    ],
-    "rails": true,
-    "answer": [
-      "B",
-      "A"
-    ],
-    "explanation": "Na równorzędnym skrzyżowaniu tramwaj ma pierwszeństwo przed samochodem także wtedy, gdy nadjeżdża z lewej.",
-    "source": "PoRD, art. 25 ust. 2"
-  },
-  {
-    "id": "X08",
-    "title": "Trzy pojazdy",
-    "kind": "order",
-    "intro": "Skrzyżowanie równorzędne. A skręca w lewo, B jedzie prosto z prawej strony A, C jedzie z przeciwka A prosto. Tory są kolizyjne; wybierz kolejność.",
-    "cars": [
-      [
-        "A",
-        "S",
-        "left"
-      ],
-      [
-        "B",
-        "E",
-        "straight"
-      ],
-      [
-        "C",
-        "N",
-        "straight"
-      ]
-    ],
-    "answer": [
-      "C",
-      "B",
-      "A"
-    ],
-    "explanation": "B ustępuje C z prawej. A ustępuje B z prawej i C jadącemu z przeciwka prosto. Kolejność: C, B, A.",
-    "source": "PoRD, art. 25 ust. 1"
-  },
-  {
-    "id": "X09",
-    "title": "Pierwszeństwo a skręt",
-    "kind": "order",
-    "intro": "Droga pionowa ma pierwszeństwo. A skręca w lewo, B jedzie z przeciwka prosto, C jedzie z prawej drogą podporządkowaną (A-7). Wybierz kolejność.",
-    "cars": [
-      [
-        "A",
-        "S",
-        "left"
-      ],
-      [
-        "B",
-        "N",
-        "straight"
-      ],
-      [
-        "C",
-        "E",
-        "straight"
-      ]
-    ],
-    "signs": [
-      [
-        "S",
-        "D-1"
-      ],
-      [
-        "N",
-        "D-1"
-      ],
-      [
-        "E",
-        "A-7"
-      ]
-    ],
-    "answer": [
-      "B",
-      "A",
-      "C"
-    ],
-    "explanation": "C ustępuje pojazdom na drodze z pierwszeństwem. Na tej drodze A skręca w lewo, więc ustępuje B jadącemu prosto.",
-    "source": "PoRD, art. 25 ust. 1; rozporządzenie o znakach, § 5 i § 43"
-  },
-  {
-    "id": "X10",
-    "title": "A-7 kontra STOP",
-    "kind": "order",
-    "intro": "Droga z pierwszeństwem łączy wloty od góry i z lewej. Obaj kierowcy nadjeżdżają drogami podporządkowanymi. B z prawej ma STOP i już wykonał wymagane zatrzymanie. A ma A-7. Droga z pierwszeństwem jest wolna, oba auta jadą prosto. Kto przejedzie pierwszy?",
-    "cars": [
-      [
-        "A",
-        "S",
-        "straight"
-      ],
-      [
-        "B",
-        "E",
-        "straight"
-      ]
-    ],
-    "signs": [
-      [
-        "S",
-        "A-7"
-      ],
-      [
-        "E",
-        "B-20"
-      ]
-    ],
-    "priority": [
-      "N",
-      "W"
-    ],
-    "answer": [
-      "B",
-      "A"
-    ],
-    "explanation": "STOP dodatkowo wymaga zatrzymania, ale nie obniża pierwszeństwa w stosunku do innego wlotu podporządkowanego oznaczonego A-7. Oba auta ustąpiły drodze głównej; A ustępuje B z prawej.",
-    "source": "Znaki i sygnały drogowe, § 5 i 21; PoRD art. 25",
-    "sourceUrl": "https://eli.gov.pl/eli/DU/2019/2310/ogl"
-  },
-  {
-    "id": "X11",
-    "title": "Łamane pierwszeństwo",
-    "kind": "order",
-    "intro": "Droga z pierwszeństwem przebiega od dołu w lewo (gruba linia w schemacie). A nadjeżdża od dołu, ze znakiem D-1, i jedzie prosto. B nadjeżdża z prawej, ze znakiem A-7, też jedzie prosto. Tory pojazdów się przecinają.",
-    "cars": [
-      [
-        "A",
-        "S",
-        "straight"
-      ],
-      [
-        "B",
-        "E",
-        "straight"
-      ]
-    ],
-    "signs": [
-      [
-        "S",
-        "D-1"
-      ],
-      [
-        "E",
-        "A-7"
-      ]
-    ],
-    "priority": [
-      "S",
-      "W"
-    ],
-    "answer": [
-      "A",
-      "B"
-    ],
-    "explanation": "A nadjeżdża drogą z pierwszeństwem, nawet jeśli opuszcza ją jadąc prosto. B z drogi podporządkowanej musi ustąpić.",
-    "source": "Znaki i sygnały drogowe, § 5 i 43; PoRD art. 25",
-    "sourceUrl": "https://eli.gov.pl/eli/DU/2019/2310/ogl"
-  },
-  {
-    "id": "X12",
-    "title": "Rondo z A-7",
-    "kind": "first",
-    "layout": "roundabout",
-    "intro": "Jednopasowe rondo bez tramwajów i sygnalizacji. A wjeżdża od dołu i ma C-12 razem z A-7. B już jedzie po rondzie z lewej strony A. Tory obu pojazdów przecinają się przy wlocie. Kto ma pierwszeństwo?",
-    "cars": [
-      [
-        "A",
-        "S",
-        "enter"
-      ],
-      [
-        "B",
-        "R",
-        "circulate"
-      ]
-    ],
-    "roundYield": true,
-    "answer": [
-      "B"
-    ],
-    "explanation": "C-12 razem z A-7 oznacza pierwszeństwo pojazdów znajdujących się na skrzyżowaniu przed wjeżdżającymi. A ustępuje B.",
-    "source": "Znaki i sygnały drogowe, § 36 ust. 2",
-    "sourceUrl": "https://eli.gov.pl/eli/DU/2019/2310/ogl"
-  },
-  {
-    "id": "X13",
-    "title": "Rondo bez A-7",
-    "kind": "first",
-    "layout": "roundabout",
-    "intro": "Jednopasowe rondo bez tramwajów i sygnalizacji. Wlot A ma tylko C-12; nie ma żadnych znaków ustalających pierwszeństwo. A nadjeżdża z prawej strony B, który już jedzie po rondzie, i tory ich jazdy się przecinają. Kto ma pierwszeństwo?",
-    "cars": [
-      [
-        "A",
-        "S",
-        "enter"
-      ],
-      [
-        "B",
-        "R",
-        "circulate"
-      ]
-    ],
-    "roundYield": false,
-    "answer": [
-      "A"
-    ],
-    "explanation": "Sam C-12 wskazuje ruch okrężny, ale nie zmienia pierwszeństwa. Na skrzyżowaniu bez znaków pierwszeństwa B ustępuje A, który nadjeżdża z jego prawej strony.",
-    "source": "Znaki i sygnały drogowe, § 36; PoRD art. 25",
-    "sourceUrl": "https://eli.gov.pl/eli/DU/2019/2310/ogl"
-  }
-];
-const sceneById=Object.fromEntries(SCENES.map(x=>[x.id,x]));
+const SCENE_IDS=Object.freeze(Array.from({length:13},(_,i)=>"X"+String(i+1).padStart(2,"0")));
+let SCENES=[],sceneById=Object.create(null),sceneLoadStatus="idle",sceneLoadEpoch=0;
+function clearPremiumScenes(){SCENES=[];sceneById=Object.create(null);sceneSession=null;sceneLoadStatus="idle";sceneLoadEpoch++}
+function validateScenePack(raw){
+ if(typeof raw!=="string"||raw.length>100000)throw Error("Nieprawidłowy pakiet skrzyżowań");
+ const pack=JSON.parse(raw);if(pack?.version!==1||!Array.isArray(pack.scenes)||pack.scenes.length!==SCENE_IDS.length)throw Error("Nieprawidłowa wersja pakietu");
+ const seen=new Set(),side=["N","S","E","W"],text=(v,max)=>typeof v==="string"&&v.trim()&&v.length<=max;
+ const result=pack.scenes.map(x=>{
+  if(!x||!SCENE_IDS.includes(x.id)||seen.has(x.id)||!["order","first"].includes(x.kind)||!text(x.title,120)||!text(x.intro,2000)||!text(x.explanation,2200)||!text(x.source,200)||!Array.isArray(x.cars)||x.cars.length<2||x.cars.length>3||!Array.isArray(x.answer))throw Error("Nieprawidłowy scenariusz");
+  seen.add(x.id);const round=x.layout==="roundabout",ids=new Set(),newCars=x.cars.map(v=>{
+   if(!Array.isArray(v)||v.length<3||v.length>4||!["A","B","C"].includes(v[0])||ids.has(v[0])||!(round?((v[1]==="S"&&v[2]==="enter")||(v[1]==="R"&&v[2]==="circulate")):(side.includes(v[1])&&["straight","left","right"].includes(v[2])))||(v.length===4&&v[3]!=="tram"))throw Error("Nieprawidłowy pojazd");ids.add(v[0]);return [...v];});
+  if(x.answer.length!==(x.kind==="first"?1:ids.size)||new Set(x.answer).size!==x.answer.length||!x.answer.every(id=>ids.has(id)))throw Error("Nieprawidłowa odpowiedź");
+  const out={id:x.id,title:x.title,kind:x.kind,intro:x.intro,cars:newCars,answer:[...x.answer],explanation:x.explanation,source:x.source};
+  if(round){out.layout="roundabout";out.roundYield=x.roundYield===true}
+  for(const [key,allowed] of [["signs",["A-7","B-20","D-1"]],["lights",["red","green"]]])if(x[key]!==undefined){if(!Array.isArray(x[key])||x[key].length>4||x[key].some(v=>!Array.isArray(v)||v.length!==2||!side.includes(v[0])||!allowed.includes(v[1])))throw Error("Nieprawidłowy znak lub sygnał");out[key]=x[key].map(v=>[...v]);}
+  if(x.priority!==undefined){if(!Array.isArray(x.priority)||x.priority.length!==2||new Set(x.priority).size!==2||!x.priority.every(v=>side.includes(v)))throw Error("Nieprawidłowy przebieg drogi");out.priority=[...x.priority]}
+  if(x.rails===true)out.rails=true;if(x.stop==="E")out.stop="E";return out;
+ });return result.sort((a,b)=>a.id.localeCompare(b.id));
+}
+function setPremiumScenes(payload){const pack=validateScenePack(payload);SCENES=pack;sceneById=Object.fromEntries(pack.map(x=>[x.id,x]));sceneLoadStatus="ready";}
+async function loadPremiumScenes(){
+ const a=account;if(!premiumHasAccess()||!a||sceneLoadStatus==="loading"||sceneLoadStatus==="ready")return;
+ const epoch=++sceneLoadEpoch;sceneLoadStatus="loading";if(active==="premium")render();
+ try{const payload=await cloudClient.readPremiumScenes(a.uid);if(!accountCurrent(a)||epoch!==sceneLoadEpoch||!premiumHasAccess())return;if(payload===null){sceneLoadStatus="missing";return}setPremiumScenes(payload)}
+ catch(e){if(accountCurrent(a)&&epoch===sceneLoadEpoch){sceneLoadStatus="error";if(e?.code==="permission-denied"){a.premiumUntil=0;refreshTrial(a)}}}
+ finally{if(accountCurrent(a)&&epoch===sceneLoadEpoch&&active==="premium")render()}
+}
 const premiumDefaults=()=>({goal:10,targetDate:"",plan:null,scenes:{}});
 let premiumTab="plan",sceneSession=null;
 function validCalendarDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const [y,m,d]=s.split("-").map(Number),date=new Date(y,m-1,d);return dayKey(date)===s}
@@ -6359,7 +5979,7 @@ function sanitizePremium(raw){
   const done=[...new Set(plan.done.filter(id=>ids.includes(id)))];
   if(ids.length===Math.max(p.goal,done.length))p.plan={date:plan.date,ids,done};
  }
- if(raw.scenes&&typeof raw.scenes==="object")for(const id of Object.keys(sceneById)){
+ if(raw.scenes&&typeof raw.scenes==="object")for(const id of SCENE_IDS){
   const r=raw.scenes[id];if(!r||typeof r!=="object")continue;let attempts=int(r.attempts),correct=int(r.correct,attempts);if(attempts)p.scenes[id]={attempts,correct,lastCorrect:r.lastCorrect===true};
  }
  return p;
@@ -6398,6 +6018,7 @@ function savePlanSettings(goal,target){
 }
 function daysToTarget(date){if(!validCalendarDate(date))return null;const t=Date.parse(date+"T00:00:00Z"),now=Date.parse(dayKey()+"T00:00:00Z");return Math.round((t-now)/86400000)}
 function startPlanLearning(){
+ if(!premiumHasAccess()){openPremium("plan");return}
  const plan=ensurePlan(),ids=plan.ids.filter(id=>!plan.done.includes(id));if(!ids.length){openPremium("plan");return}
  learnSession={mode:"premium-plan",title:"Twój plan na dziś",ids,index:0,answer:null,corr:0,done:false};active="learn";render();window.scrollTo({top:0,behavior:"instant"});
 }
@@ -6405,9 +6026,11 @@ function openPremium(tab){
  if(!["plan","scenes","analytics"].includes(tab))return;
  if(active==="exam"&&state.exam)toast("Egzamin trwa dalej — czas nie jest zatrzymywany.");
  learnSession=null;flash=null;resultId=null;active="premium";premiumTab=tab;sceneSession=null;render();window.scrollTo({top:0,behavior:"instant"});
+ if(account&&!premiumHasAccess()&&!account.trialBusy)refreshTrial();
+ if(tab==="scenes"&&premiumHasAccess())loadPremiumScenes();
 }
-function premiumEntry(){return '<section class="premium-banner card"><div class="column"><div class="row"><span class="pill">PREMIUM · DEMO</span></div><h2>Trenuj z planem i sprawdź skrzyżowania</h2><p>Indywidualne powtórki, sytuacje drogowe i analiza Twoich wyników.</p></div>'+btn("Otwórz Premium","premium-open:plan","primary","target")+'</section>'}
-function premiumHeader(){return btn("Wróć do Startu","premium-back","ghost","back")+'<div class="heading"><div><h1>JazdaPRO Premium</h1><p>Wersja demonstracyjna funkcji · bez aktywacji i płatności.</p></div><span class="pill warn">DEMO</span></div><div class="premium-nav" aria-label="Moduły Premium">'+[["plan","Plan nauki","calendar"],["scenes","Skrzyżowania","road"],["analytics","Analiza","chart"]].map(([id,label,ic])=>btn(label,"premium-open:"+id,premiumTab===id?"outline active":"outline",ic,'aria-pressed="'+(premiumTab===id)+'"')).join("")+'</div>'}
+function premiumEntry(){const on=premiumHasAccess(),used=account?.trial?.status==="inactive";return '<section class="premium-banner card"><div class="column"><div class="row"><span class="pill">'+(on?"PREMIUM AKTYWNE":used?"FREE":"7 DNI GRATIS")+'</span></div><h2>Twój plan, skrzyżowania i analiza</h2><p>'+(on?"Wykorzystaj swój dostęp Premium.":used?"Okres próbny zakończony. Możesz nadal korzystać z darmowej nauki.":"Dodatkowe narzędzia nauki, bez karty i automatycznych opłat.")+'</p></div>'+btn(on?"Otwórz Premium":"Poznaj Premium","premium-open:plan","primary","target")+'</section>'}
+function premiumHeader(){return btn("Wróć do Startu","premium-back","ghost","back")+'<div class="heading"><div><h1>JazdaPRO Premium</h1><p>Dostęp próbny · potwierdzony przez serwer.</p></div><span class="pill good">AKTYWNE</span></div><div class="premium-nav" aria-label="Moduły Premium">'+[["plan","Plan nauki","calendar"],["scenes","Skrzyżowania","road"],["analytics","Analiza","chart"]].map(([id,label,ic])=>btn(label,"premium-open:"+id,premiumTab===id?"outline active":"outline",ic,'aria-pressed="'+(premiumTab===id)+'"')).join("")+'</div>'}
 function planView(){
  const p=state.premium,plan=ensurePlan(),analysis=categoryAnalysis(),done=plan.done.length,total=plan.ids.length,weak=analysis[0],hasAnswers=analysis.some(a=>a.attempts),days=daysToTarget(p.targetDate),unmastered=Q.length-metrics().mastered;
  let suggestion=days===null?"Dodaj termin egzaminu, aby zobaczyć orientacyjne tempo nauki.":days<0?"Termin już minął. Wybierz nową datę, jeżeli planujesz kolejną próbę.":days===0?"Dziś jest dzień egzaminu. Powtórz błędy i zarezerwuj czas na odpoczynek.":"Do egzaminu: "+days+" dni. Orientacyjnie "+Math.ceil(unmastered/Math.max(days,1))+" nieopanowanych pytań dziennie (bez dodatkowych powtórek).";
@@ -6454,12 +6077,12 @@ function sceneGraphic(s){
  return '<svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(s.cars.map(sceneVehicleLabel).join("; "))+'"><defs>'+defs+'</defs><rect width="360" height="280" rx="10" fill="#bfd6be"/><path d="M136 0H224V280H136ZM0 96H360V184H0Z" fill="#536575"/><path d="M180 0V96m0 88v96M0 140H136m88 0h136" stroke="#f4e9cf" stroke-width="2" stroke-dasharray="10 8"/>'+rails+stop+vehicles+signs+lights+priorityInset(s)+'</svg>';
 }
 function sceneStats(){const records=Object.values(state.premium.scenes);return {attempts:records.reduce((n,r)=>n+r.attempts,0),correct:records.reduce((n,r)=>n+r.correct,0),mastered:records.filter(r=>r.lastCorrect).length}}
-function beginScene(id){if(!Object.hasOwn(sceneById,id))return;sceneSession={id,selected:[],checked:false,ok:false};render();window.scrollTo({top:0,behavior:"instant"})}
-function selectSceneVehicle(id){const session=sceneSession;if(!session||session.checked)return;const s=sceneById[session.id];if(!s.cars.some(v=>v[0]===id))return;
+function beginScene(id){if(!premiumHasAccess()||!Object.hasOwn(sceneById,id))return;sceneSession={id,selected:[],checked:false,ok:false};render();window.scrollTo({top:0,behavior:"instant"})}
+function selectSceneVehicle(id){if(!premiumHasAccess())return;const session=sceneSession;if(!session||session.checked)return;const s=sceneById[session.id];if(!s.cars.some(v=>v[0]===id))return;
  if(s.kind==="first"){session.selected=session.selected[0]===id?[]:[id]}else if(session.selected.includes(id)){session.selected=session.selected.filter(v=>v!==id)}else if(session.selected.length<s.answer.length)session.selected.push(id);
  render();
 }
-function checkScene(){const session=sceneSession;if(!session||session.checked)return false;const s=sceneById[session.id];if(session.selected.length!==s.answer.length)return false;
+function checkScene(){if(!premiumHasAccess())return false;const session=sceneSession;if(!session||session.checked)return false;const s=sceneById[session.id];if(session.selected.length!==s.answer.length)return false;
  session.ok=s.answer.every((id,i)=>session.selected[i]===id);session.checked=true;const r=state.premium.scenes[s.id]||{attempts:0,correct:0,lastCorrect:false};r.attempts++;if(session.ok)r.correct++;r.lastCorrect=session.ok;state.premium.scenes[s.id]=r;save();render();return true;
 }
 function recommendedScene(){return [...SCENES].sort((a,b)=>{const aR=state.premium.scenes[a.id],bR=state.premium.scenes[b.id];return Number(!!aR?.lastCorrect)-Number(!!bR?.lastCorrect)||((aR?.attempts||0)-(bR?.attempts||0))||a.id.localeCompare(b.id)})[0].id}
@@ -6467,6 +6090,7 @@ function sceneList(){
  const st=sceneStats();return '<section class="card column"><div class="row spread"><div><h2>Trenażer skrzyżowań</h2><p class="small">Interaktywne schematy oraz wyjaśnienia</p></div><span class="pill accent">'+st.mastered+'/'+SCENES.length+' poprawnie</span></div>'+progress(percent(st.mastered,SCENES.length))+'<p class="small">Wybierz pojazdy w prawidłowej kolejności. W zadaniach z jedną odpowiedzią wskaż pojazd mający pierwszeństwo lub zgodę na wjazd.</p>'+btn("Ćwicz zalecane skrzyżowanie","premium-scene:"+recommendedScene(),"primary","arrow")+'</section><div class="scene-list">'+SCENES.map((s,i)=>{const r=state.premium.scenes[s.id];return '<button class="action-card card" data-action="premium-scene:'+s.id+'"><span class="tile-icon">'+icon("road")+'</span><span class="tile-info"><h3>'+esc(s.title)+'</h3><span class="premium-scene-status">'+(r?r.attempts+" prób · "+(r.lastCorrect?"ostatnio poprawnie":"do poprawy"):"Jeszcze nie ćwiczono")+'</span></span>'+icon(r?.lastCorrect?"check":"chevron",18)+'</button>'}).join("")+'</div><p class="premium-disclaimer">Schematy edukacyjne, nie sytuacje z oficjalnej bazy WORD. Przed produkcją wymagają kontroli instruktora.</p>';
 }
 function sceneView(){
+ if(!SCENES.length)return '<section class="card column"><h2>Trenażer skrzyżowań</h2><p role="status">'+(sceneLoadStatus==="loading"?"Pobieranie chronionych ćwiczeń…":sceneLoadStatus==="missing"?"Pakiet skrzyżowań nie został jeszcze udostępniony przez organizatora pilotażu.":"Nie udało się potwierdzić pakietu. Sprawdź połączenie.")+'</p>'+btn("Spróbuj ponownie","premium-scenes-retry","outline","repeat",sceneLoadStatus==="loading"?"disabled":"")+'</section>';
  if(!sceneSession)return sceneList();const session=sceneSession,s=sceneById[session.id],complete=session.selected.length===s.answer.length;
  const slots=Array.from({length:s.answer.length},(_,i)=>'<span class="scene-slot '+(session.selected[i]?"filled":"")+'">'+esc(session.selected[i]||"–")+'</span>').join('<span aria-hidden="true">→</span>');
  return btn("Wszystkie skrzyżowania","premium-scenes-list","ghost","back")+'<section class="card quiz-card"><div class="row spread"><h2>'+esc(s.title)+'</h2><span class="pill accent">'+(s.kind==="order"?"Ustal kolejność":"Jedna odpowiedź")+'</span></div><p>'+esc(s.intro)+'</p><div class="scene-map">'+sceneGraphic(s)+'</div>'+(s.priority?'<p class="small">W prawym górnym rogu: gruba linia oznacza przebieg drogi z pierwszeństwem (schemat poglądowy).</p>':"")+'<div class="scene-sequence" aria-label="Wybrana kolejność">'+slots+'</div><div class="scene-choice-grid">'+s.cars.map(v=>{const id=v[0],pos=session.selected.indexOf(id);return '<button class="scene-choice scene-'+id.toLowerCase()+'" data-action="premium-pick:'+id+'" aria-pressed="'+(pos>=0)+'" '+(session.checked?"disabled":"")+'><span class="scene-key">'+id+'</span><span class="scene-text">'+esc(sceneVehicleLabel(v))+'</span>'+(pos>=0?'<span class="scene-order">'+(pos+1)+'.</span>':"")+'</button>'}).join("")+'</div>'+
@@ -6475,12 +6099,17 @@ function sceneView(){
 function analyticsView(){
  const a=categoryAnalysis(),m=metrics(),hist=state.history,recent=hist.slice(0,5),mean=recent.length?Math.round(recent.reduce((n,h)=>n+h.score,0)/recent.length*10)/10:null,passes=recent.filter(h=>h.score>=68).length,st=sceneStats(),activity=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {label:d.toLocaleDateString("pl-PL",{weekday:"short"}).replace(".",""),date:dayKey(d),count:state.days[dayKey(d)]||0}}),max=Math.max(1,...activity.map(d=>d.count));
  const weak=a.filter(c=>c.attempts>0).sort((x,y)=>y.risk-x.risk)[0];
- return '<div class="stats-strip">'+metricCard("book",m.seen+"/"+Q.length,"Pokrycie bazy")+metricCard("target",m.attempts?m.accuracy+"%":"—","Skuteczność odpowiedzi")+metricCard("trophy",mean===null?"—":mean+"/74","Średnia ostatnich 5 egzaminów")+metricCard("road",st.mastered+"/"+SCENES.length,"Skrzyżowania poprawnie")+'</div>'+
+ return '<div class="stats-strip">'+metricCard("book",m.seen+"/"+Q.length,"Pokrycie bazy")+metricCard("target",m.attempts?m.accuracy+"%":"—","Skuteczność odpowiedzi")+metricCard("trophy",mean===null?"—":mean+"/74","Średnia ostatnich 5 egzaminów")+metricCard("road",st.mastered+"/"+SCENE_IDS.length,"Skrzyżowania poprawnie")+'</div>'+
  '<section class="card column"><h2>Co teraz ćwiczyć?</h2><p>'+(weak?"Najwyższy priorytet wśród ćwiczonych działów: "+esc(weak.category)+". "+weak.errors+" pytań do powtórki.":"Zacznij odpowiadać na pytania, aby analiza pokazała obszary do wzmocnienia.")+'</p>'+btn("Otwórz mój plan","premium-open:plan","primary","arrow")+'<span class="small">Priorytet uwzględnia błędy, opanowanie i liczbę odpowiedzi; nie jest prognozą wyniku WORD.</span></section>'+
  '<section class="card column"><h2>Szczegółowe wyniki działów</h2>'+a.map(c=>'<div class="premium-stat"><div class="row spread"><strong>'+esc(c.category)+'</strong><span class="pill '+(c.errors?"warn":"")+'">'+c.errors+' do powtórki</span></div><div class="row spread stats-label"><span>Opanowane</span><strong>'+c.mastered+'/'+c.total+'</strong></div>'+progress(percent(c.mastered,c.total))+'<div class="row spread stats-label"><span>Poprawne odpowiedzi / wszystkie próby</span><strong>'+(c.accuracy===null?"—":c.correct+"/"+c.attempts+" · "+c.accuracy+"%")+'</strong></div>'+progress(c.accuracy??0)+'<span class="small">Przerobione: '+c.seen+'/'+c.total+'</span></div>').join("")+'</section>'+
  '<div class="premium-panel two"><section class="card column"><h2>Aktywność z 7 dni</h2><p class="small">Liczba udzielonych odpowiedzi (nauka i egzamin)</p><div class="premium-activity">'+activity.map(d=>'<div class="premium-day" aria-label="'+esc(d.date)+': '+d.count+' odpowiedzi"><strong>'+d.count+'</strong><div class="premium-day-track"><div class="premium-day-fill" style="height:'+percent(d.count,max)+'%"></div></div><small>'+esc(d.label)+'</small></div>').join("")+'</div><div class="row spread"><span>Łącznie</span><strong>'+activity.reduce((sum,d)=>sum+d.count,0)+'</strong></div></section><section class="card column"><h2>Trend egzaminów</h2><p class="small">Ostatnie maksymalnie 10 prób · zaliczenie od 68/74</p>'+(hist.length?hist.slice(0,10).reverse().map(h=>'<div class="premium-exam-row"><div class="row spread"><span>'+niceDate(h.finished)+'</span><strong>'+h.score+'/74</strong></div><div class="progress-track"><div class="progress-fill '+(h.score>=68?"pass":"fail")+'" style="width:'+percent(h.score,74)+'%"></div></div></div>').join("")+'<span class="small">Zdane w ostatnich '+recent.length+' próbach: '+passes+'/'+recent.length+'</span>':'<p class="muted">Brak zakończonych egzaminów.</p>'+btn("Rozpocznij egzamin","open-exam","outline","arrow"))+'</section></div><section class="card column"><h2>Skuteczność skrzyżowań</h2><p>'+(st.attempts?st.correct+"/"+st.attempts+" poprawnych prób ("+percent(st.correct,st.attempts)+"%).":"Brak prób. Zacznij ćwiczyć sytuacje drogowe.")+'</p>'+btn("Trenuj skrzyżowania","premium-open:scenes","outline","road")+'</section>';
 }
-function premiumView(){return '<div class="page">'+premiumHeader()+(premiumTab==="plan"?planView():premiumTab==="scenes"?sceneView():analyticsView())+'<p class="premium-disclaimer">Plan, wyniki i ustawienia zapisują się na tym urządzeniu. Prawdziwy dostęp Premium i 7 dni gratis zostaną uruchomione dopiero po integracji kont i serwera.</p></div>'}
+function premiumLockedView(){
+ const a=account, t=a?.trial?.status, online=navigator.onLine!==false;
+ const cta=!online?"Połącz się z internetem, aby sprawdzić dostęp.":!a?"Zaloguj się do swojego konta, by rozpocząć 7 dni gratis.":t==="available"?"Okres próbny zaczyna się dopiero po Twojej zgodzie.":t==="inactive"?"Twój okres próbny się zakończył. Nadal korzystasz z funkcji Free i zachowujesz wszystkie wyniki.":"Sprawdzamy uprawnienia. Jeśli trwa to dłużej, odśwież dostęp.";
+ return '<div class="page">'+btn("Wróć do Startu","premium-back","ghost","back")+'<section class="premium-banner card"><div class="column"><span class="pill">PREMIUM</span><h1>Ucz się według własnego planu</h1><p>Wypróbuj przez 7 dni. Nie potrzebujesz karty; nie uruchamiamy opłat.</p></div></section><section class="card column"><h2>Co zyskujesz?</h2>'+[['calendar','Indywidualny plan','10–30 pytań dziennie z priorytetem błędów.'],['road','Interaktywne skrzyżowania','13 ćwiczeń z wyborem kolejności przejazdu.'],['chart','Szczegółowa analiza','Wyniki działów i priorytety powtórek.']].map(([ic,title,desc])=>'<div class="row"><span class="tile-icon">'+icon(ic)+'</span><div><h3>'+esc(title)+'</h3><p class="small">'+esc(desc)+'</p></div></div>').join("")+'</section><section class="card column" id="premiumAccess"><h2>Twój dostęp</h2><p>'+esc(cta)+'</p>'+(!online?'':!a?btn("Zaloguj przez Google","account-login","primary","",authBusy||cloudPhase==="connecting"?"disabled":""):t==="available"?btn("Aktywuj 7 dni gratis","account-trial","primary","",a.trialBusy||!a.user.emailVerified?"disabled":""):t==="inactive"?btn("Wróć do darmowej nauki","open-learn","primary"):btn("Sprawdź dostęp","account-trial-check","outline","repeat",a.trialBusy?"disabled":""))+'<p class="small">To bezpłatny pilotaż. Zakupy i subskrypcje nie są jeszcze dostępne.</p></section></div>';
+}
+function premiumView(){if(!premiumHasAccess())return premiumLockedView();return '<div class="page">'+premiumHeader()+(premiumTab==="plan"?planView():premiumTab==="scenes"?sceneView():analyticsView())+'<p class="premium-disclaimer">Dodatkowe ćwiczenia są dostępne online przez czas aktywnego okresu próbnego. Postępy pozostają po jego zakończeniu.</p></div>'}
 
 const defaults=()=>({version:1,theme:"auto",records:{},days:{},history:[],exam:null,lastCategory:"all",premium:premiumDefaults()});
 let state=defaults(), storageError=false, toastTimer, active="start", learnSession=null, resultId=null, signFilter="all", signQuery="", flash=null, returnFocus=null, tickHandle=null;
@@ -6506,7 +6135,11 @@ function sanitize(raw){
 // Firebase: gość i każdy UID mają niezależne lokalne zapisy. Aktywacja po konfiguracji projektu.
 const firebaseConfig=window.JAZDAPRO_FIREBASE_CONFIG||null;
 const cloudConfigured=!!(firebaseConfig?.apiKey&&firebaseConfig?.projectId&&firebaseConfig?.authDomain&&firebaseConfig?.appId);
-const CLOUD_MAX=200000, TRIAL_MS=7*24*60*60*1000;
+const CLOUD_MAX=200000, TRIAL_MS=7*24*60*60*1000, PREMIUM_LEASE_MS=60000;
+const leaseNow=()=>typeof performance!=="undefined"?performance.now():Date.now();
+function premiumHasAccess(){return !!(account&&account.trial?.status==="active"&&navigator.onLine!==false&&account.premiumUntil>leaseNow()&&Date.now()<account.trial.expires)}
+function revokePremium(){if(account)account.premiumUntil=0;clearPremiumScenes();if(learnSession?.mode==="premium-plan"){learnSession=null;active="premium";premiumTab="plan";}if(active==="premium"||active==="start")render()}
+function refreshPremiumUI(previous){const current=premiumHasAccess();if(!current){if(previous||SCENES.length||learnSession?.mode==="premium-plan")revokePremium();else if(active==="premium"||active==="start")render()}else{if(!previous&&(active==="premium"||active==="start"))render();if(active==="premium"&&premiumTab==="scenes"&&sceneLoadStatus==="idle")loadPremiumScenes()}}
 let cloudClient=null,cloudPhase=cloudConfigured?"connecting":"disabled",cloudMessage="",account=null,accountEpoch=0,cloudTimer=null,trialTimer=null,cloudStarting=false,authBusy=false;
 function localAccountKey(uid){return K+"-account-"+encodeURIComponent(firebaseConfig?.projectId||"test")+"-"+encodeURIComponent(uid)}
 function guestProgress(){try{const raw=localStorage.getItem(K);return raw?sanitize(JSON.parse(raw)):defaults()}catch(_){return defaults()}}
@@ -6541,7 +6174,7 @@ async function cloudInit(){
 function cloudOnAuth(user){
  if(!user?.uid&&!account){authBusy=false;refreshAccountCard();return}
  if(user?.uid&&account?.uid===user.uid){account.user=user;refreshAccountCard();return}
- clearTimeout(cloudTimer);clearTimeout(trialTimer);accountEpoch++;account=null;authBusy=false;
+ clearTimeout(cloudTimer);clearTimeout(trialTimer);clearPremiumScenes();accountEpoch++;account=null;authBusy=false;
  if(!user?.uid){storageError=false;state=guestProgress();clearAccountView();refreshAccountCard();return}
  const local=readLocalAccount(user.uid);
  storageError=false;state=local?.state||defaults();
@@ -6618,13 +6251,14 @@ async function logoutCloud(){
 }
 async function refreshTrial(a=account){
  if(!a||!accountCurrent(a)||!cloudClient||a.trialBusy)return;
- clearTimeout(trialTimer);a.trialBusy=true;refreshAccountCard();
+ clearTimeout(trialTimer);const previously=premiumHasAccess();a.trialBusy=true;refreshAccountCard();if(active==="premium"&&!previously)render();
  try{
   const trial=await cloudClient.readTrial(a.uid);
   if(!accountCurrent(a))return;
   a.trial=trial?{status:trial.active?"active":"inactive",started:trial.startedAt,expires:trial.startedAt+TRIAL_MS}:{status:"available"};
- }catch(err){if(accountCurrent(a))a.trial={status:"unknown"}}
- finally{if(accountCurrent(a)){a.trialBusy=false;refreshAccountCard();trialTimer=setTimeout(()=>{if(accountCurrent(a)&&!document.hidden)refreshTrial(a)},300000)}}
+  a.premiumUntil=trial?.active?leaseNow()+Math.min(PREMIUM_LEASE_MS,Math.max(0,trial.startedAt+TRIAL_MS-Date.now())):0;
+ }catch(err){if(accountCurrent(a)){a.trial={status:"unknown"};a.premiumUntil=0}}
+ finally{if(accountCurrent(a)){a.trialBusy=false;refreshAccountCard();refreshPremiumUI(previously);trialTimer=setTimeout(()=>{if(accountCurrent(a)&&!document.hidden)refreshTrial(a)},active==="premium"||learnSession?.mode==="premium-plan"?30000:60000)}}
 }
 async function activateTrial(){
  const a=account;if(!a||a.trialBusy||a.trial.status!=="available"||!a.user.emailVerified)return;
@@ -6634,15 +6268,15 @@ async function activateTrial(){
  finally{if(accountCurrent(a)){a.trialBusy=false;await refreshTrial(a)}}
 }
 function accountBody(){
- if(!cloudConfigured&&!cloudClient)return '<div class="row spread"><div><h3>Konto i synchronizacja</h3><p class="small">Tryb lokalny · Firebase oczekuje na konfigurację projektu.</p></div><span class="pill">OFFLINE</span></div>';
+ if(!cloudConfigured&&!cloudClient)return '<div class="row spread"><div><h3>Konto i synchronizacja</h3><p class="small">Konto jest chwilowo niedostępne. Nadal możesz uczyć się lokalnie.</p></div><span class="pill">OFFLINE</span></div>';
  if(!account){
   const disabled=authBusy||cloudPhase==="connecting";
-  return '<div class="row spread"><div><h3>Konto JazdaPRO</h3><p class="small">Zaloguj się Google, aby synchronizować postępy. Tryb gościa nadal działa offline.</p></div><span class="pill">GOŚĆ</span></div>'+btn(cloudPhase==="connecting"?"Łączenie…":cloudClient?"Zaloguj przez Google":"Połącz z Firebase","account-login","outline","",disabled?"disabled":"")+(cloudMessage?'<p class="small" role="status">'+esc(cloudMessage)+'</p>':"");
+  return '<div class="row spread"><div><h3>Konto JazdaPRO</h3><p class="small">Konto jest opcjonalne. Zaloguj się, aby zapisywać postępy w chmurze i wypróbować Premium.</p></div><span class="pill">GOŚĆ</span></div>'+btn(cloudPhase==="connecting"?"Łączenie…":cloudClient?"Zaloguj przez Google":"Połącz z Firebase","account-login","outline","",disabled?"disabled":"")+'<p class="small">Po zalogowaniu Firebase przechowuje identyfikator konta, postępy i datę rozpoczęcia okresu próbnego. Możesz korzystać bez konta.</p>'+(cloudMessage?'<p class="small" role="status">'+esc(cloudMessage)+'</p>':"");
  }
- const a=account,t=a.trial,locked=a.busy||authBusy,trialText=t.status==="active"?"Okres próbny aktywny (potwierdzony przez serwer). Koniec: "+new Date(t.expires).toLocaleString("pl-PL",{timeZone:"Europe/Warsaw"}):t.status==="inactive"?"Okres próbny nieaktywny. Funkcje Free pozostają dostępne.":t.status==="available"?"7 dni gratis, bez karty i automatycznych opłat.":t.status==="checking"?"Sprawdzanie okresu próbnego…":"Nie można potwierdzić dostępu. Połącz się z internetem i sprawdź ponownie.";
+ const a=account,t=a.trial,locked=a.busy||authBusy,trialText=t.status==="active"?(premiumHasAccess()?"Okres próbny aktywny (potwierdzony przez serwer). Koniec: ":"Ostatni potwierdzony okres próbny; sprawdź dostęp online. Koniec: ")+new Date(t.expires).toLocaleString("pl-PL",{timeZone:"Europe/Warsaw"}):t.status==="inactive"?"Okres próbny nieaktywny. Funkcje Free pozostają dostępne.":t.status==="available"?"7 dni gratis, bez karty i automatycznych opłat.":t.status==="checking"?"Sprawdzanie okresu próbnego…":"Nie można potwierdzić dostępu. Połącz się z internetem i sprawdź ponownie.";
  return '<div class="row spread"><div><h3>'+esc(a.user.displayName||"Konto Google")+'</h3><p class="small">'+esc(a.user.email||"")+'</p></div><span class="pill accent">KONTO</span></div><p class="small" role="status">'+esc(a.status)+(a.dirty?" · oczekuje zapis lokalny":"")+'</p><div class="account-actions">'+btn("Synchronizuj","account-sync","outline","repeat",locked||a.conflict?"disabled":"")+btn("Wyloguj","account-logout","ghost","",authBusy?"disabled":"")+'</div>'+
  (a.conflict?'<div class="notice"><strong>Różne zapisy na urządzeniach</strong><p>Nie łączymy automatycznie, żeby uniknąć utraty danych i podwójnego naliczenia wyników. Najpierw zapisz kopię lokalną (JSON).</p><div class="account-actions">'+btn("Eksportuj kopię","export","outline")+btn("Wczytaj chmurę","account-use-cloud","outline","",locked?"disabled":"")+btn("Zapisz lokalną wersję w chmurze","account-use-local","outline","",locked?"disabled":"")+'</div></div>':btn("Przenieś postępy gościa","account-guest","ghost","",locked||!a.remoteKnown?"disabled":""))+
- '<div class="notice"><strong>Premium · okres próbny (test)</strong><p>'+esc(trialText)+'</p><p class="small">Funkcje demonstracyjne Premium nadal są publiczne. Chroniona płatna baza nie jest jeszcze udostępniona.</p><div class="account-actions">'+(t.status==="available"?btn("Aktywuj 7 dni gratis","account-trial","primary","",a.trialBusy||!a.user.emailVerified?"disabled":""):"")+btn("Sprawdź dostęp","account-trial-check","outline","",a.trialBusy?"disabled":"")+'</div></div>';
+ '<div class="notice"><strong>Premium · okres próbny</strong><p>'+esc(trialText)+'</p><p class="small">Dostęp online. Bez automatycznych opłat; po zakończeniu okresu próbnego zachowasz wszystkie postępy.</p><div class="account-actions">'+(t.status==="available"?btn("Aktywuj 7 dni gratis","account-trial","primary","",a.trialBusy||!a.user.emailVerified?"disabled":""):"")+btn("Sprawdź dostęp","account-trial-check","outline","",a.trialBusy?"disabled":"")+'</div></div>';
 }
 function accountCard(){return '<section class="card column" id="accountCard">'+accountBody()+'</section>'}
 function refreshAccountCard(){const el=$("#accountCard");if(el)el.innerHTML=accountBody();const se=$("#settingsAccount");if(se)se.innerHTML=accountBody()}
@@ -6662,6 +6296,12 @@ function theme(){const dark=state.theme==="dark"||(state.theme==="auto"&&matchMe
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",theme);
 $("#themeBtn").onclick=()=>{state.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";save();theme()};
 $("#settingsBtn").innerHTML=icon("settings");
+async function shareApp(){
+ if(!location.href||location.protocol==="file:"){toast("Otwórz wersję online, aby ją udostępnić.");return}
+ const url=new URL("./",location.href).href;
+ try{if(navigator.share){await navigator.share({title:"JazdaPRO – bezpłatny pilotaż",text:"Trener prawa jazdy kat. B: nauka, egzamin, znaki i statystyki.",url});return}}catch(e){if(e?.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);toast("Skopiowano link do aplikacji.")}catch(_){openModal("Udostępnij aplikację",'<p>Skopiuj adres:</p><input class="premium-input" aria-label="Adres aplikacji" readonly value="'+esc(url)+'">')}
+}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3200)}
 const btn=(label,action,style="primary",ic="",extra="")=>'<button class="btn btn-'+style+'" data-action="'+action+'" '+extra+'>'+(ic?icon(ic):"")+esc(label)+'</button>';
 const progress=p=>'<div class="progress-track" role="progressbar" aria-valuenow="'+clamp(p,0,100)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Postęp"><div class="progress-fill" style="width:'+clamp(p,0,100)+'%"></div></div>';
@@ -6673,10 +6313,10 @@ function actionCard(title,desc,ic,act){return '<button class="card action-card" 
 function metricCard(ic,value,label){return '<article class="card metric"><span class="metric-icon">'+icon(ic)+'</span><strong>'+esc(value)+'</strong><span class="metric-label">'+esc(label)+'</span></article>'}
 function ring(p){const c=2*Math.PI*47;return '<div class="ring" aria-label="Gotowość '+p+' procent"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="47" fill="none" stroke="#ffffff22" stroke-width="9"/><circle cx="55" cy="55" r="47" fill="none" stroke="#69e8bb" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-p/100))+'"/></svg><div><strong>'+p+'%</strong><small>GOTOWOŚĆ</small></div></div>'}
 function dashboard(){const m=metrics(),goal=10,today=state.days[dayKey()]||0,last=state.history[0];return '<div class="page">'+
- '<section class="hero"><div><div class="kicker">Kategoria B</div><h1>Twoja droga do prawa jazdy</h1><p>Ćwicz przepisy, powtarzaj błędy i sprawdź się w realistycznym egzaminie.</p>'+btn("Kontynuuj naukę","continue","primary","arrow", 'aria-label="Kontynuuj naukę"')+'</div><div class="readiness">'+ring(m.ready)+'<div class="ring-copy"><h3>'+ (m.ready>=90?"Blisko celu!":m.ready>=50?"Jesteś na dobrej drodze":"Zacznij od podstaw")+'</h3><p>'+m.mastered+' z '+Q.length+' pytań opanowanych. Gotowość to udział pytań opanowanych w bazie, nie prognoza wyniku WORD.</p></div></div></section>'+
+ '<section class="hero"><div><div class="kicker">Prawo jazdy · kat. B</div><h1>Przygotuj się do egzaminu</h1><p>320 pytań treningowych, znaki i symulator. Ucz się we własnym tempie.</p>'+btn(m.seen?"Kontynuuj naukę":"Rozpocznij naukę","continue","primary","arrow")+'</div><div class="readiness">'+ring(m.ready)+'<div class="ring-copy"><h3>'+ (m.ready>=90?"Blisko celu!":m.ready>=50?"Jesteś na dobrej drodze":"Zacznij od podstaw")+'</h3><p>'+m.mastered+' z '+Q.length+' pytań opanowanych. Gotowość to udział pytań opanowanych w bazie, nie prognoza wyniku WORD.</p></div></div></section>'+
  '<div class="stats-strip">'+metricCard("book",m.seen+"/"+Q.length,"Przerobione pytania")+metricCard("flame",m.streak+(m.streak===1?" dzień":" dni"),"Seria nauki")+metricCard("target",m.accuracy+"%","Skuteczność")+metricCard("repeat",m.errors,"Do powtórki")+'</div>'+
- accountCard()+premiumEntry()+
- '<div class="dashboard-bottom"><section class="column"><div class="section-title"><h2>Wybierz tryb nauki</h2></div>'+actionCard("Nauka działami","Ćwicz w swoim tempie, z wyjaśnieniami","book","open-learn")+actionCard("Symulator egzaminu","32 pytania · 74 pkt · limit czasu","exam","open-exam")+actionCard("Znaki drogowe","Katalog i interaktywne fiszki","sign","open-signs")+actionCard("Moje błędy",m.errors?m.errors+" pyt. czeka na powtórkę":"Tutaj pojawią się pytania do powtórzenia","repeat","learn-errors")+'</section><section class="column"><h2>Dzienna aktywność</h2><div class="card column"><div class="row spread"><span class="tile-icon">'+icon("target")+'</span><span class="pill accent">Cel podstawowy</span></div><h3>'+today+' / '+goal+' odpowiedzi</h3>'+progress(percent(Math.min(today,goal),goal))+'<p class="small">'+(today>=goal?"Cel osiągnięty! Świetna robota.":'Jeszcze '+(goal-today)+' odpowiedzi do osiągnięcia celu.')+'</p>'+btn("Ucz się teraz","continue","outline","arrow")+'</div><div class="card column"><div class="row"><span class="tile-icon">'+icon("trophy")+'</span><h3>Ostatni egzamin</h3></div>'+(last?'<div class="row spread"><strong style="font-size:1.6rem">'+last.score+' / 74</strong><span class="pill '+(last.score>=68?'good':'bad')+'">'+(last.score>=68?'ZDANY':'NIEZDANY')+'</span></div><p class="small">'+niceDate(last.finished)+'</p>'+btn("Zobacz wynik","history:"+esc(last.id),"outline","chevron"):'<p class="muted small">Nie masz jeszcze ukończonego egzaminu.</p>'+btn("Rozpocznij próbny egzamin","open-exam","outline","arrow"))+'</div></section></div></div>'}
+ premiumEntry()+
+ '<div class="dashboard-bottom"><section class="column"><div class="section-title"><h2>Wybierz tryb nauki</h2></div>'+actionCard("Nauka działami","Ćwicz w swoim tempie, z wyjaśnieniami","book","open-learn")+actionCard("Symulator egzaminu","32 pytania · 74 pkt · limit czasu","exam","open-exam")+actionCard("Znaki drogowe","Katalog i interaktywne fiszki","sign","open-signs")+actionCard("Moje błędy",m.errors?m.errors+" pyt. czeka na powtórkę":"Tutaj pojawią się pytania do powtórzenia","repeat","learn-errors")+'</section><section class="column"><h2>Dzienna aktywność</h2><div class="card column"><div class="row spread"><span class="tile-icon">'+icon("target")+'</span><span class="pill accent">Cel podstawowy</span></div><h3>'+today+' / '+goal+' odpowiedzi</h3>'+progress(percent(Math.min(today,goal),goal))+'<p class="small">'+(today>=goal?"Cel osiągnięty! Świetna robota.":'Jeszcze '+(goal-today)+' odpowiedzi do osiągnięcia celu.')+'</p>'+btn("Ucz się teraz","continue","outline","arrow")+'</div><div class="card column"><div class="row"><span class="tile-icon">'+icon("trophy")+'</span><h3>Ostatni egzamin</h3></div>'+(last?'<div class="row spread"><strong style="font-size:1.6rem">'+last.score+' / 74</strong><span class="pill '+(last.score>=68?'good':'bad')+'">'+(last.score>=68?'ZDANY':'NIEZDANY')+'</span></div><p class="small">'+niceDate(last.finished)+'</p>'+btn("Zobacz wynik","history:"+esc(last.id),"outline","chevron"):'<p class="muted small">Nie masz jeszcze ukończonego egzaminu.</p>'+btn("Rozpocznij próbny egzamin","open-exam","outline","arrow"))+'</div></section></div>'+accountCard()+'</div>'}
 /* Katalog znaków: kod, grupa, nazwa, opis, paragraf, grafika (rysowana z SVG). */
 const SIGNS=[
 ["A-5","Ostrzegawcze","Skrzyżowanie dróg","Ostrzega o skrzyżowaniu bez znaków ustalających pierwszeństwo. Stosuj zasady ogólne.","§ 5 ust. 1"],
@@ -6809,18 +6449,19 @@ function filteredSigns(){let q=signQuery.trim().toLocaleLowerCase("pl");return S
 function signTiles(){let list=filteredSigns();return list.length?list.map(s=>'<button class="sign-card" data-action="sign:'+s.code+'">'+signSvg(s.code)+'<small>'+s.code+'</small><h3>'+esc(s.name)+'</h3></button>').join(""):'<div class="card empty" style="grid-column:1/-1"><h3>Nie znaleziono znaków</h3><p>Zmień wyszukiwane hasło lub kategorię.</p></div>'}
 function signsView(){if(flash)return flashView();return '<div class="page">'+heading("Znaki drogowe","Poznaj nazwy, znaczenie i kształty znaków.")+'<div class="card column"><div class="row spread"><div><h2>Fiszki znaków</h2><p class="small">Sprawdź się: rozpoznaj znak, potem odkryj odpowiedź.</p></div><span class="tile-icon">'+icon("layers")+'</span></div>'+btn("Rozpocznij fiszki","start-flash","primary","arrow")+'</div><div class="search">'+icon("search")+'<input type="search" id="signSearch" placeholder="Szukaj po nazwie lub kodzie…" aria-label="Wyszukaj znak drogowy" value="'+esc(signQuery)+'"></div><div class="filters" aria-label="Kategorie znaków">'+["all","Ostrzegawcze","Zakazu","Nakazu","Informacyjne"].map((f,i)=>'<button class="filter '+(signFilter===f?"active":"")+'" data-action="filter:'+i+'" aria-pressed="'+(signFilter===f)+'">'+esc(f==="all"?"Wszystkie":f)+'</button>').join("")+'</div><div class="section-title"><h2>Katalog</h2><span class="small" id="signCount">'+filteredSigns().length+' znaków</span></div><div class="sign-grid" id="signGrid">'+signTiles()+'</div><p class="small">Grafiki SVG są uproszczonymi ilustracjami edukacyjnymi znaków, nie wzorami do druku ani oznakowania dróg.</p></div>'}
 function flashView(){const s=signByCode[flash.ids[flash.index]];return '<div class="page">'+btn("Wróć do katalogu","end-flash","ghost","back")+'<div class="card quiz-card"><div class="quiz-top"><strong>Fiszka '+(flash.index+1)+' z '+flash.ids.length+'</strong><span class="pill accent">'+(flash.flipped?"Odpowiedź":"Rozpoznaj znak")+'</span></div>'+progress(percent(flash.index+1,flash.ids.length))+'<button class="flip-card" data-action="flip" aria-label="'+(flash.flipped?"Pokaż grafikę znaku":"Odkryj odpowiedź")+'">'+(flash.flipped?'<span class="pill">'+esc(s.code)+'</span><h2>'+esc(s.name)+'</h2><p>'+esc(s.desc)+'</p><span class="small">'+esc(s.source)+'</span><p class="muted small">Dotknij, aby wrócić do znaku.</p>':signSvg(s.code)+'<h3>Co oznacza ten znak?</h3><p class="small">Dotknij, aby odwrócić fiszkę.</p>')+'</button><div class="flash-control">'+btn("Poprzednia","prev-flash","outline","back",flash.index===0?"disabled":"")+btn(flash.index===flash.ids.length-1?"Zakończ":"Następna","next-flash","primary","arrow")+'</div></div></div>'}
-function statsView(){const m=metrics(),hist=state.history,passed=hist.filter(h=>h.score>=68).length,best=hist.length?Math.max(...hist.map(h=>h.score)):"—";return '<div class="page">'+heading("Statystyki","Monitoruj postępy i wyniki egzaminów.")+btn("Zaawansowana analiza · demo Premium","premium-open:analytics","outline","chart")+'<div class="stats-strip">'+metricCard("book",m.attempts,"Udzielone odpowiedzi")+metricCard("target",m.accuracy+"%","Skuteczność")+metricCard("trophy",hist.length,"Ukończone egzaminy")+metricCard("check",m.mastered+"/"+Q.length,"Opanowane pytania")+'</div><div class="stats-page-grid grid"><section class="card column"><div class="card-head"><div><h2>Postępy w działach</h2><p>Opanowane = ostatnia odpowiedź poprawna i brak aktywnej powtórki.</p></div></div><div class="stats-bars">'+cats.map(c=>{let m=categoryMetrics(c);return '<div><div class="row spread"><strong>'+esc(c)+'</strong><span class="small">'+m.mastered+'/'+m.total+'</span></div>'+progress(percent(m.mastered,m.total))+'</div>'}).join("")+'</div></section><section class="card column"><div class="card-head"><div><h2>Aktywność</h2><p>Ostatnie 7 dni · '+m.streak+' dni serii</p></div><span class="tile-icon">'+icon("flame")+'</span></div><div class="day-grid">'+Array.from({length:7},(_,i)=>{let n=6-i,d=new Date();d.setDate(d.getDate()-n);let count=state.days[dayKey(d)]||0;return '<div class="day '+(count?"active":"")+'"><strong>'+d.toLocaleDateString("pl-PL",{weekday:"short"}).replace(".","")+'</strong><span title="'+count+' odpowiedzi">'+(count?icon("check",18):"–")+'</span><small>'+count+'</small></div>'}).join("")+'</div><p class="small">Seria obejmuje kolejne dni z przynajmniej jedną odpowiedzią. Nauka i egzaminy są liczone razem.</p><div class="row spread"><span>Najlepszy wynik</span><strong>'+best+(hist.length?" / 74":"")+'</strong></div><div class="row spread"><span>Zdane egzaminy</span><strong>'+passed+' / '+hist.length+'</strong></div></section></div><section class="card column"><div class="card-head"><div><h2>Historia egzaminów</h2><p>Ostatnie '+hist.length+' ukończonych prób</p></div></div>'+(hist.length?hist.map(h=>'<button class="history-item" data-action="history:'+esc(h.id)+'" style="border-top:0;border-left:0;border-right:0;background:transparent;color:var(--ink);text-align:left;width:100%"><div class="meta"><strong>'+h.score+' / 74 pkt</strong><span>'+niceDate(h.finished)+' · '+duration(h.finished-h.started)+'</span></div><span class="pill '+(h.score>=68?"good":"bad")+'">'+(h.score>=68?"ZDANY":"NIEZDANY")+'</span>'+icon("chevron",17)+'</button>').join(""):'<p class="muted">Po pierwszym egzaminie pojawi się tutaj Twój wynik i analiza błędów.</p>'+btn("Przejdź do egzaminu","open-exam","outline","arrow"))+'</section>'+btn("Zarządzaj danymi","settings","outline","settings")+'</div>'}
+function statsView(){const m=metrics(),hist=state.history,passed=hist.filter(h=>h.score>=68).length,best=hist.length?Math.max(...hist.map(h=>h.score)):"—";return '<div class="page">'+heading("Statystyki","Monitoruj postępy i wyniki egzaminów.")+btn("Zaawansowana analiza · Premium","premium-open:analytics","outline","chart")+'<div class="stats-strip">'+metricCard("book",m.attempts,"Udzielone odpowiedzi")+metricCard("target",m.accuracy+"%","Skuteczność")+metricCard("trophy",hist.length,"Ukończone egzaminy")+metricCard("check",m.mastered+"/"+Q.length,"Opanowane pytania")+'</div><div class="stats-page-grid grid"><section class="card column"><div class="card-head"><div><h2>Postępy w działach</h2><p>Opanowane = ostatnia odpowiedź poprawna i brak aktywnej powtórki.</p></div></div><div class="stats-bars">'+cats.map(c=>{let m=categoryMetrics(c);return '<div><div class="row spread"><strong>'+esc(c)+'</strong><span class="small">'+m.mastered+'/'+m.total+'</span></div>'+progress(percent(m.mastered,m.total))+'</div>'}).join("")+'</div></section><section class="card column"><div class="card-head"><div><h2>Aktywność</h2><p>Ostatnie 7 dni · '+m.streak+' dni serii</p></div><span class="tile-icon">'+icon("flame")+'</span></div><div class="day-grid">'+Array.from({length:7},(_,i)=>{let n=6-i,d=new Date();d.setDate(d.getDate()-n);let count=state.days[dayKey(d)]||0;return '<div class="day '+(count?"active":"")+'"><strong>'+d.toLocaleDateString("pl-PL",{weekday:"short"}).replace(".","")+'</strong><span title="'+count+' odpowiedzi">'+(count?icon("check",18):"–")+'</span><small>'+count+'</small></div>'}).join("")+'</div><p class="small">Seria obejmuje kolejne dni z przynajmniej jedną odpowiedzią. Nauka i egzaminy są liczone razem.</p><div class="row spread"><span>Najlepszy wynik</span><strong>'+best+(hist.length?" / 74":"")+'</strong></div><div class="row spread"><span>Zdane egzaminy</span><strong>'+passed+' / '+hist.length+'</strong></div></section></div><section class="card column"><div class="card-head"><div><h2>Historia egzaminów</h2><p>Ostatnie '+hist.length+' ukończonych prób</p></div></div>'+(hist.length?hist.map(h=>'<button class="history-item" data-action="history:'+esc(h.id)+'" style="border-top:0;border-left:0;border-right:0;background:transparent;color:var(--ink);text-align:left;width:100%"><div class="meta"><strong>'+h.score+' / 74 pkt</strong><span>'+niceDate(h.finished)+' · '+duration(h.finished-h.started)+'</span></div><span class="pill '+(h.score>=68?"good":"bad")+'">'+(h.score>=68?"ZDANY":"NIEZDANY")+'</span>'+icon("chevron",17)+'</button>').join(""):'<p class="muted">Po pierwszym egzaminie pojawi się tutaj Twój wynik i analiza błędów.</p>'+btn("Przejdź do egzaminu","open-exam","outline","arrow"))+'</section>'+btn("Zarządzaj danymi","settings","outline","settings")+'</div>'}
 function openModal(title,content){returnFocus=document.activeElement;$("#modalPanel").innerHTML='<div class="row spread"><h2 id="modalTitle">'+esc(title)+'</h2><button class="icon-btn" data-action="close-modal" aria-label="Zamknij okno">'+icon("x")+'</button></div>'+content;$("#modal").hidden=false;document.body.style.overflow="hidden";$("#modalPanel").querySelector("button")?.focus()}
 function closeModal(){if($("#modal").hidden)return;$("#modal").hidden=true;document.body.style.overflow="";returnFocus?.focus?.();returnFocus=null}
-function settings(){openModal("Ustawienia",'<div class="card column" id="settingsAccount">'+accountBody()+'</div>'+'<div class="settings-item"><span class="tile-icon">'+icon("moon")+'</span><div><h3>Motyw</h3><p>Jasny, ciemny lub systemowy.</p></div><select id="themeSelect" aria-label="Motyw" class="btn btn-outline btn-small"><option value="auto" '+(state.theme==="auto"?"selected":"")+'>Auto</option><option value="light" '+(state.theme==="light"?"selected":"")+'>Jasny</option><option value="dark" '+(state.theme==="dark"?"selected":"")+'>Ciemny</option></select></div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Eksport postępów</h3><p>Zapisz kopię do pliku JSON.</p></div>'+btn("Eksportuj","export","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("upload")+'</span><div><h3>Import postępów</h3><p>Przywróć dane z kopii. Zastąpi obecne postępy.</p></div>'+btn("Importuj","import","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("trash")+'</span><div><h3>Reset statystyk</h3><p>Usuń postępy, błędy, serię i historię.</p></div>'+btn("Resetuj","reset","danger")+'</div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Instalacja aplikacji</h3><p id="pwaStatus">Sprawdzanie trybu offline…</p></div>'+btn("Zainstaluj","install-pwa","outline")+'</div><div class="notice"><strong>O aplikacji</strong><p>JazdaPRO 2.0 – aplikacja PWA. Po pierwszym udanym uruchomieniu online podstawowe funkcje działają także bez internetu. W trybie gościa dane są lokalne; po zalogowaniu mogą być synchronizowane z kontem. Niezsynchronizowane dane mogą zniknąć po wyczyszczeniu pamięci przeglądarki. Eksportuj kopię regularnie. Aplikacja nie jest oficjalnym systemem WORD.</p><p style="margin-top:8px"><strong>Źródła i podstawy prawne:</strong></p><p>• <a href="https://eli.gov.pl/api/acts/DU/2023/2659/text.html" target="_blank" rel="noopener noreferrer">Rozporządzenie dotyczące egzaminowania — § 19</a><br>• <a href="https://eli.gov.pl/api/acts/DU/2024/1251/text.html" target="_blank" rel="noopener noreferrer">Prawo o ruchu drogowym (PoRD)</a><br>• <a href="https://eli.gov.pl/eli/DU/2019/2310/ogl" target="_blank" rel="noopener noreferrer">Znaki i sygnały drogowe</a><br>• <a href="https://www.gov.pl/web/poradnikbezpieczenstwa/pierwsza-pomoc" target="_blank" rel="noopener noreferrer">Gov.pl: pierwsza pomoc</a></p><p style="margin-top:8px">Materiał treningowy jest autorski, a schematy znaków uproszczone. Aktualizuj bazę przy zmianach prawa. Linki do źródeł wymagają internetu.</p></div>');$("#themeSelect").onchange=e=>{state.theme=e.target.value;save();theme()};updatePwaStatus()}
+function settings(){openModal("Ustawienia",'<div class="card column" id="settingsAccount">'+accountBody()+'</div>'+'<div class="settings-item"><span class="tile-icon">'+icon("moon")+'</span><div><h3>Motyw</h3><p>Jasny, ciemny lub systemowy.</p></div><select id="themeSelect" aria-label="Motyw" class="btn btn-outline btn-small"><option value="auto" '+(state.theme==="auto"?"selected":"")+'>Auto</option><option value="light" '+(state.theme==="light"?"selected":"")+'>Jasny</option><option value="dark" '+(state.theme==="dark"?"selected":"")+'>Ciemny</option></select></div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Eksport postępów</h3><p>Zapisz kopię do pliku JSON.</p></div>'+btn("Eksportuj","export","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("upload")+'</span><div><h3>Import postępów</h3><p>Przywróć dane z kopii. Zastąpi obecne postępy.</p></div>'+btn("Importuj","import","outline")+'</div><div class="settings-item"><span class="tile-icon">'+icon("trash")+'</span><div><h3>Reset statystyk</h3><p>Usuń postępy, błędy, serię i historię.</p></div>'+btn("Resetuj","reset","danger")+'</div><div class="settings-item"><span class="tile-icon">'+icon("download")+'</span><div><h3>Instalacja aplikacji</h3><p id="pwaStatus">Sprawdzanie trybu offline…</p></div>'+btn("Zainstaluj","install-pwa","outline")+'</div><div class="notice"><strong>O aplikacji</strong><p>JazdaPRO 2.0 – aplikacja PWA. Po pierwszym udanym uruchomieniu online podstawowe funkcje działają także bez internetu. W trybie gościa dane są lokalne; po dobrowolnym zalogowaniu Google Firebase przechowuje identyfikator konta, postępy, historię egzaminów i datę rozpoczęcia okresu próbnego. Nie zapisujemy haseł ani danych płatniczych. Zresetuj lub wyeksportuj postępy w Ustawieniach. Reset nie usuwa konta ani daty triala. Przez wyczyszczenie pamięci przeglądarki możesz utracić niesynchronizowane dane. Aplikacja nie jest oficjalnym systemem WORD.</p><p style="margin-top:8px"><strong>Źródła i podstawy prawne:</strong></p><p>• <a href="https://eli.gov.pl/api/acts/DU/2023/2659/text.html" target="_blank" rel="noopener noreferrer">Rozporządzenie dotyczące egzaminowania — § 19</a><br>• <a href="https://eli.gov.pl/api/acts/DU/2024/1251/text.html" target="_blank" rel="noopener noreferrer">Prawo o ruchu drogowym (PoRD)</a><br>• <a href="https://eli.gov.pl/eli/DU/2019/2310/ogl" target="_blank" rel="noopener noreferrer">Znaki i sygnały drogowe</a><br>• <a href="https://www.gov.pl/web/poradnikbezpieczenstwa/pierwsza-pomoc" target="_blank" rel="noopener noreferrer">Gov.pl: pierwsza pomoc</a></p><p style="margin-top:8px">Materiał treningowy jest autorski, a schematy znaków uproszczone. Aktualizuj bazę przy zmianach prawa. Linki do źródeł wymagają internetu.</p></div>');$("#themeSelect").onchange=e=>{state.theme=e.target.value;save();theme()};updatePwaStatus()}
 $("#settingsBtn").onclick=settings;
 $("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden){closeModal();return}if(e.key==="Tab"&&!$("#modal").hidden){let els=[...$("#modalPanel").querySelectorAll('button:not(:disabled),input,select,a[href]')],first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
 function exportState(){save();let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="JazdaPRO-postepy-"+dayKey()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast("Kopia postępów została przygotowana.")}
 $("#importFile").addEventListener("change",async e=>{let file=e.target.files[0];e.target.value="";if(!file)return;const importEpoch=accountEpoch;try{if(file.size>5_000_000)throw new Error("Plik jest zbyt duży.");let imported=sanitize(JSON.parse(await file.text()));if(importEpoch!==accountEpoch)throw Error("Konto zmieniło się w trakcie importu.");if(!confirm("Import zastąpi wszystkie obecne postępy. Kontynuować?"))return;state=imported;learnSession=null;sceneSession=null;resultId=null;save();theme();closeModal();examTick(false);navigate("start");toast("Postępy zaimportowane.")}catch(err){toast("Nie udało się zaimportować: "+err.message)}});
 function signDetail(code){const s=signByCode[code];if(s)openModal(s.code+" · "+s.name,'<div class="sign-detail-visual">'+signSvg(code)+'</div><span class="pill accent">'+esc(s.group)+'</span><h3>Znaczenie</h3><p>'+esc(s.desc)+'</p><p class="small">Rozporządzenie w sprawie znaków i sygnałów drogowych, '+esc(s.source)+'</p>'+btn("Zamknij","close-modal","outline"))}
-function render(){navRender();view.innerHTML=active==="start"?dashboard():active==="learn"?learnView():active==="exam"?examView():active==="signs"?signsView():active==="premium"?premiumView():statsView();updateStorage();if(active==="signs"&&!flash){$("#signSearch")?.addEventListener("input",e=>{signQuery=e.target.value;$("#signGrid").innerHTML=signTiles();$("#signCount").textContent=filteredSigns().length+" znaków"})}}
+function render(){if(learnSession?.mode==="premium-plan"&&!premiumHasAccess()){learnSession=null;active="premium";premiumTab="plan";}if(!premiumHasAccess()&&SCENES.length)clearPremiumScenes();navRender();view.innerHTML=active==="start"?dashboard():active==="learn"?learnView():active==="exam"?examView():active==="signs"?signsView():active==="premium"?premiumView():statsView();updateStorage();if(active==="signs"&&!flash){$("#signSearch")?.addEventListener("input",e=>{signQuery=e.target.value;$("#signGrid").innerHTML=signTiles();$("#signCount").textContent=filteredSigns().length+" znaków"})}}
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-nav]");if(nav){navigate(nav.dataset.nav);return}const el=e.target.closest("[data-action]");if(!el||el.disabled)return;let action=el.dataset.action,[cmd,...parts]=action.split(":"),arg=parts.join(":");
+ if(cmd==="share-app"){shareApp();return}
  if(cmd==="account-login"){loginCloud();return}
  if(cmd==="account-logout"){logoutCloud();return}
  if(cmd==="account-sync"){syncAccount();return}
@@ -6830,6 +6471,8 @@ document.addEventListener("click",e=>{const nav=e.target.closest("[data-nav]");i
  if(cmd==="account-trial"){activateTrial();return}
  if(cmd==="account-trial-check"){refreshTrial();return}
  if(cmd==="premium-open"){openPremium(arg);return}
+ if((cmd.startsWith("premium-")&&cmd!=="premium-back")||learnSession?.mode==="premium-plan"&&["answer","next-learn","restart-learn"].includes(cmd)){if(!premiumHasAccess()){revokePremium();openPremium(premiumTab);return}}
+ if(cmd==="premium-scenes-retry"){if(premiumHasAccess()){sceneLoadStatus="idle";loadPremiumScenes()}return}
  if(cmd==="premium-back"){navigate("start");return}
  if(cmd==="premium-plan-start"){startPlanLearning();return}
  if(cmd==="premium-plan-save"){const goal=Number($("#premiumGoal").value),target=$("#premiumTarget").value;if(savePlanSettings(goal,target)){render();toast("Cel zapisany.")}else toast("Sprawdź cel i datę.");return}
@@ -6940,6 +6583,8 @@ if ("serviceWorker" in navigator && window.isSecureContext && location.protocol 
 theme();examTick(false);render();tickHandle=setInterval(()=>examTick(true),200);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){examTick(false);render();if(account){syncAccount();refreshTrial()}}});
 window.addEventListener("online",()=>{if(account){syncAccount();refreshTrial()}else if(cloudConfigured&&!cloudClient)cloudInit()});
+window.addEventListener("offline",()=>{if(account)revokePremium()});
+setInterval(()=>{if((active==="premium"||learnSession?.mode==="premium-plan")&&!premiumHasAccess()&&(SCENES.length||learnSession?.mode==="premium-plan"||account?.trial?.status==="active"&&account.premiumUntil)){revokePremium();if(account&&!account.trialBusy&&navigator.onLine!==false)refreshTrial()}},1000);
 if(cloudConfigured&&location.protocol!=="file:")cloudInit();
 </script>
 </body>

@@ -53,6 +53,13 @@ export function createFirebaseClient(config) {
       catch(e){if(e.code!=="permission-denied")throw e}
       checkUser(uid);return {startedAt,active};
     },
+    async readPremiumScenes(uid){
+      checkUser(uid);
+      const snap=await runTransaction(db,tx=>tx.get(doc(db,"jazdaproPremium","scenes-v1")));
+      checkUser(uid);
+      if(!snap.exists())return null;
+      const data=snap.data();if(typeof data.payload!=="string"||data.payload.length>100000)throw Error("Nieprawidłowy pakiet Premium");return data.payload;
+    },
     async startTrial(uid){
       checkUser(uid);
       return runTransaction(db,async tx=>{

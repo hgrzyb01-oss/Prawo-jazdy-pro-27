@@ -13,9 +13,9 @@ const matchMedia=()=>({matches:false,addEventListener(){}});
 const ctx=vm.createContext({document:doc,window:{scrollTo(){},matchMedia,addEventListener(){},isSecureContext:false},matchMedia,navigator:{},location:{protocol:"file:"},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},confirm:()=>confirmValue,console});
 const run=expr=>vm.runInContext(expr,ctx);
 run(code);
-assert.match(el("#view").innerHTML,/Firebase oczekuje/);
+assert.match(el("#view").innerHTML,/Konto jest chwilowo niedostępne/);
 const remote=new Map(),trials=new Map(),users={A:{uid:"A",displayName:"A",email:"a@example.test",emailVerified:true},B:{uid:"B",displayName:"<img onerror=alert(1)>",email:"b@example.test",emailVerified:true}};
-let online=true,changeAuth,delayRead=null,serverNow=Date.now();
+let online=true,changeAuth,delayRead=null,serverNow=Date.now(),premiumReads=0;
 const adapter={
  onAuth(cb){changeAuth=cb},
  async signIn(){changeAuth(users.A)},
@@ -27,16 +27,20 @@ const adapter={
   remote.set(uid,{revision:revision+1,payload});return {ok:true,revision:revision+1}
  },
  async readTrial(uid){if(!online)throw Error("offline");const t=trials.get(uid);return t===undefined?null:{startedAt:t,active:serverNow<t+7*86400000}},
+ async readPremiumScenes(uid){premiumReads++;if(!online||!trials.has(uid)||serverNow>=trials.get(uid)+7*86400000)throw Object.assign(Error("denied"),{code:"permission-denied"});return null},
  async startTrial(uid){if(!online)throw Error("offline");if(trials.has(uid))return false;trials.set(uid,serverNow);return true}
 };
 const flush=async()=>{for(let i=0;i<5;i++)await new Promise(r=>setImmediate(r))};
 ctx.adapter=adapter;run("cloudAttach(adapter)");
+run('openPremium("plan")');assert.match(el("#view").innerHTML,/Co zyskujesz/);assert.doesNotMatch(el("#view").innerHTML,/Plan na dziś/);assert.equal(run("premiumHasAccess()"),false);
+run('openPremium("scenes")');assert.equal(premiumReads,0);run('navigate("start")');
 run("record(byId.B01,byId.B01.correct)");
 assert.equal(run("state.records.B01.attempts"),1);
 assert.ok(storage.has("jazdapro-b-v1"));
 changeAuth(users.A);await flush();
 assert.equal(run("account.uid"),"A");assert.equal(run("metrics().attempts"),0);
 assert.equal(run("account.trial.status"),"available");
+run('openPremium("plan")');assert.match(el("#view").innerHTML,/Aktywuj 7 dni gratis/);assert.doesNotMatch(el("#view").innerHTML,/Plan na dziś/);run('navigate("start")');
 assert.equal(run("account.remoteKnown"),true);
 run("importGuestToAccount()");
 await run("syncAccount()");await flush();
@@ -47,12 +51,14 @@ run("record(byId.B01,byId.B01.correct)");
 await run("syncAccount()");
 assert.equal(JSON.parse(remote.get("A").payload).records.B01.attempts,2);
 assert.equal(run("account.rev"),2);
-await run("activateTrial()");assert.equal(run("account.trial.status"),"active");
+await run("activateTrial()");assert.equal(run("account.trial.status"),"active");assert.equal(run("premiumHasAccess()"),true);
+run('openPremium("plan")');assert.match(el("#view").innerHTML,/Plan na dziś/);run('openPremium("scenes")');await flush();assert.equal(premiumReads,1);assert.match(el("#view").innerHTML,/Pakiet skrzyżowań nie został jeszcze udostępniony/);
+ctx.navigator.onLine=false;assert.equal(run("premiumHasAccess()"),false);run("render()");assert.match(el("#view").innerHTML,/Połącz się z internetem/);ctx.navigator.onLine=true;run('navigate("start")');
 const start=trials.get("A");
 await run("activateTrial()");await adapter.startTrial("A");
 assert.equal(trials.get("A"),start);
 serverNow=start+7*86400000;
-await run("refreshTrial()");assert.equal(run("account.trial.status"),"inactive");
+await run("refreshTrial()");assert.equal(run("account.trial.status"),"inactive");assert.equal(run("premiumHasAccess()"),false);run('openPremium("plan")');await flush();assert.match(el("#view").innerHTML,/okres próbny się zakończył/);assert.doesNotMatch(el("#view").innerHTML,/Plan na dziś/);
 assert.equal(run("state.records.B01.attempts"),2);
 await run("logoutCloud()");await flush();
 assert.equal(run("account"),null);assert.equal(run("state.records.B01.attempts"),1);

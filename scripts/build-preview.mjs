@@ -19,14 +19,14 @@ for(const file of files){
  let s=readFileSync(join(root,file),"utf8");
  if(file==="index.html"){
   s=exact(s,'const K="jazdapro-b-v1";','const K="jazdapro-preview-b-v1";');
-  s=exact(s,"<title>JazdaPRO – Trener kat. B</title>",'<title>JazdaPRO TEST – Trener kat. B</title>\n<meta name="robots" content="noindex,nofollow">');
-  s=exact(s,'name="apple-mobile-web-app-title" content="JazdaPRO"','name="apple-mobile-web-app-title" content="JazdaPRO TEST"');
-  s=exact(s,'<main id="main">','<main id="main"><aside role="note" style="border:1px solid var(--warning);background:var(--warning-bg);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.88rem"><strong>JazdaPRO TEST</strong> · Wersja przedpremierowa. Używaj wyłącznie testowego konta Google; postępy lokalne są oddzielone od wersji publicznej. Aktywacja triala zapisuje się w prawdziwym Firebase i jest jednorazowa na UID. Nie podawaj danych płatniczych.</aside>');
+  s=exact(s,"<title>JazdaPRO – Trener kat. B</title>",'<title>JazdaPRO – Pilotaż kat. B</title>\n<meta name="robots" content="noindex,nofollow">');
+  s=exact(s,'name="apple-mobile-web-app-title" content="JazdaPRO"','name="apple-mobile-web-app-title" content="JazdaPRO"');
+  s=exact(s,'<main id="main">','<main id="main"><aside role="note" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.88rem"><strong>Bezpłatny pilotaż</strong> · Wypróbuj naukę bez konta lub zaloguj się, by synchronizować postępy. Premium: 7 dni gratis, bez płatności. Autorska baza treningowa – w trakcie recenzji instruktorskiej.</aside>');
  }else if(file==="firebase-client.mjs"){
   // Firebase Auth browser persistence is scoped by API key and app name.
   s=exact(s,"const app=initializeApp(config);",'const app=initializeApp(config,"jazdapro-preview");');
  }else if(file==="manifest.json"){
-  const manifest=JSON.parse(s);manifest.name="JazdaPRO TEST – kopia przedpremierowa";manifest.short_name="JazdaPRO TEST";s=JSON.stringify(manifest,null,2)+"\n";
+  const manifest=JSON.parse(s);manifest.name="JazdaPRO – Pilotaż kat. B";manifest.short_name="JazdaPRO";s=JSON.stringify(manifest,null,2)+"\n";
  }
  writeFileSync(dst,s);
 }

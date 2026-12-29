@@ -18,6 +18,9 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
  const progress=(db,uid)=>doc(db,"jazdaproProgress",uid);
  const trial=(db,uid)=>doc(db,"jazdaproTrials",uid);
  const gate=db=>doc(db,"jazdaproPremium","access-check");
+ const pack=db=>doc(db,"jazdaproPremium","scenes-v1");
+ await env.withSecurityRulesDisabled(async context=>setDoc(pack(context.firestore()),{payload:"{\"version\":1,\"scenes\":[]}"}));
+ await assertFails(getDocFromServer(pack(guest)));await assertFails(getDocFromServer(pack(A)));
  const value=(r,payload="{}")=>({version:1,revision:r,payload,updatedAt:serverTimestamp()});
  await assertFails(getDoc(progress(guest,"A")));
  await assertFails(setDoc(progress(B,"A"),value(1)));
@@ -48,6 +51,8 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
  // check does not reuse an older watch stream's request.time after activation.
  const gateViaTransaction=db=>runTransaction(db,tx=>tx.get(gate(db)));
  await assertSucceeds(gateViaTransaction(A));
+ await assertSucceeds(runTransaction(A,tx=>tx.get(pack(A))));
+ await assertFails(setDoc(pack(A),{payload:"invalid"}));
  const AAfter=env.authenticatedContext("A",{email_verified:true}).firestore();
  const started=(await getDocFromServer(trial(AAfter,"A"))).data().startedAt;
  console.log("Trial timestamp (server) / wall clock:",started.toMillis(),Date.now());
@@ -91,7 +96,9 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
  const BAfter=env.authenticatedContext("B",{email_verified:true}).firestore();
  await assertFails(getDocFromServer(gate(BAfter)));
  await assertFails(gateViaTransaction(B));
+ await assertFails(runTransaction(B,tx=>tx.get(pack(B))));
  await assertFails(gateViaTransaction(guest));
  await assertFails(setDoc(trial(B,"B"),{startedAt:serverTimestamp()}));
  await assertFails(getDoc(doc(A,"unrelated","secret")));
 });
+

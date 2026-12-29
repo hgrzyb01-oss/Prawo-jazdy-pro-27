@@ -11,10 +11,10 @@ try{
  const html=readFileSync(join(p,"index.html"),"utf8");
  assert.match(html,/const K="jazdapro-preview-b-v1";/);
  assert.doesNotMatch(html,/const K="jazdapro-b-v1";/);
- assert.match(html,/JazdaPRO TEST/);
+ assert.match(html,/Bezpłatny pilotaż/);
  assert.match(html,/noindex,nofollow/);
  assert.match(readFileSync(join(p,"firebase-client.mjs"),"utf8"),/initializeApp\(config,"jazdapro-preview"\)/);
- assert.equal(JSON.parse(readFileSync(join(p,"manifest.json"),"utf8")).short_name,"JazdaPRO TEST");
+ assert.equal(JSON.parse(readFileSync(join(p,"manifest.json"),"utf8")).short_name,"JazdaPRO");
  assert.match(readFileSync(join(root,"index.html"),"utf8"),/const K="jazdapro-b-v1";/);
  assert.match(readFileSync(join(root,"firebase-client.mjs"),"utf8"),/initializeApp\(config\)/);
  // Run the same A/B isolation, guest migration, reset and sync regression test
@@ -25,3 +25,4 @@ try{
  execFileSync(process.execPath,[join(p,"scripts/test-account.mjs")],{stdio:"inherit"});
  console.log("PASS: preview manifest, storage namespace, separate Firebase Auth app, and account regression tests");
 }finally{rmSync(p,{recursive:true,force:true})}
+
