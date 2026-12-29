@@ -65,3 +65,5 @@ Dodano centrum pomocy, opis Free/Premium, zadania dla testerów, instrukcje inst
 - Potwierdzić w rzeczywistej aplikacji odczyt 13 ćwiczeń po zapisaniu dokumentu i zalogowaniu; sprawdzić dostęp gościa i test na drugim urządzeniu. Materiały pozostają autorskie; 267 nowych pytań oczekuje na kontrolę instruktora. Ustalić zakres pilotażu oraz sposób oznaczenia materiałów w trakcie recenzji.
 
 Publiczny pakiet po akceptacji: `node scripts/build-preview.mjs /pusty/katalog --pilot-release`. Flaga sprawdza kompletność konfiguracji kontaktowej i zatwierdzenie; sama nie potwierdza zgodności prawa ani działania Firebase.
+
+Właściciel 29.12.2026 potwierdził dane publiczne administratora: Bartosz Szkopiak, jazdapro7@gmail.com, oraz ręczne usuwanie danych po 30 dniach od zakończenia pilotażu, jeśli tester nie zdecyduje o kontynuacji. Zatwierdzono publikację kontaktu i przyjętej retencji. Lokalizacja Firestore pozostaje do sprawdzenia przez właściciela, wraz z warunkami dostawców i ostatecznym przeglądem obowiązku informacyjnego. Pakiet skrzyżowań nadal wymaga wprowadzenia w Firebase i testu zalogowanego konta przed zaproszeniem testerów. Nie scalać na produkcję.

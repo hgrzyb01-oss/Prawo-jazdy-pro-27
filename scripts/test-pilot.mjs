@@ -16,7 +16,8 @@ function init(approved=false){
  const ctx=vm.createContext({document,window:{scrollTo(){},matchMedia,addEventListener(){},isSecureContext:false},matchMedia,navigator:{},location:{protocol:"file:"},
  localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},console});
  const config='const PILOT_CONTACT=Object.freeze({organizer:"<test & demo>",email:"tester@example.invalid",retention:"Test retencji",approved:true});';
- const code=approved?original.replace(/const PILOT_CONTACT=Object\.freeze\(\{[^\n]*\}\);/,config):original;
+ const empty='const PILOT_CONTACT=Object.freeze({"organizer":"","email":"","retention":"","approved":false});';
+ const code=original.replace(/const PILOT_CONTACT=Object\.freeze\(\{[^\n]*\}\);/,approved?config:empty);
  vm.runInContext(code,ctx);
  const click=action=>events.click({target:{closest(sel){return sel==="[data-action]"?{dataset:{action},disabled:false}:null}}});
  return {click,el,document,storage,focusCount:()=>focusCount,run:expr=>vm.runInContext(expr,ctx)};
