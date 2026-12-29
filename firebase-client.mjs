@@ -53,6 +53,28 @@ export function createFirebaseClient(config) {
       catch(e){if(e.code!=="permission-denied")throw e}
       checkUser(uid);return {startedAt,active};
     },
+    async readPaid(uid){
+      checkUser(uid);const snap=await getDocFromServer(doc(db,"jazdaproEntitlements",uid));checkUser(uid);
+      if(!snap.exists())return null;
+      const d=snap.data();let active=false;
+      if(d.status==="active"){
+        try{await runTransaction(db,tx=>tx.get(doc(db,"jazdaproPremium","paid-access-check")));active=true}
+        catch(e){if(e.code!=="permission-denied")throw e}
+      }
+      checkUser(uid);return {active,status:d.status,expires:d.expiresAt?.toMillis?.()||0,hasBilling:d.hasBilling===true,cancelAtPeriodEnd:d.cancelAtPeriodEnd===true};
+    },
+    async startBilling(uid,portal=false){
+      checkUser(uid);
+      if(config.billingSandbox!==true||config.projectId==="naukapro-4f80c")throw Error("Sandbox-only billing");
+      const {getFunctions,httpsCallable}=await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-functions.js");
+      checkUser(uid);
+      const call=httpsCallable(getFunctions(app,"europe-west1"),portal?"jazdaproBillingPortal":"jazdaproCreateCheckout");
+      const result=await call({});checkUser(uid);
+      const url=new URL(result.data?.url);
+      const host=portal?"billing.stripe.com":"checkout.stripe.com";
+      if(url.protocol!=="https:"||url.hostname!==host||url.username||url.password||url.port)throw Error("Invalid checkout destination");
+      return url.href;
+    },
     async readPremiumScenes(uid){
       checkUser(uid);
       const snap=await runTransaction(db,tx=>tx.get(doc(db,"jazdaproPremium","scenes-v1")));

@@ -24,6 +24,20 @@ service cloud.firestore {
         && request.time >= get(/databases/$(database)/documents/jazdaproTrials/$(request.auth.uid)).data.startedAt
         && request.time < get(/databases/$(database)/documents/jazdaproTrials/$(request.auth.uid)).data.startedAt + duration.value(7, 'd');
     }
+    // Only the trusted payment backend may create or modify entitlements.
+    function paidActive() {
+      return verified()
+        && exists(/databases/$(database)/documents/jazdaproEntitlements/$(request.auth.uid))
+        && get(/databases/$(database)/documents/jazdaproEntitlements/$(request.auth.uid)).data.status == 'active'
+        && get(/databases/$(database)/documents/jazdaproEntitlements/$(request.auth.uid)).data.startsAt is timestamp
+        && get(/databases/$(database)/documents/jazdaproEntitlements/$(request.auth.uid)).data.expiresAt is timestamp
+        && request.time >= get(/databases/$(database)/documents/jazdaproEntitlements/$(request.auth.uid)).data.startsAt
+        && request.time < get(/databases/$(database)/documents/jazdaproEntitlements/$(request.auth.uid)).data.expiresAt;
+    }
+    match /jazdaproEntitlements/{uid} {
+      allow get: if owner(uid);
+      allow list, create, update, delete: if false;
+    }
     match /jazdaproProgress/{uid} {
       allow get: if owner(uid);
       allow create: if owner(uid) && progressValid() && request.resource.data.revision == 1;
@@ -40,7 +54,10 @@ service cloud.firestore {
       allow list, update, delete: if false;
     }
     match /jazdaproPremium/{docId} {
-      allow get: if trialActive();
+      // Separate probes so a paid entitlement never masquerades as an active trial.
+      allow get: if (docId == 'access-check' && trialActive())
+        || (docId == 'paid-access-check' && paidActive())
+        || (docId != 'access-check' && docId != 'paid-access-check' && (trialActive() || paidActive()));
       allow list, create, update, delete: if false;
     }
     // Defaults deny all other collections and subcollections.
