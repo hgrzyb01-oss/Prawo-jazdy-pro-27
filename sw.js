@@ -1,7 +1,7 @@
-/* JazdaPRO PWA 1.1.1. Podnieś VERSION po każdej aktualizacji pakietu. */
+/* JazdaPRO PWA 2.0.0-dev.9. Podnieś VERSION po każdej aktualizacji pakietu. */
 "use strict";
 
-const VERSION = "1.1.1";
+const VERSION = "2.0.0-dev.9";
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = "jazdapro-shell-" + encodeURIComponent(SCOPE) + "-";
 const CACHE = CACHE_PREFIX + VERSION;
@@ -9,6 +9,8 @@ const ROOT = new URL("./", SCOPE).href;
 const INDEX = new URL("index.html", SCOPE).href;
 const ASSETS = [
   new URL("manifest.json", SCOPE).href,
+  new URL("firebase-config.js", SCOPE).href,
+  new URL("firebase-client.mjs", SCOPE).href,
   new URL("icons/icon-192.png", SCOPE).href,
   new URL("icons/icon-512.png", SCOPE).href
 ];

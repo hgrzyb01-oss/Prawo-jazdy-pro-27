@@ -1,0 +1,38 @@
+name: JazdaPRO - test reguł Firestore
+on:
+  push:
+    branches:
+      - feature/jazdapro-2.0-etap1
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install test dependencies
+        run: npm install --no-save --package-lock=false firebase@12 @firebase/rules-unit-testing@5.0.2 firebase-tools
+      - name: Run isolated Firestore emulator and security rules tests
+        run: ./node_modules/.bin/firebase emulators:exec --only firestore --project demo-jazdapro "node --test scripts/test-firestore-rules.mjs"
+      - name: Run application regression tests
+        run: |
+          node scripts/validate-questions.mjs
+          node scripts/test-app.mjs
+          node scripts/test-sw.cjs
+          node scripts/test-premium.mjs
+          node scripts/test-account.mjs
+          node scripts/test-preview.mjs
+          node scripts/test-pilot.mjs
+

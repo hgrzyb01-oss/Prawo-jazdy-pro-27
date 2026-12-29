@@ -1,0 +1,10 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "jazdaproProgress",
+      "fieldPath": "payload",
+      "indexes": []
+    }
+  ]
+}
