@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/jazdapro-2.0-etap1
+      - feature/jazdapro-billing-sandbox
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,4 +36,11 @@ jobs:
           node scripts/test-account.mjs
           node scripts/test-preview.mjs
           node scripts/test-pilot.mjs
+          node scripts/test-billing.mjs
+          node --test functions/payment-core.test.cjs
+          node --check functions/index.cjs
 
+      - name: Validate sandbox function dependencies
+        run: |
+          npm install --prefix functions --no-package-lock --ignore-scripts
+          node -e "require('./functions/index.cjs')"

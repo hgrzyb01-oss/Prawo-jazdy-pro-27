@@ -11,5 +11,11 @@
       "enabled": false
     },
     "singleProjectMode": true
-  }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "billing-sandbox"
+    }
+  ]
 }

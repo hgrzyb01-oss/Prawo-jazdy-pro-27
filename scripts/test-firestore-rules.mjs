@@ -102,3 +102,44 @@ test("rules: guest/account isolation, revision, immutable server-timed trial, ex
  await assertFails(getDoc(doc(A,"unrelated","secret")));
 });
 
+
+test("paid entitlement: admin-only grant, isolation, server-time expiry, trial independence",async()=>{
+ const A=env.authenticatedContext("PaidA",{email_verified:true}).firestore();
+ const B=env.authenticatedContext("PaidB",{email_verified:true}).firestore();
+ const C=env.authenticatedContext("PaidC",{email_verified:true}).firestore();
+ const U=env.authenticatedContext("PaidUnverified",{email_verified:false}).firestore();
+ const guest=env.unauthenticatedContext().firestore();
+ const entitlement=(db,uid)=>doc(db,"jazdaproEntitlements",uid);
+ const trialGate=db=>doc(db,"jazdaproPremium","access-check");
+ const paidGate=db=>doc(db,"jazdaproPremium","paid-access-check");
+ const pack=db=>doc(db,"jazdaproPremium","scenes-v1");
+ const check=(db,r)=>runTransaction(db,tx=>tx.get(r(db)));
+ const now=Date.now();
+ const grant=(start,end,status="active")=>({status,startsAt:Timestamp.fromMillis(start),expiresAt:Timestamp.fromMillis(end)});
+ const active=grant(now-60000,now+86400000);
+ await assertFails(setDoc(entitlement(A,"PaidA"),active));
+ await assertFails(setDoc(entitlement(A,"PaidB"),active));
+ await assertFails(getDocFromServer(entitlement(guest,"PaidA")));
+ await assertFails(check(A,paidGate));
+ await env.withSecurityRulesDisabled(async context=>{
+  const db=context.firestore();
+  await setDoc(entitlement(db,"PaidA"),active);
+  await setDoc(entitlement(db,"PaidB"),grant(now-2*86400000,now-86400000));
+  await setDoc(entitlement(db,"PaidC"),grant(now-60000,now+86400000,"revoked"));
+  await setDoc(entitlement(db,"PaidUnverified"),active);
+ });
+ await assertSucceeds(getDocFromServer(entitlement(A,"PaidA")));
+ await assertFails(getDocFromServer(entitlement(B,"PaidA")));
+ await assertFails(getDocs(collection(A,"jazdaproEntitlements")));
+ await assertFails(setDoc(entitlement(A,"PaidA"),grant(now,now+365*86400000)));
+ await assertFails(deleteDoc(entitlement(A,"PaidA")));
+ await assertSucceeds(check(A,paidGate));
+ await assertSucceeds(check(A,pack));
+ await assertFails(check(A,trialGate));
+ await assertFails(check(B,paidGate));await assertFails(check(B,pack));
+ await assertFails(check(C,paidGate));await assertFails(check(C,pack));
+ await assertFails(check(U,paidGate));
+ await assertFails(check(guest,paidGate));
+ await env.withSecurityRulesDisabled(async context=>setDoc(entitlement(context.firestore(),"PaidA"),grant(now+86400000,now+2*86400000)));
+ await assertFails(check(A,paidGate));await assertFails(check(A,pack));
+});

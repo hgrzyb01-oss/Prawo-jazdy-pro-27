@@ -6109,9 +6109,9 @@ function analyticsView(){
 function premiumLockedView(){
  const a=account, t=a?.trial?.status, online=navigator.onLine!==false;
  const cta=!online?"Połącz się z internetem, aby sprawdzić dostęp.":!a?"Zaloguj się do swojego konta, by rozpocząć 7 dni gratis.":t==="available"?"Okres próbny zaczyna się dopiero po Twojej zgodzie.":t==="inactive"?"Twój okres próbny się zakończył. Nadal korzystasz z funkcji Free i zachowujesz wszystkie wyniki.":"Sprawdzamy uprawnienia. Jeśli trwa to dłużej, odśwież dostęp.";
- return '<div class="page">'+btn("Wróć do Startu","premium-back","ghost","back")+'<section class="premium-banner card"><div class="column"><span class="pill">PREMIUM</span><h1>Ucz się według własnego planu</h1><p>Wypróbuj przez 7 dni. Nie potrzebujesz karty; nie uruchamiamy opłat.</p></div></section><section class="card column"><h2>Co zyskujesz?</h2>'+[['calendar','Indywidualny plan','10–30 pytań dziennie z priorytetem błędów.'],['road','Interaktywne skrzyżowania','13 ćwiczeń z wyborem kolejności przejazdu.'],['chart','Szczegółowa analiza','Wyniki działów i priorytety powtórek.']].map(([ic,title,desc])=>'<div class="row"><span class="tile-icon">'+icon(ic)+'</span><div><h3>'+esc(title)+'</h3><p class="small">'+esc(desc)+'</p></div></div>').join("")+'</section><section class="card column" id="premiumAccess"><h2>Twój dostęp</h2><p>'+esc(cta)+'</p>'+(!online?'':!a?btn("Zaloguj przez Google","account-login","primary","",authBusy||cloudPhase==="connecting"?"disabled":""):t==="available"?btn("Aktywuj 7 dni gratis","account-trial","primary","",a.trialBusy||!a.user.emailVerified?"disabled":""):t==="inactive"?btn("Wróć do darmowej nauki","open-learn","primary"):btn("Sprawdź dostęp","account-trial-check","outline","repeat",a.trialBusy?"disabled":""))+'<p class="small">To bezpłatny pilotaż. Zakupy i subskrypcje nie są jeszcze dostępne.</p>'+pilotPrivacyButton()+'</section></div>';
+ return '<div class="page">'+btn("Wróć do Startu","premium-back","ghost","back")+'<section class="premium-banner card"><div class="column"><span class="pill">PREMIUM</span><h1>Ucz się według własnego planu</h1><p>Wypróbuj przez 7 dni. Nie potrzebujesz karty; nie uruchamiamy opłat.</p></div></section><section class="card column"><h2>Co zyskujesz?</h2>'+[['calendar','Indywidualny plan','10–30 pytań dziennie z priorytetem błędów.'],['road','Interaktywne skrzyżowania','13 ćwiczeń z wyborem kolejności przejazdu.'],['chart','Szczegółowa analiza','Wyniki działów i priorytety powtórek.']].map(([ic,title,desc])=>'<div class="row"><span class="tile-icon">'+icon(ic)+'</span><div><h3>'+esc(title)+'</h3><p class="small">'+esc(desc)+'</p></div></div>').join("")+'</section><section class="card column" id="premiumAccess"><h2>Twój dostęp</h2><p>'+esc(cta)+'</p>'+(!online?'':!a?btn("Zaloguj przez Google","account-login","primary","",authBusy||cloudPhase==="connecting"?"disabled":""):t==="available"?btn("Aktywuj 7 dni gratis","account-trial","primary","",a.trialBusy||!a.user.emailVerified?"disabled":""):t==="inactive"?btn("Wróć do darmowej nauki","open-learn","primary"):btn("Sprawdź dostęp","account-trial-check","outline","repeat",a.trialBusy?"disabled":""))+'<p class="small">To bezpłatny pilotaż. Zakupy i subskrypcje nie są jeszcze dostępne komercyjnie.</p>'+pilotPrivacyButton()+'</section>'+billingOffer()+'</div>';
 }
-function premiumView(){if(!premiumHasAccess())return premiumLockedView();return '<div class="page">'+premiumHeader()+(premiumTab==="plan"?planView():premiumTab==="scenes"?sceneView():analyticsView())+'<p class="premium-disclaimer">Dodatkowe ćwiczenia są dostępne online przez czas aktywnego okresu próbnego. Postępy pozostają po jego zakończeniu.</p></div>'}
+function premiumView(){if(!premiumHasAccess())return premiumLockedView();return '<div class="page">'+premiumHeader()+(premiumTab==="plan"?planView():premiumTab==="scenes"?sceneView():analyticsView())+'<p class="premium-disclaimer">Dodatkowe ćwiczenia są dostępne online przez czas aktywnego dostępu Premium. Postępy pozostają po jego zakończeniu.</p>'+(billingSandboxEnabled?billingOffer():"")+'</div>'}
 
 const defaults=()=>({version:1,theme:"auto",records:{},days:{},history:[],exam:null,lastCategory:"all",premium:premiumDefaults()});
 let state=defaults(), storageError=false, toastTimer, active="start", learnSession=null, resultId=null, signFilter="all", signQuery="", flash=null, returnFocus=null, tickHandle=null;
@@ -6137,9 +6137,28 @@ function sanitize(raw){
 // Firebase: gość i każdy UID mają niezależne lokalne zapisy. Aktywacja po konfiguracji projektu.
 const firebaseConfig=window.JAZDAPRO_FIREBASE_CONFIG||null;
 const cloudConfigured=!!(firebaseConfig?.apiKey&&firebaseConfig?.projectId&&firebaseConfig?.authDomain&&firebaseConfig?.appId);
+const billingSandboxEnabled=!!(cloudConfigured&&firebaseConfig.billingSandbox===true&&firebaseConfig.projectId!=="naukapro-4f80c");
+function premiumExpiry(a){return Math.max(a?.trial?.status==="active"?a.trial.expires||0:0,a?.paid?.active?a.paid.expires||0:0)}
+function billingOffer(){
+ const a=account,paid=a?.paid,enabled=billingSandboxEnabled;
+ const canBuy=enabled&&!!a&&a.trial?.status==="inactive"&&!paid?.active&&navigator.onLine!==false&&!a.billingBusy;
+ return '<section class="card column"><div class="row spread"><h2>Abonament Premium</h2><span class="pill warn">TRYB TESTOWY</span></div><div class="row"><strong style="font-size:2rem">9,99 zł</strong><span> / miesiąc</span></div><p>Odnawia się co miesiąc dopiero po osobnym zakupie. Przez pierwsze 7 dni nie podajesz karty; okres próbny nie jest odnawiany automatycznie. W portalu płatności możesz anulować kolejne odnowienie.</p>'+
+ (paid?.active?'<p role="status">Abonament testowy aktywny do '+esc(new Date(paid.expires).toLocaleString("pl-PL"))+(paid.cancelAtPeriodEnd?" · odnowienie anulowane":"")+'.</p>':paid?.status==="past_due"?'<p role="status">Płatność testowa nieudana. Uaktualnij metodę płatności w portalu.</p>':"")+
+ '<p class="small">'+(enabled?"Stripe Sandbox · nie pobieramy rzeczywistych pieniędzy.":"Zakupy jeszcze niedostępne – przygotowujemy bezpieczną integrację testową.")+'</p>'+
+ (enabled&&a?btn("Przejdź do płatności testowej","billing-checkout","primary","",canBuy?"":"disabled")+btn("Zarządzaj abonamentem (test)","billing-portal","outline","",a.billingBusy?"disabled":"")+btn("Sprawdź dostęp","account-trial-check","ghost","repeat",a.trialBusy?"disabled":""):"")+'</section>';
+}
+async function startBilling(portal){
+ const a=account;if(!billingSandboxEnabled||!a||a.billingBusy||navigator.onLine===false)return;
+ if(!portal&&(a.trial?.status!=="inactive"||a.paid?.active))return;
+ a.billingBusy=true;if(active==="premium")render();
+ try{const url=await cloudClient.startBilling(a.uid,portal);if(accountCurrent(a))location.assign(url)}
+ catch(e){if(accountCurrent(a))toast(e.code==="functions/already-exists"?"Masz już subskrypcję. Otwórz zarządzanie abonamentem.":e.code==="functions/not-found"?"Nie masz jeszcze płatnego konta.":"Nie udało się otworzyć płatności testowej.")}
+ finally{if(accountCurrent(a)){a.billingBusy=false;if(active==="premium")render()}}
+}
+
 const CLOUD_MAX=200000, TRIAL_MS=7*24*60*60*1000, PREMIUM_LEASE_MS=60000;
 const leaseNow=()=>typeof performance!=="undefined"?performance.now():Date.now();
-function premiumHasAccess(){return !!(account&&account.trial?.status==="active"&&navigator.onLine!==false&&account.premiumUntil>leaseNow()&&Date.now()<account.trial.expires)}
+function premiumHasAccess(){return !!(account&&navigator.onLine!==false&&account.premiumUntil>leaseNow()&&Date.now()<premiumExpiry(account))}
 function revokePremium(){if(account)account.premiumUntil=0;clearPremiumScenes();if(learnSession?.mode==="premium-plan"){learnSession=null;active="premium";premiumTab="plan";}if(active==="premium"||active==="start")render()}
 function refreshPremiumUI(previous){const current=premiumHasAccess();if(!current){if(previous||SCENES.length||learnSession?.mode==="premium-plan")revokePremium();else if(active==="premium"||active==="start")render()}else{if(!previous&&(active==="premium"||active==="start"))render();if(active==="premium"&&premiumTab==="scenes"&&sceneLoadStatus==="idle")loadPremiumScenes()}}
 let cloudClient=null,cloudPhase=cloudConfigured?"connecting":"disabled",cloudMessage="",account=null,accountEpoch=0,cloudTimer=null,trialTimer=null,cloudStarting=false,authBusy=false;
@@ -6257,9 +6276,13 @@ async function refreshTrial(a=account){
  try{
   const trial=await cloudClient.readTrial(a.uid);
   if(!accountCurrent(a))return;
-  a.trial=trial?{status:trial.active?"active":"inactive",started:trial.startedAt,expires:trial.startedAt+TRIAL_MS}:{status:"available"};
-  a.premiumUntil=trial?.active?leaseNow()+Math.min(PREMIUM_LEASE_MS,Math.max(0,trial.startedAt+TRIAL_MS-Date.now())):0;
- }catch(err){if(accountCurrent(a)){a.trial={status:"unknown"};a.premiumUntil=0}}
+  const trialState=trial?{status:trial.active?"active":"inactive",started:trial.startedAt,expires:trial.startedAt+TRIAL_MS}:{status:"available"};
+  let paidState=null;
+  if(billingSandboxEnabled&&cloudClient.readPaid){try{paidState=await cloudClient.readPaid(a.uid)}catch(_){}if(!accountCurrent(a))return}
+  a.trial=trialState;a.paid=paidState;
+  const expiry=premiumExpiry(a);
+  a.premiumUntil=expiry>Date.now()?leaseNow()+Math.min(PREMIUM_LEASE_MS,expiry-Date.now()):0;
+ }catch(err){if(accountCurrent(a)){a.trial={status:"unknown"};a.paid=null;a.premiumUntil=0}}
  finally{if(accountCurrent(a)){a.trialBusy=false;refreshAccountCard();refreshPremiumUI(previously);trialTimer=setTimeout(()=>{if(accountCurrent(a)&&!document.hidden)refreshTrial(a)},active==="premium"||learnSession?.mode==="premium-plan"?30000:60000)}}
 }
 async function activateTrial(){
@@ -6496,6 +6519,8 @@ function render(){if(learnSession?.mode==="premium-plan"&&!premiumHasAccess()){l
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-nav]");if(nav){navigate(nav.dataset.nav);return}const el=e.target.closest("[data-action]");if(!el||el.disabled)return;let action=el.dataset.action,[cmd,...parts]=action.split(":"),arg=parts.join(":");
  if(cmd==="pilot-help"){pilotHelp();return}
  if(cmd==="pilot-privacy"){pilotPrivacy();return}
+ if(cmd==="billing-checkout"){startBilling(false);return}
+ if(cmd==="billing-portal"){startBilling(true);return}
  if(cmd==="share-app"){shareApp();return}
  if(cmd==="account-login"){loginCloud();return}
  if(cmd==="account-logout"){logoutCloud();return}
@@ -6621,6 +6646,7 @@ window.addEventListener("online",()=>{if(account){syncAccount();refreshTrial()}e
 window.addEventListener("offline",()=>{if(account)revokePremium()});
 setInterval(()=>{if((active==="premium"||learnSession?.mode==="premium-plan")&&!premiumHasAccess()&&(SCENES.length||learnSession?.mode==="premium-plan"||account?.trial?.status==="active"&&account.premiumUntil)){revokePremium();if(account&&!account.trialBusy&&navigator.onLine!==false)refreshTrial()}},1000);
 if(cloudConfigured&&location.protocol!=="file:")cloudInit();
+if(billingSandboxEnabled&&typeof location.search==="string"&&new URLSearchParams(location.search).get("billing")==="return")toast("Stripe wrócił do aplikacji. Sprawdzamy dostęp na serwerze – to nie jest potwierdzenie płatności.");
 </script>
 </body>
 </html>
