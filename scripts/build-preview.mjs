@@ -18,6 +18,10 @@ for(const file of files){
  if(file.endsWith(".png")){copyFileSync(join(root,file),dst);continue}
  let s=readFileSync(join(root,file),"utf8");
  if(file==="index.html"){
+  if(process.argv.includes("--pilot-release")){
+   const contact=JSON.parse(s.match(/const PILOT_CONTACT=Object\.freeze\(([^\n]*?)\);/)[1]);
+   if(!contact.approved||!contact.organizer?.trim()||!/^[-+.\w]+@[-.\w]+\.[a-z]+$/i.test(contact.email)||!contact.retention?.trim())throw new Error("Pilot release blocked: confirm administrator, email, retention and approval first.");
+  }
   s=exact(s,'const K="jazdapro-b-v1";','const K="jazdapro-preview-b-v1";');
   s=exact(s,"<title>JazdaPRO – Trener kat. B</title>",'<title>JazdaPRO – Pilotaż kat. B</title>\n<meta name="robots" content="noindex,nofollow">');
   s=exact(s,'name="apple-mobile-web-app-title" content="JazdaPRO"','name="apple-mobile-web-app-title" content="JazdaPRO"');

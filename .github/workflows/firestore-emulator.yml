@@ -34,4 +34,5 @@ jobs:
           node scripts/test-premium.mjs
           node scripts/test-account.mjs
           node scripts/test-preview.mjs
+          node scripts/test-pilot.mjs
 
